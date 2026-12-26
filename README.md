@@ -12,9 +12,29 @@ A 🐚 after a heading means the command is a **built-in**: part of Bash itself.
 
 Aliases, keywords and functions are other kinds you may meet. See the `type` entry.
 
+Read it from top to bottom. The entries run roughly in the order they build on each other. When an entry needs an idea from another part, it links to it.
+
+## Contents
+
+1. [`type` 🐚](#type-) and its help-versus-man explanation
+2. [`man`](#man)
+3. [`help` 🐚](#help-)
+4. [`info`](#info)
+5. [`more`](#more)
+6. [`less`](#less)
+7. [`cat`](#cat), with file descriptors, redirection, here strings, here documents, noclobber and reading files line by line
+8. [`echo` 🐚](#echo-), with variables, quoting, strings and numbers
+9. [`printf` 🐚](#printf-), with arguments
+10. [`xargs`](#xargs)
+11. [`pwd` 🐚](#pwd-)
+12. [`cd` 🐚](#cd-)
+13. [`ls`](#ls)
+14. [Command substitution](#command-substitution)
+15. [Do man, help and info still matter?](#do-man-help-and-info-still-matter)
+
 ## type 🐚
 
-```
+```text
 type cd
 type ls
 type -t cd
@@ -34,7 +54,7 @@ A name can be one of five kinds, and `type -t NAME` prints the kind in one word:
 | Built-in | `builtin` | `cd`, `echo`, `pwd` | `help cd` |
 | Program (file) | `file` | `ls`, `cat`, `grep` | `man ls` |
 
-```
+```text
 $ type cd
 cd is a shell builtin
 $ type ls
@@ -53,7 +73,7 @@ bash: type: nosuchcmd: not found
 
 Built-ins and keywords are part of Bash itself, not separate programs, so they have no man page of their own. Programs on disk are the opposite. `help` is Bash's own documentation for its built-ins, and `man` covers the files on your system:
 
-```
+```text
 help cd      # works: cd is a built-in
 man cd       # No manual entry for cd
 man ls       # works: ls is a program
@@ -67,7 +87,7 @@ When you are not sure which to use, run `type NAME` first and let the answer pic
 
 ## man
 
-```
+```text
 man man
 man ls
 man pwd
@@ -77,13 +97,13 @@ man info
 The `man` command provides the primary help system that dates back to the origins of Unix and used to actually be printed out and put on the bookshelf.
 
 >[!NOTE]
->RTFM Read the fancy manual, or alternative is a common term used in the Linux and Unix world when someone has not done the work to understand how something works. Sort of like saying, let me Google that for you.
+> RTFM ("Read The Fine Manual") is a common saying in the Linux and Unix world, aimed at someone who has not done the work to understand how something works. It is a lot like saying "let me Google that for you."
 >
-> Most of the time, you won't need to use this command because you can just use your AI agent, but sometimes you might not have it. Unfortunately, the man command is frequently omitted from modern Linux distributions because it takes up too much space for all those man pages unnecessarily. Ubuntu Minimal, for example, does not include it, which many capture the flag and other virtual machine systems will not have on it because it just takes too much space and it's unnecessary. But it's still good to know just in case you don't have access to your agent, even though it's probably largely deprecated.
+> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See [Do man, help and info still matter?](#do-man-help-and-info-still-matter) at the end.
 
 ## help 🐚
 
-```
+```text
 help
 help alias
 help cd
@@ -97,7 +117,7 @@ The `help` command is a Bash built-in that shows help for other built-ins (like 
 
 ## info
 
-```
+```text
 info
 info ls
 info coreutils
@@ -111,7 +131,7 @@ The `info` command reads GNU Info manuals, which are longer and more structured 
 
 ## more
 
-```
+```text
 more file.txt
 ls -l /etc | more
 ```
@@ -123,7 +143,7 @@ The `more` command shows a file one screen at a time. It is the original pager a
 
 ## less
 
-```
+```text
 less file.txt
 ls -l /etc | less
 less +F /var/log/syslog
@@ -148,7 +168,7 @@ Try `less` first, and fall back to `more` if it says `command not found`. Both q
 
 ## cat
 
-```
+```text
 cat file.txt
 cat file1.txt file2.txt
 cat -n file.txt
@@ -164,7 +184,7 @@ The `cat` command prints files to the screen. The name comes from "concatenate" 
 
 ### Related: tac and bat
 
-```
+```text
 tac file.txt
 bat file.txt
 ```
@@ -186,7 +206,7 @@ A file descriptor is a small number a process uses to refer to something it has 
 
 ### Redirection
 
-```
+```text
 cmd > out.txt         # stdout to a file, overwriting it
 cmd >> out.txt        # stdout to a file, appending
 cmd < in.txt          # a file into stdin
@@ -204,7 +224,7 @@ cmd <<< "text"        # a string into stdin (a here string)
 
 A **here string** feeds a string straight into a command's standard input, with no file and no pipe. Think of it as `<` for text you have in your hand instead of in a file.
 
-```
+```text
 cat <<< "hi there"
 read -r a b <<< "x y"
 wc -w <<< "$text"
@@ -233,7 +253,7 @@ done <<< "$lines"
 
 A **here document** sends a whole **block of text** into a command's standard input. You pick a made-up word as the delimiter. The shell reads the lines that follow, up to a line that contains only that word, and hands them to the command on stdin.
 
-```
+```text
 cat <<EOF
 Hello, $USER.
 You are in $PWD.
@@ -280,7 +300,7 @@ fi
 
 #### Quoting the delimiter turns off expansion
 
-```
+```text
 cat <<EOF       # variables and $(commands) are expanded
 cat <<'EOF'     # nothing is expanded: text is literal
 cat <<"EOF"     # same as single quotes
@@ -295,7 +315,7 @@ With `<<EOF`, `$USER` and `$(date)` in the text are replaced, just as in double 
 
 To clobber a file is to overwrite it. By default `>` clobbers silently, which is how `cat a.txt > a.txt` empties a file.
 
-```
+```text
 set -o noclobber      # same as set -C: > refuses to overwrite an existing file
 cmd > out.txt         # error if out.txt exists: cannot overwrite existing file
 cmd >| out.txt        # >| overrides noclobber for this one command
@@ -332,7 +352,7 @@ done 3< text.txt
 
 ## echo 🐚
 
-```
+```text
 echo hello
 echo "hello   world"
 echo -n "no newline"
@@ -349,7 +369,7 @@ The `echo` command prints its arguments to standard output, separated by single 
 
 A variable is a named place to keep a value. Set one with `NAME=value`, and read it by putting a `$` in front of the name.
 
-```
+```text
 name=rob              # set (no spaces around the =)
 echo $name            # rob
 echo "Hello, $name"   # Hello, rob
@@ -368,7 +388,7 @@ unset name            # remove it
 
 **Assigning** means giving a variable a value. The form is always `NAME=value`, with the name on the left, an equals sign, and the value on the right, all without spaces:
 
-```
+```text
 name=rob                       # a word
 greeting="Hello, Rob Smith"    # quotes keep the spaces in the value
 count=5                        # a number (stored as text; see Strings and numbers)
@@ -390,7 +410,7 @@ count=$((count + 1))           # the result of arithmetic
 
 A name may use letters, digits and underscores, and it **cannot start with a digit**. Dashes and dots are not allowed:
 
-```
+```text
 user_name=rob      # fine
 _tmp=1             # fine
 count2=5           # fine
@@ -410,7 +430,7 @@ A variable you assign exists in the **current shell** and in nothing else. Progr
 
 `echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone. (What the shell hands over is called **arguments**, which is explained under `printf`.)
 
-```
+```text
 echo hello     world       # hello world (the extra spaces are gone)
 echo "hello     world"     # hello     world
 echo *                     # a.txt b.txt (every file here)
@@ -436,7 +456,7 @@ Rules of thumb:
 
 Characters the shell treats as special when unquoted:
 
-```
+```text
 space  tab  *  ?  [ ]  $  `  \  "  '  ;  &  |  <  >  (  )  #  !  ~
 ```
 
@@ -444,7 +464,7 @@ space  tab  *  ?  [ ]  $  `  \  "  '  ;  &  |  <  >  (  )  #  !  ~
 
 A single quote cannot go inside single quotes, because there is no escape inside them. Pick one of these:
 
-```
+```text
 echo "it's"              # double quotes around it
 echo 'it'\''s'           # close, escaped quote, reopen
 echo $'it\'s'            # ANSI-C allows \'
@@ -468,7 +488,7 @@ echo "cost: \$5"         # \$ keeps a dollar sign literal in double quotes
 
 A string is just text: a sequence of characters such as `hello`, `rob`, or `/home/rob`. Bash really has only one basic type, and it is the string. Every value you put in a variable is stored as text, even when it looks like a number.
 
-```
+```text
 name="Rob Smith"      # a string (quotes keep the space in it)
 count=5               # still stored as the text "5"
 echo "$count"         # 5
@@ -476,7 +496,7 @@ echo "$count"         # 5
 
 A number is a whole number (an integer) that you can do math with. Bash treats text as a number only when you ask it to do arithmetic, and it can only do whole-number math:
 
-```
+```text
 echo $((2 + 3))       # 5
 echo $((count * 2))   # 10
 count=$((count + 1))  # add one to count; now 6
@@ -494,7 +514,7 @@ echo $((7 % 2))       # 1 (the remainder)
 
 ### Variables the shell sets for you
 
-```
+```text
 echo "$HOME"       # your home directory
 echo "$USER"       # your login name
 echo "$PATH"       # where the shell looks for commands
@@ -509,7 +529,7 @@ echo "$$"          # process ID of this shell
 
 ## printf 🐚
 
-```
+```text
 printf 'hello\n'
 printf '%s\n' "hello world"
 printf '%s is %d years old\n' Rob 30
@@ -542,7 +562,7 @@ Unlike `echo`, `printf` adds **no newline** by itself. You have to put `\n` in t
 
 Everything you type after a command's name is an **argument**. When you press `Enter`, the shell splits the line into **words**, using spaces and tabs as the dividers. The first word is the command, and every word after it is an argument handed to that command.
 
-```
+```text
 ls -l /etc           # 2 arguments: -l and /etc
 cat a.txt b.txt      # 2 arguments: two files
 echo                 # 0 arguments: prints an empty line
@@ -552,7 +572,7 @@ echo a b             # 2 arguments: a and b
 
 `printf` is the best place to see why this matters, because **what it does depends on how many arguments it gets**. `echo` does not care: it prints however many arguments arrive, joined by single spaces. `printf` treats the first argument as the format and the rest as values for the format's placeholders:
 
-```
+```text
 printf '%s %s\n' a          # "a " (a missing value becomes empty)
 printf '%d\n'               # 0 (a missing number becomes 0)
 printf '%s-%s\n' a b c d    # a-b, then c-d (the format repeats)
@@ -573,7 +593,7 @@ Think of a parameter as a blank on a form, and the argument as what you write in
 
 In your own functions and scripts, the parameters are the positional names `$1`, `$2` and so on, and the arguments are whatever the caller types:
 
-```
+```text
 greet() { echo "Hello, $1"; }   # $1 is the parameter: a name is expected here
 greet Rob                       # Rob is the argument that fills it
 ```
@@ -589,7 +609,7 @@ greet Rob                       # Rob is the argument that fills it
 
 To see the arguments a command really receives, print them one per line in brackets:
 
-```
+```text
 printf '[%s]\n' a   b "c d"
 [a]
 [b]
@@ -602,7 +622,7 @@ Three words went in, but the quotes made `c d` a single argument. Controlling wh
 
 `echo` guesses. A value like `-n` or `-e` is taken as an option, and whether `\n` is expanded depends on the shell and the system. `printf` does what the format says every time:
 
-```
+```text
 echo "-n"             # prints nothing: -n is taken as an option
 printf '%s\n' "-n"    # prints -n
 ```
@@ -614,7 +634,7 @@ Put the data in a `%s` placeholder and never in the format itself. A format with
 
 ## xargs
 
-```
+```text
 printf '%s\n' a b c | xargs echo
 printf '%s\n' a b c | xargs -n 1 echo
 printf '%s\n' a b c | xargs -I {} echo "item: {}"
@@ -625,7 +645,7 @@ The `xargs` command turns **input** into **arguments**. It reads words from stan
 
 A pipe sends text to a command's stdin, and many commands (`echo`, `ls`, `rm`, `printf`) never read stdin at all. They only look at their arguments. `xargs` bridges the gap:
 
-```
+```text
 printf '%s\n' a b c | echo        # prints an empty line: echo ignores stdin
 printf '%s\n' a b c | xargs echo  # a b c: the words became arguments
 ```
@@ -655,7 +675,7 @@ With no command, `xargs` defaults to `echo`.
 
 ## pwd 🐚
 
-```
+```text
 pwd
 pwd -L
 pwd -P
@@ -665,7 +685,7 @@ dir=$(pwd)
 
 The `pwd` command prints the full path of the directory you are in, its **p**rint **w**orking **d**irectory. Every relative path you type, like `notes.txt` or `../src`, is worked out from this location. It is the first command to run when you are lost in a shell, especially on a CTF box where the prompt may not show where you are.
 
-```
+```text
 $ pwd
 /home/rob/repos
 ```
@@ -676,7 +696,7 @@ It prints the **absolute** path, starting from `/`, with nothing abbreviated. Yo
 
 Bash keeps the same value in the `PWD` variable (see [Variables the shell sets for you](#variables-the-shell-sets-for-you) under `echo`). The shell updates it every time you `cd`, so these give the same answer:
 
-```
+```text
 pwd
 echo "$PWD"
 ```
@@ -690,7 +710,7 @@ echo "$PWD"
 
 If you reached a directory through a symbolic link (a shortcut), there are two correct answers:
 
-```
+```text
 $ cd link              # link is a symlink to real
 $ pwd -L
 /tmp/work/link
@@ -710,7 +730,7 @@ They differ only when a symlink is involved. Use `-P` when you need to know wher
 
 ## cd 🐚
 
-```
+```text
 cd /etc
 cd ..
 cd -
@@ -720,7 +740,7 @@ cd
 
 The `cd` command (**c**hange **d**irectory) moves you to another directory. It is the partner of `pwd`: `pwd` tells you where you are, and `cd` changes it. After a `cd`, every relative path you type is worked out from the new place.
 
-```
+```text
 $ pwd
 /home/rob
 $ cd repos
@@ -737,7 +757,7 @@ $ pwd
 - **`PWD`** is set to the directory you moved **to**.
 - **`OLDPWD`** is set to the directory you were in **before**.
 
-```
+```text
 $ cd /usr
 $ cd /tmp
 $ echo "$PWD"       # where you are now
@@ -766,7 +786,7 @@ Some names always mean something, no matter where you are:
 
 Every directory contains a hidden entry named `..` that points to the directory above it, so `cd ..` goes up one level. You can chain them, and mix them with names:
 
-```
+```text
 cd ..               # up one level
 cd ../..            # up two levels
 cd ../sibling       # up one, then down into a sibling directory
@@ -782,7 +802,7 @@ At the top, `/..` is just `/`, so you cannot go higher than the root.
 
 `cd -` takes you back to the directory you were in before, which is whatever `OLDPWD` holds. It also **prints** the directory it moved to, so you can see where you landed:
 
-```
+```text
 $ cd /usr
 $ cd /tmp
 $ cd -
@@ -807,7 +827,7 @@ The shell expands a `~` at the start of a word to your home directory, the path 
 
 ## ls
 
-```
+```text
 ls
 ls -l
 ls -a
@@ -820,7 +840,7 @@ ls *.txt
 
 The `ls` command **l**i**s**ts what is in a directory. With no arguments it lists the current directory (the one `pwd` shows). With arguments, it lists those directories, or shows just the names of the files you give it.
 
-```
+```text
 $ ls
 a.txt  b.txt  dir  link
 $ ls /etc
@@ -834,7 +854,7 @@ It is a program (see `man ls`), and `type ls` shows where it lives. Your interac
 
 Names that start with a dot, like `.bashrc` or `.git`, are **hidden**, and `ls` skips them by default.
 
-```
+```text
 ls -a       # all: includes hidden files, plus . and ..
 ls -A       # almost all: hidden files, but not . and ..
 ```
@@ -851,7 +871,7 @@ The dot only affects how `ls` and the shell's `*` treat the name. It is a normal
 
 `ls -l` shows one file per line with its details:
 
-```
+```text
 $ ls -l
 -rw-r--r-- 1 rob rob  3 Dec 26 13:16 a.txt
 drwxr-xr-x 3 rob rob 60 Dec 26 13:16 dir
@@ -883,13 +903,13 @@ From left to right: the **type and permissions**, the link count, the **owner**,
 Options combine into one word, so `ls -lAh` means `-l -A -h`. A common pair is `ls -lt`, which puts the most recently changed file first, and `ls -ltr`, which reverses it so the newest is at the bottom, just above your prompt.
 
 - **`ls -ld dir`** is how you see the details of a directory itself. `ls -l dir` would list what is inside it, and `-d` stops that.
-- **`ls -i`** ties back to inodes: the number is the file's inode, which names the file's record on disk. Two names with the same inode number are hard links to the same file.
+- **`ls -i`** shows each file's **inode number**. An inode is the filesystem's record for a file: its type, owner, permissions, size and where its data lives. It does not hold the name. A directory is a list that maps names to inode numbers, so one file can have several names. Two names with the same inode number are hard links to the same file.
 
 ### ls and the shell
 
 The shell, not `ls`, expands patterns like `*`. By the time `ls` runs, `ls *.txt` has become `ls a.txt b.txt "c d.txt"`, a list of arguments. See [Arguments](#arguments) under `printf`.
 
-```
+```text
 ls *.txt          # every file ending in .txt
 ls ~              # your home directory
 ls -l /etc/h*     # long listing of everything in /etc starting with h
@@ -904,16 +924,16 @@ When its output goes into a pipe or a file, `ls` prints **one name per line** wi
 
 ## Command substitution
 
-```
+```text
 today=$(date +%F)
 echo "Today is $(date +%A)"
 echo "There are $(ls | wc -l) files here"
 cd "$(dirname "$0")"
 ```
 
-Command substitution, written `$(command)`, runs a command and **replaces itself with whatever that command prints**. It is how you capture output into a variable or put it in the middle of another command. It is sometimes called "command expansion", and you will see it spelled with a dollar sign: `$(command)`, not `%(command)` or `(command)`.
+Command substitution, written `$(command)`, runs a command and **replaces itself with whatever that command prints**. It is how you capture output into a variable or put it in the middle of another command. Note the dollar sign: it is `$(command)`, not `(command)`.
 
-```
+```text
 $ echo "I am in $(pwd)"
 I am in /home/rob
 ```
@@ -938,11 +958,11 @@ Do not mix it up with similar-looking syntax:
 | `(command)` | Runs the command in a subshell, but substitutes nothing |
 
 >[!WARNING]
-> `<(command)` is **not** a redirection by itself. It only turns into a file name that points at the command's output, usually something like `/dev/fd/63`, which is a file descriptor you can open as a file. `echo <(true)` just prints `/dev/fd/63`. The `<` in the syntax is part of the name of the feature and does nothing to the standard input of the command in front of it.
+> `<(command)` is **not** a redirection by itself. It is replaced by a **file name** that leads to the command's output, usually something like `/dev/fd/63`, which is a file descriptor you can open as a file. `echo <(true)` just prints `/dev/fd/63`. Nothing is connected to any command's standard input.
 >
 > That means it works with commands that take a **file name** as an argument, such as `cat <(echo hi)` or `diff <(sort a) <(sort b)`. To feed it to a command's **standard input**, such as a `while read` loop, you still need your own `<` in front of it:
 >
-> ```
+> ```text
 > while read -r line; do ...; done < <(command)   # works: < redirects the file in
 > while read -r line; do ...; done <(command)     # syntax error: no redirection
 > read -r x <(echo hi)                            # wrong: read gets a file name as a variable name

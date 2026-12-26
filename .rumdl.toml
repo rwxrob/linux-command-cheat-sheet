@@ -1,0 +1,8 @@
+# Command names are case sensitive, so headings like "xargs" and "ls"
+# must not be forced into sentence case.
+[MD063]
+enabled = false
+
+# Paragraphs are written as one line each, so long lines are expected.
+[MD013]
+enabled = false
