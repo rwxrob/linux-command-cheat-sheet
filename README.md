@@ -33,7 +33,7 @@ Read it from top to bottom. The entries run in the order they build on each othe
 15. [Command Substitution](#command-substitution)
 16. [Redirection and Pipelines](#redirection-and-pipelines), with file descriptors, pipes, here strings, here documents, noclobber and process substitution
 17. [`xargs`](#xargs)
-18. [Do `man`, `help` and `info` Still Matter?](#do-man-help-and-info-still-matter)
+18. [Appendix A: Do `man`, `help` and `info` Still Matter?](#appendix-a-do-man-help-and-info-still-matter)
 
 ## `type` 🐚
 
@@ -100,7 +100,7 @@ The `man` command provides the primary help system that dates back to the origin
 
 > **Note:** RTFM ("Read The Fine Manual") is a common saying in the Linux and Unix world, aimed at someone who has not done the work to understand how something works. It is a lot like saying "let me Google that for you."
 >
-> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See [Do `man`, `help` and `info` Still Matter?](#do-man-help-and-info-still-matter) at the end.
+> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See [Appendix A](#appendix-a-do-man-help-and-info-still-matter) at the end.
 
 ## `help` 🐚
 
@@ -126,7 +126,7 @@ info --usage ls
 
 The `info` command reads GNU Info manuals, which are longer and more structured than man pages. They are split into linked nodes you can navigate, much like web pages. It is mostly useful for GNU tools such as `coreutils`, `bash` and `sed`.
 
-> **Note:** Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page.
+> **Note:** Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page. For an opinion on whether `info`, `man` and `help` are still worth learning, see [Appendix A](#appendix-a-do-man-help-and-info-still-matter).
 
 ## `more`
 
@@ -937,7 +937,7 @@ With no command, `xargs` defaults to `echo`.
 
 > **Note:** `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions.
 
-## Do `man`, `help` and `info` Still Matter?
+## Appendix A: Do `man`, `help` and `info` Still Matter?
 
 > **Note:** This is opinion, not reference.
 
