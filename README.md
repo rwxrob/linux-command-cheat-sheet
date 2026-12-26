@@ -216,6 +216,34 @@ unset name            # remove it
 - **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
 - **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
 
+### Strings and numbers
+
+A string is just text: a sequence of characters such as `hello`, `rob`, or `/home/rob`. Bash really has only one basic type, and it is the string. Every value you put in a variable is stored as text, even when it looks like a number.
+
+```
+name="Rob Smith"      # a string (quotes keep the space in it)
+count=5               # still stored as the text "5"
+echo "$count"         # 5
+```
+
+A number is a whole number (an integer) that you can do math with. Bash treats text as a number only when you ask it to do arithmetic, and it can only do whole-number math:
+
+```
+echo $((2 + 3))       # 5
+echo $((count * 2))   # 10
+count=$((count + 1))  # add one to count; now 6
+echo $((7 / 2))       # 3 (the remainder is dropped, there are no decimals)
+echo $((7 % 2))       # 1 (the remainder)
+```
+
+- **`$(( ))` is arithmetic.** Inside it you can leave out the `$` on variable names.
+- **No decimals.** `$((7 / 2))` is `3`, not `3.5`. For decimals use another tool such as `bc` or `awk`.
+- **Text is not a number.** `$((hello + 1))` treats `hello` as an unset variable, which counts as `0`, so you get `1` and no error.
+- **Concatenating is just writing side by side.** `greeting="Hello, $name"` builds a longer string, and `"$count$count"` gives `55`, not `10`.
+
+>[!NOTE]
+> Bash has other types, including arrays and associative arrays (lists and key-value pairs). We are not covering them yet. For now, think of everything as a string, and use `$(( ))` when you need to do math.
+
 ### Variables the shell sets for you
 
 ```
