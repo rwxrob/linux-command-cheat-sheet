@@ -1,7 +1,10 @@
-# Command names are case sensitive, so headings like "xargs" and "ls"
-# must not be forced into sentence case.
+# Headings use title case, except that the names of commands stay exactly as
+# typed, because commands are case sensitive. Add each new command that gets
+# its own entry to ignore-words.
 [MD063]
-enabled = false
+enabled = true
+style = "title-case"
+ignore-words = ["type", "man", "help", "info", "more", "less", "cat", "echo", "printf", "pwd", "cd", "ls", "xargs", "tac", "bat"]
 
 # Paragraphs are written as one line each, so long lines are expected.
 [MD013]
