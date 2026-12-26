@@ -273,6 +273,64 @@ unset name            # remove it
 - **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
 - **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
 
+### Quoting
+
+`echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone.
+
+```
+echo hello     world       # hello world (the extra spaces are gone)
+echo "hello     world"     # hello     world
+echo *                     # a.txt b.txt (every file here)
+echo "*"                   # *
+echo a;echo b              # two commands, so a then b
+echo "a;b"                 # a;b
+```
+
+| Style | Example | What happens inside |
+|---|---|---|
+| None | `echo $HOME *` | Variables expand, spaces split words, `*` expands to filenames, special characters act |
+| Single quotes | `echo '$HOME *'` | **Nothing** expands. Every character is literal. |
+| Double quotes | `echo "$HOME *"` | `$`, `` ` `` and `\` still work, but spaces and `*` stay literal |
+| Backslash | `echo \$HOME` | Makes the **next one character** literal |
+| ANSI-C | `echo $'a\tb'` | `$'...'` turns `\n` and `\t` into a newline and a tab |
+
+Rules of thumb:
+
+- **Default to double quotes** around anything with a variable: `"$name"`, `"$PWD"`, `"$(date)"`.
+- **Use single quotes** when you want text exactly as typed, such as `'$HOME'`, patterns, and anything with `$` or `!` in it.
+- **Quote anything with a space** in a filename or argument, or it becomes two arguments.
+- **`echo "a\nb"` does not make a newline.** The backslash stays. Use `echo $'a\nb'`, or better, `printf 'a\nb\n'`.
+
+Characters the shell treats as special when unquoted:
+
+```
+space  tab  *  ?  [ ]  $  `  \  "  '  ;  &  |  <  >  (  )  #  !  ~
+```
+
+#### Getting a quote mark into the text
+
+A single quote cannot go inside single quotes, because there is no escape inside them. Pick one of these:
+
+```
+echo "it's"              # double quotes around it
+echo 'it'\''s'           # close, escaped quote, reopen
+echo $'it\'s'            # ANSI-C allows \'
+echo "say \"hi\""        # backslash inside double quotes
+echo 'say "hi"'          # or single quotes around double
+echo "cost: \$5"         # \$ keeps a dollar sign literal in double quotes
+```
+
+#### Errors that quoting causes
+
+- **A `>` prompt that will not go away.** `echo don't` opens a single quote that never closes, so Bash waits for more input and shows `>`. Press `Ctrl-C` to cancel, then fix the quote.
+- **`event not found`.** In an interactive shell, `!` starts history expansion even inside double quotes: `echo "wow!ok"` fails with `bash: !ok: event not found`. Use single quotes (`'wow!ok'`) or a backslash outside the quotes. This only happens at the prompt, not in scripts.
+- **Files with spaces.** `cat my notes.txt` looks for two files. Write `cat "my notes.txt"`.
+- **A `*` that turns into filenames.** `echo *` prints the files in the folder. Quote it, as in `echo "*"`, to print the star.
+- **Missing closing quote at the end of a script.** Bash reports `unexpected EOF while looking for matching`.
+
+>[!NOTE]
+> When you are unsure what the shell is going to hand a command, run it through `printf '[%s]\n' ARGS...`, which prints each argument on its own line inside brackets. That shows exactly where the word splits happened.
+
 ### Strings and numbers
 
 A string is just text: a sequence of characters such as `hello`, `rob`, or `/home/rob`. Bash really has only one basic type, and it is the string. Every value you put in a variable is stored as text, even when it looks like a number.
