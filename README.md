@@ -38,6 +38,20 @@ The `help` command is a Bash built-in that shows help for other built-ins (like 
 >[!NOTE]
 > Running `help` alone lists every built-in. Use `help -d NAME` for a one-line description. For external programs (like `ls`), use `man` or try `ls --help` instead.
 
+## info
+
+```
+info
+info ls
+info coreutils
+info --usage ls
+```
+
+The `info` command reads GNU Info manuals, which are longer and more structured than man pages. They are split into linked nodes you can navigate, much like web pages. It is mostly useful for GNU tools such as `coreutils`, `bash` and `sed`.
+
+>[!NOTE]
+> Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page.
+
 ## Do man, help and info still matter?
 
 >[!NOTE]
