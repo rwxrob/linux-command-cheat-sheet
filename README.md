@@ -18,3 +18,6 @@ man info
 ```
 
 The `man` command provides the primary help system that dates back to the origins of Unix and used to actually be printed out and put on the bookshelf.
+
+>[!NOTE]
+>RTFM Read the fancy manual, or alternative is a common term used in the Linux and Unix world when someone has not done the work to understand how something works. Sort of like saying, let me Google that for you.
