@@ -26,6 +26,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Exit status, `$?` | [`echo`](README.md#echo), under [Variables the Shell Sets for You](README.md#variables-the-shell-sets-for-you) |
 | File descriptors | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
 | Globbing and wildcards, `*` | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`ls`](README.md#ls), under [The Shell and `ls`](README.md#the-shell-and-ls) |
+| Grouping commands, `( )` and `{ }` | [`bash`](README.md#bash), under [Grouping Commands](README.md#grouping-commands) |
 | Help for a command | [`type`](README.md#type), then [`man`](README.md#man), [`help`](README.md#help) and [`info`](README.md#info) |
 | Here documents, `<<` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |
 | Here strings, `<<<` | [`cat`](README.md#cat), under [Here Strings](README.md#here-strings-) |

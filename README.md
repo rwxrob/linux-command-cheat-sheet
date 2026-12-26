@@ -227,7 +227,7 @@ cat /etc/passwd | less
 cat /etc/passwd | more
 ```
 
-Here `cat` writes the file to stdout, and `less` reads it from stdin. Each side of a pipe runs in its own subshell (a separate copy of the shell, explained under [Command Substitution](#command-substitution) in the `echo` entry), so a pipe cannot change variables in your shell. Many commands read only their arguments and never read stdin, so a pipe does nothing for them. `xargs`, covered after `printf`, bridges that gap.
+Here `cat` writes the file to stdout, and `less` reads it from stdin. Each side of a pipe runs in its own subshell (a separate copy of the shell, explained under [Command Substitution](#command-substitution) in the `echo` entry), so a pipe cannot change variables in your shell. Many commands read only their arguments and never read stdin, so a pipe does nothing for them. `xargs`, covered after `printf`, bridges that gap. To pipe the output of several commands together, such as `(a; b) | c`, see [Grouping Commands](#grouping-commands) under `bash`.
 
 #### Here Strings (`<<<`)
 
@@ -550,7 +550,7 @@ Do not mix it up with similar-looking syntax:
 | `$((2 + 3))` | Arithmetic: the number `5` (see [Strings and Numbers](#strings-and-numbers) under Variables) |
 | `$var` or `${var}` | A variable's value |
 | `<(command)` | Process substitution: the output appears as a temporary file name, as in `cat <(type -t cd)`. See [Process Substitution](#process-substitution) under [Redirection and Pipelines](#redirection-and-pipelines) in the `cat` entry |
-| `(command)` | Runs the command in a subshell, but substitutes nothing |
+| `(command)` | Runs the command in a subshell, but substitutes nothing. See [Grouping Commands](#grouping-commands) under `bash` |
 
 > **Note:** Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool, and it is covered right after `printf`.
 
@@ -1038,6 +1038,31 @@ echo "$?"     # 3
 ```
 
 By default `bash` keeps going after a failure. In `bash -c 'echo a; false; echo b'` both `a` and `b` are printed. Use `&&` between commands when each step depends on the one before.
+
+### Grouping Commands
+
+Commands joined with `;` can be treated as one unit by putting them in a **group**. A group matters most when you want to pipe or redirect the output of several commands together:
+
+```text
+(type -t cd; type -t ls) | cat -n
+(type -t cd; type -t ls) > out.txt
+{ type -t cd; type -t ls; } | cat -n
+```
+
+Without the group, the pipe only applies to the **last** command, because a pipe binds more tightly than `;`:
+
+```text
+type -t cd; type -t ls | cat -n
+```
+
+That prints `builtin` with no number, because only the output of `type -t ls` goes through `cat -n`, and it comes out as line `1`. With the parentheses, both outputs go through it together and come out as lines `1` and `2`.
+
+There are two kinds of group, and they differ in where the commands run:
+
+- **`( ... )` runs in a subshell.** A subshell is a separate copy of the shell (see [Command Substitution](#command-substitution)), so changes made inside, such as `cd` or a variable assignment, disappear when the group ends: `(cd /usr; pwd)` prints `/usr`, and your shell stays where it was.
+- **`{ ...; }` runs in your current shell.** Changes inside it stick. It is picky about spacing: there must be a space after the `{`, and the last command must end with a `;` or a newline before the `}`. Leaving out the `;` is a syntax error.
+
+Use parentheses when you want the isolation, and braces when you want to keep what the group does. Either one works with pipes and redirection, as in [Redirection and Pipelines](#redirection-and-pipelines).
 
 > **Note:** This entry is unfinished by design. Entries that come later will add to it as they use more of what `bash` can do, such as loops and reading input one line at a time.
 
