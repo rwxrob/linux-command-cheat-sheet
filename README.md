@@ -34,7 +34,7 @@ Read it from top to bottom. The entries run in the order they build on each othe
 16. [Redirection and Pipelines](#redirection-and-pipelines), with file descriptors, pipes, here strings, here documents, noclobber and process substitution
 17. [`xargs`](#xargs)
 18. [`bash`](#bash), where one-line scripting comes together and which grows as later entries add to it
-19. [Appendix A: Do `man`, `help` and `info` Still Matter?](#appendix-a-do-man-help-and-info-still-matter)
+19. [Appendix A: Do `man`, `help` and `info` Still Matter?](do-man-help-and-info-still-matter.md)
 
 ## `type` 🐚
 
@@ -101,7 +101,7 @@ The `man` command provides the primary help system that dates back to the origin
 
 > **Note:** RTFM ("Read The Fine Manual") is a common saying in the Linux and Unix world, aimed at someone who has not done the work to understand how something works. It is a lot like saying "let me Google that for you."
 >
-> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See [Appendix A](#appendix-a-do-man-help-and-info-still-matter) at the end.
+> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See [Appendix A](do-man-help-and-info-still-matter.md) at the end.
 
 ## `help` 🐚
 
@@ -127,7 +127,7 @@ info --usage ls
 
 The `info` command reads GNU Info manuals, which are longer and more structured than man pages. They are split into linked nodes you can navigate, much like web pages. It is mostly useful for GNU tools such as `coreutils`, `bash` and `sed`.
 
-> **Note:** Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page. For an opinion on whether `info`, `man` and `help` are still worth learning, see [Appendix A](#appendix-a-do-man-help-and-info-still-matter).
+> **Note:** Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page. For an opinion on whether `info`, `man` and `help` are still worth learning, see [Appendix A](do-man-help-and-info-still-matter.md).
 
 ## `more`
 
@@ -1019,18 +1019,3 @@ echo "$?"     # 3
 By default `bash` keeps going after a failure. In `bash -c 'echo a; false; echo b'` both `a` and `b` are printed. Use `&&` between commands when each step depends on the one before.
 
 > **Note:** This entry is unfinished by design. Entries that come later will add to it as they use more of what `bash` can do, such as loops and reading input one line at a time.
-
-## Appendix A: Do `man`, `help` and `info` Still Matter?
-
-> **Note:** This is opinion, not reference.
-
-RTFM (Read The Fine Manual) is mostly outdated advice now. It made sense when the manual was the fastest way to learn a command. Today, reading a long man page to find one flag is slow and backward when an agent can read it for you, explain it and show an example that fits your task.
-
-I still think these commands matter, but for different reasons:
-
-- **They are the source of truth.** An agent can be wrong, out of date or make up a flag. `man`, `help` and `info` describe the exact version installed on this machine. Use them to check what an agent tells you, especially before running anything destructive.
-- **They work offline and without an agent.** On a locked-down CTF box, a rescue shell or a minimal server you may have no network, no agent and no permission to install one.
-- **Agents read them too.** Good agents run `man` and `--help` to ground their answers. The documentation is now as much for the machine as for you.
-- **They teach you what to ask.** Skimming a man page shows you what a tool can do, which makes your questions to an agent much better.
-
-What has changed is how you use them. Don't read a man page cover to cover. Ask the agent first, then spot-check the answer with `man`, `help` or `info`. Of the three, `info` is the least relevant: few people write for it, and most of its content is in `man` or on the web. `man` and `help` are worth knowing, mainly as a fallback and a fact-checker.
