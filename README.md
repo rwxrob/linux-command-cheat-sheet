@@ -271,7 +271,7 @@ unset name            # remove it
 - **Quote your expansions.** Write `"$name"`, because an unquoted value with spaces or `*` gets split and expanded. Double quotes expand variables, and single quotes do not.
 - **Shell variables and environment variables.** A plain variable exists only in the current shell. `export NAME=value` (or `export NAME` afterward) hands a copy to every program that shell starts. `env` lists the exported ones, and `set` lists everything.
 - **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
-- **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
+- **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`. See [Command substitution](#command-substitution) for more.
 
 ### Quoting
 
@@ -519,6 +519,44 @@ With no command, `xargs` defaults to `echo`.
 
 >[!NOTE]
 > `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions. In a modern Bash script, a `while IFS= read -r` loop or `find -exec` is often an alternative.
+
+## Command substitution
+
+```
+today=$(date +%F)
+echo "Today is $(date +%A)"
+echo "There are $(ls | wc -l) files here"
+cd "$(dirname "$0")"
+```
+
+Command substitution, written `$(command)`, runs a command and **replaces itself with whatever that command prints**. It is how you capture output into a variable or put it in the middle of another command. It is sometimes called "command expansion", and you will see it spelled with a dollar sign: `$(command)`, not `%(command)` or `(command)`.
+
+```
+$ echo "I am in $(pwd)"
+I am in /home/rob
+```
+
+The shell runs `pwd` first, swaps the output into the line, and only then runs `echo` with the finished text. This ties directly to arguments: `echo` never sees `$(pwd)`. It sees the result as an argument.
+
+- **Quote it.** Write `"$(command)"`. Unquoted, the output is split on spaces and expanded like any other words: `printf '[%s]\n' $(echo "a  b")` gives `[a]` and `[b]`, while `"$(echo "a  b")"` gives `[a  b]`.
+- **Trailing newlines are removed.** `x=$(printf 'a\n\n\n')` leaves just `a`. Newlines in the middle stay.
+- **It can nest.** Inside `$( )` you can use quotes and more `$( )` without any special escaping: `echo "$(echo "$(echo deep)")"`.
+- **Old style: backticks.** `` `command` `` does the same thing. Prefer `$(command)`, since backticks are hard to read, can't nest cleanly, and confuse quoting.
+- **It runs in a subshell.** Changes it makes to variables disappear: `n=$(count=5; echo $count)` sets `n` to `5`, but `count` in your shell is unchanged.
+- **The exit status** of an assignment like `f=$(false)` is the exit status of the command inside, so `$?` is `1`.
+
+Do not mix it up with similar-looking syntax:
+
+| Syntax | What it is |
+|---|---|
+| `$(command)` | Command substitution: the command's output |
+| `$((2 + 3))` | Arithmetic: the number `5` (see Strings and numbers under `echo`) |
+| `$var` or `${var}` | A variable's value |
+| `<(command)` | Process substitution: the output appears as a temporary file name, as in `cat <(echo hi)` |
+| `(command)` | Runs the command in a subshell, but substitutes nothing |
+
+>[!NOTE]
+> Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool. See `xargs` above. For reading a file's lines, prefer the `while read` loop under `cat` to `$(cat file)`, which loads everything at once.
 
 ## Do man, help and info still matter?
 
