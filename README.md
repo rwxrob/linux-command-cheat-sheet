@@ -52,6 +52,59 @@ The `info` command reads GNU Info manuals, which are longer and more structured 
 >[!NOTE]
 > Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page.
 
+## type
+
+```
+type cd
+type ls
+type -t cd
+type -a echo
+type -p ls
+```
+
+The `type` command tells you what kind of thing a command name is, which decides where to look for its help. It is a Bash built-in, so `help type` documents it.
+
+A name can be one of five kinds, and `type -t NAME` prints the kind in one word:
+
+| Kind | `type -t` | Example | Where its help is |
+|---|---|---|---|
+| Alias | `alias` | `ll` (if you defined it) | `alias NAME` shows its definition |
+| Keyword | `keyword` | `if`, `while`, `[[` | `help if` |
+| Function | `function` | one you wrote | `type NAME` prints its code |
+| Built-in | `builtin` | `cd`, `echo`, `pwd` | `help cd` |
+| Program (file) | `file` | `ls`, `cat`, `grep` | `man ls` |
+
+```
+$ type cd
+cd is a shell builtin
+$ type ls
+ls is /usr/bin/ls
+$ type -t if
+keyword
+$ type nosuchcmd
+bash: type: nosuchcmd: not found
+```
+
+- **`-a`** shows every match, in the order Bash would pick them. `type -a echo` shows both the built-in and `/bin/echo`.
+- **`-p`** prints just the file path, and prints nothing for built-ins.
+- **Exit status.** `type` returns 0 when it finds the name and 1 when it does not, so you can use it in a script to check that a tool is installed: `type -p git > /dev/null || echo "no git"`.
+
+### Why this explains help versus man
+
+Built-ins and keywords are part of Bash itself, not separate programs, so they have no man page of their own. Programs on disk are the opposite. `help` is Bash's own documentation for its built-ins, and `man` covers the files on your system:
+
+```
+help cd      # works: cd is a built-in
+man cd       # No manual entry for cd
+man ls       # works: ls is a program
+help ls      # bash: help: no help topics match `ls'
+```
+
+When you are not sure which to use, run `type NAME` first and let the answer pick the command. A built-in with the same name as a program (like `echo` or `pwd`) can behave a little differently from the program, and `type -a` shows you both.
+
+>[!NOTE]
+> `type` is the portable way to ask this question. The older `which` is an external program that only looks for files, so it cannot see aliases, built-ins or keywords. `command -v NAME` is the other POSIX-standard way to ask.
+
 ## more
 
 ```
