@@ -32,19 +32,15 @@ The command line is one of the most useful and portable skills in computing. The
 4. [`info`](#info)
 5. [`more`](#more)
 6. [`less`](#less)
-7. [`cat`](#cat)
-8. [`echo` 🐚](#echo-)
-9. [`printf` 🐚](#printf-), with arguments and parameters
-10. [Variables](#variables), including assigning, strings and numbers, and the variables the shell sets
-11. [Quoting](#quoting)
-12. [`pwd` 🐚](#pwd-)
-13. [`cd` 🐚](#cd-)
-14. [`ls`](#ls)
-15. [Command Substitution](#command-substitution)
-16. [Redirection and Pipelines](#redirection-and-pipelines), with file descriptors, pipes, here strings, here documents, noclobber and process substitution
-17. [`xargs`](#xargs)
-18. [`bash`](#bash), where one-line scripting comes together and which grows as later entries add to it
-19. [FAQ](faq.md), starting with whether `man`, `help` and `info` still matter
+7. [`cat`](#cat), with [redirection and pipelines](#redirection-and-pipelines), including file descriptors, here strings, here documents, noclobber and process substitution
+8. [`echo` 🐚](#echo-), with [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution)
+9. [`printf` 🐚](#printf-), with [arguments](#arguments) and parameters
+10. [`xargs`](#xargs)
+11. [`pwd` 🐚](#pwd-)
+12. [`cd` 🐚](#cd-)
+13. [`ls`](#ls)
+14. [`bash`](#bash), where one-line scripting comes together and which grows as later entries add to it
+15. [FAQ](faq.md), starting with whether `man`, `help` and `info` still matter
 
 ## `type` 🐚
 
@@ -185,7 +181,7 @@ cat /etc/os-release
 
 The `cat` command prints files to the screen. The name comes from "concatenate" because it joins files one after another and writes the result to standard output. With no file, it copies standard input to standard output.
 
-> **Note:** Use `cat` for short files. For long ones use `less`, so the text doesn't scroll past you. `cat -n` numbers the lines. With no file name, `cat` copies what you type to the screen until you press `Ctrl-D`. That becomes useful once you can redirect, which is covered under [Redirection and Pipelines](#redirection-and-pipelines).
+> **Note:** Use `cat` for short files. For long ones use `less`, so the text doesn't scroll past you. `cat -n` numbers the lines. With no file name, `cat` copies what you type to the screen until you press `Ctrl-D`. That becomes useful once you can redirect, which is covered right below under [Redirection and Pipelines](#redirection-and-pipelines) in the `cat` entry.
 
 ### Related: `tac` and `bat`
 
@@ -196,6 +192,167 @@ bat file.txt
 
 - **`tac`** is `cat` spelled backwards, and it does the same thing backwards: it prints the lines of a file in reverse order, last line first. It is handy for reading logs newest-first, as in `tac /var/log/syslog`. It is part of GNU coreutils, so it is on most Linux systems, but often missing on macOS.
 - **`bat`** is a nicer `cat` with syntax highlighting, line numbers and automatic paging. It is not installed by default, so learn `cat` first. On Debian and Ubuntu the package is `bat` but the command is `batcat`. When its output goes to a pipe or file it acts like plain `cat`.
+
+### Redirection and Pipelines
+
+Every command reads input from somewhere and writes output to somewhere. By default it reads from the keyboard and writes to the terminal. **Redirection** changes that, so a command can read from a file, write to a file, or hand its output to another command.
+
+#### File Descriptors
+
+A file descriptor is a small number a process uses to refer to something it has open. Three are set up for every program:
+
+| FD | Name | Default | Redirect |
+|---|---|---|---|
+| 0 | stdin | Keyboard | `<` |
+| 1 | stdout | Terminal | `>` or `>>` |
+| 2 | stderr | Terminal | `2>` or `2>>` |
+
+`cat` reads from stdin (0) and writes to stdout (1), and it reports errors on stderr (2). It does not care whether those are a terminal, a file or a pipe, and that is why redirection works. Numbers 3 and up are free for your own use.
+
+#### Redirection Operators
+
+```text
+cat a.txt > b.txt         # stdout to a file, overwriting it
+cat a.txt >> b.txt        # stdout to a file, appending
+cat < a.txt               # a file into stdin
+cat a.txt b.txt > c.txt   # join two files into a third
+cmd 2> err.txt        # stderr to a file
+cmd > all.txt 2>&1    # both to the same file
+cmd 2> /dev/null      # throw errors away
+cmd <<< "text"        # a string into stdin (a here string)
+```
+
+To make a file to try these on, run `cat > a.txt`, type a line or two, and press `Ctrl-D`. With no file name, `cat` reads what you type, and the `>` sends it into `a.txt`.
+
+> **Note:** `>` replaces the file without asking. `cat a.txt > a.txt` empties it before `cat` reads anything. Order matters with `2>&1`: put it after `> file`.
+
+#### Pipes
+
+A **pipe**, `|`, connects the standard output of one command to the standard input of the next, with no file in between:
+
+```text
+cat /etc/passwd | less
+cat /etc/passwd | more
+```
+
+Here `cat` writes the file to stdout, and `less` reads it from stdin. Each side of a pipe runs in its own subshell (a separate copy of the shell, explained under [Command Substitution](#command-substitution) in the `echo` entry), so a pipe cannot change variables in your shell. Many commands read only their arguments and never read stdin, so a pipe does nothing for them. `xargs`, covered after `printf`, bridges that gap.
+
+#### Here Strings (`<<<`)
+
+A **here string** feeds a string straight into a command's standard input, with no file and no pipe. Think of it as `<` for text you have in your hand instead of in a file.
+
+```text
+cat <<< "hi there"
+cat <<< "$name"
+cat <<< "hello $name"
+cat <<< 'no $expansion here'
+```
+
+- **The word after `<<<` is expanded** like an ordinary argument. Variables and `$(command)` work inside double quotes, as in `cat <<< "hello $name"`, and single quotes keep the text literal. Variables are explained under [Variables](#variables) in the `echo` entry, which comes next.
+- **A newline is added at the end.** `cat <<< "abc"` prints `abc` and then a newline, just as if you had written `echo abc | cat`.
+- **It replaces `echo ... |`.** `echo "$text" | cat` and `cat <<< "$text"` give the same answer, but the here string avoids the pipe and the extra subshell, and it keeps `echo`'s option problems (`-n`, `-e`) away from your data.
+- **Not a file name.** Unlike `<(command)`, it goes into stdin and never appears as a path, so it only works for commands that read stdin.
+
+When we reach reading input and loops, here strings matter more. A pipe puts the loop in a subshell, so it loses the variables it sets, and a here string does not.
+
+> **Warning:** A here string (`<<<`, three) is **not** a here document (`<<`, two). They look alike and both end up on stdin, but they are different features with different rules. The next section covers the here document and puts the two side by side.
+
+#### Here Documents (`<<`)
+
+A **here document** sends a whole **block of text** into a command's standard input. You pick a made-up word as the delimiter. The shell reads the lines that follow, up to a line that contains only that word, and hands them to the command on stdin.
+
+```text
+cat <<EOF
+Hello, $USER.
+You are in $PWD.
+EOF
+```
+
+The delimiter (`EOF` is just the usual choice) can be any word, and it must appear **alone on its own line**, with nothing before or after it. The lines in between are the text.
+
+##### Here Document Versus Here String
+
+| | Here string `<<<` | Here document `<<` |
+|---|---|---|
+| Looks like | `cmd <<< "text"` | `cmd <<EOF` ... `EOF` |
+| Input is | **One** word or quoted string on the same line | A **block** of lines on the following lines |
+| Ends at | The end of that one word | A line with only the delimiter |
+| Delimiter needed | No | Yes |
+| Newline added | Yes, one at the end | Each line has its own |
+| Best for | A single value, such as a variable | Multi-line text, such as a message or config |
+| Quoting rule | Quote the word as in any argument | Quote the **delimiter** to turn off expansion |
+
+In short: `<<<` takes the string right in front of it, and `<<` takes the lines that come after. Mixing them up is a common mistake. `cat <<< EOF` prints the word `EOF`, and `cat << "hi"` waits forever for a line that says `hi`.
+
+##### Stripping Leading Tabs with `<<-`
+
+Indented code makes the closing delimiter hard to place, since it must be alone on its line. Add a dash, `<<-`, and the shell removes **leading tab characters** from every line of the text and from the delimiter line, so you can indent a here document inside a function or loop:
+
+```bash
+if true; then
+	cat <<-EOF
+		Indented with tabs.
+		Still prints flush left.
+	EOF
+fi
+```
+
+- **Only tabs are removed, never spaces.** If your editor turns the Tab key into spaces, `<<-` will not help, and the closing `EOF` will not be recognized. The text then keeps its spaces, and the shell keeps waiting for the delimiter.
+- **It removes tabs from all lines,** including extra levels of indentation. `\t\tdeeper` prints as `deeper`.
+- **A plain `<<` keeps everything,** and its delimiter has to start in the very first column.
+
+> **Warning:** Indent with **tabs**, not spaces, in your shell scripts. `<<-` only strips tabs, so a space-indented here document breaks. ShellCheck reports `SC1040: When using <<-, you can only indent with tabs`, and `shfmt` fails with `unclosed here-document`. The formatter `shfmt` also indents with tabs by default, so tabs keep your scripts consistent with the usual tools.
+>
+> Writing whole scripts is outside this cheat sheet, but it is worth knowing now, because it is the first place the difference bites. Set your editor to insert a real tab character for shell files.
+
+##### Quoting the Delimiter Turns off Expansion
+
+```text
+cat <<EOF       # variables and $(commands) are expanded
+cat <<'EOF'     # nothing is expanded: text is literal
+cat <<"EOF"     # same as single quotes
+```
+
+With `<<EOF`, `$USER` and `$PWD` in the text are replaced, just as in double quotes. (They are variables, covered under [Variables](#variables) in the `echo` entry.) With `<<'EOF'`, they stay exactly as typed, which is what you want when writing a script or config that has its own `$` signs. A here string works differently, since its quoting is on the text itself.
+
+> **Note:** Use a here string for one value you already have, and a here document for a block of text you are typing. A here document is the usual way to write a multi-line file: `cat > notes.txt <<EOF`, then the lines, then `EOF`.
+
+#### Clobbering and Noclobber
+
+To clobber a file is to overwrite it. By default `>` clobbers silently, which is how `cat a.txt > a.txt` empties a file.
+
+```text
+set -o noclobber      # same as set -C: > refuses to overwrite an existing file
+cmd > out.txt         # error if out.txt exists: cannot overwrite existing file
+cmd >| out.txt        # >| overrides noclobber for this one command
+cmd >> out.txt        # appending still works
+set +o noclobber      # turn it back off
+```
+
+> **Note:** `noclobber` is **off by default**, so `>` overwrites unless you turn it on. It only protects against `>`. It does not stop other commands that copy, move or delete files from overwriting them, and it does not stop you from appending the wrong thing with `>>`.
+
+To make it permanent you would put `set -o noclobber` in your `~/.bashrc`, the file Bash reads each time you start an interactive shell. We are not ready to do that in this cheat sheet, because `~/.bashrc` hasn't been covered yet. It is mentioned here only because you might land on this section out of order. Turning it on by default can also break scripts that rely on overwriting, so it is a choice and not a rule.
+
+#### Process Substitution
+
+Process substitution, written `<(command)`, runs a command and gives you a **file name** to read its output from. It is listed with the look-alikes under [Command Substitution](#command-substitution) in the `echo` entry.
+
+```text
+cat <(type -t cd)
+cat <(type -t cd) <(type -t ls)
+cat < <(type -t cd)
+```
+
+> **Warning:** `<(command)` is **not** a redirection by itself. It is replaced by a **file name** that leads to the command's output, usually something like `/dev/fd/63`, which is a file descriptor you can open as a file. Once you have met `echo`, you can see the name for yourself: `echo <(true)` just prints `/dev/fd/63`. Nothing is connected to any command's standard input.
+>
+> That means it works with commands that take a **file name** as an argument, such as `cat <(type -t cd)`. To feed it to a command's **standard input**, you still need your own `<` in front of it:
+>
+> ```text
+> cat < <(type -t cd)     # works: the first < redirects the file name's contents into stdin
+> cat <(type -t cd)       # also works, but only because cat accepts a file name
+> ```
+>
+> The two `<` characters are different things: `< <(command)` is a redirection followed by a process substitution. Commands that read only stdin, such as `read` (covered in a later entry), need the `< <(command)` form.
 
 ## `echo` 🐚
 
@@ -210,6 +367,198 @@ echo "$PWD"
 The `echo` command prints its arguments to standard output, separated by single spaces, followed by a newline. It is how you show a message or look at what a variable holds.
 
 > **Note:** `echo` is a Bash built-in (see `help echo`), and there is also a separate `/bin/echo` program. Their options differ between shells and systems, and a value that looks like an option (such as `-n` or `-e`) is eaten. For anything exact or unpredictable, use `printf`, which comes next.
+
+### Variables
+
+A variable is a named place to keep a value. Set one with `NAME=value`, and read it by putting a `$` in front of the name.
+
+```text
+name=rob              # set (no spaces around the =)
+echo $name            # rob
+echo "Hello, $name"   # Hello, rob
+echo 'Hello, $name'   # Hello, $name (single quotes do not expand)
+echo "${name}ish"     # robish (braces mark where the name ends)
+name=                 # set to empty
+unset name            # remove it
+```
+
+- **No spaces around `=`.** `name = rob` tries to run a command called `name`.
+- **Quote your expansions.** Write `"$name"`, because an unquoted value with spaces or `*` gets split and expanded. Double quotes expand variables, and single quotes do not. See [Quoting](#quoting) below.
+- **Names are case sensitive.** By convention, the variables the shell sets for you are `UPPERCASE` and your own are `lowercase`.
+- **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `kind=$(type -t cd)` or `echo "ls is a $(type -t ls)"`. See [Command Substitution](#command-substitution) for more.
+
+#### Assigning a Variable
+
+**Assigning** means giving a variable a value. The form is always `NAME=value`, with the name on the left, an equals sign, and the value on the right, all without spaces:
+
+```text
+name=rob                       # a word
+greeting="Hello, Rob Smith"    # quotes keep the spaces in the value
+count=5                        # a number (stored as text; see Strings and numbers)
+kind=$(type -t cd)             # the output of a command
+full="$first $last"            # built from other variables
+count=$((count + 1))           # the result of arithmetic
+```
+
+- **No spaces around the `=`.** In `name = rob`, Bash sees a command called `name` with two arguments and reports `name: command not found`. In `name= rob`, it runs the command `rob`.
+- **Quote values with spaces.** `bad=Rob Smith` does not set `bad` to `Rob Smith`. The shell reads it as the command `Smith` run with `bad=Rob`, and reports `Smith: command not found`. Write `bad="Rob Smith"`.
+- **Assigning again replaces the old value.** `name=rob` then `name=$name-smith` leaves `rob-smith`.
+- **Several at once.** `a=1 b=2 c=3` sets all three on one line.
+- **Append with `+=`.** `msg=a` then `msg+=b` and `msg+=c` gives `abc`. For a number, `+=` still joins text, so use `$(( ))` to add.
+- **An empty value is not the same as unset.** `x=` sets `x` to empty, and `unset x` removes it. Reading either with `"$x"` gives an empty string, but the variable only exists in the first case.
+- **Reading a variable that was never set** gives an empty string, with no error. A typo in a name quietly becomes nothing.
+- **No `$` when assigning.** The `$` is only for reading. Write `name=rob`, not `$name=rob`.
+
+##### Valid Names
+
+A name may use letters, digits and underscores, and it **cannot start with a digit**. Dashes and dots are not allowed:
+
+```text
+user_name=rob      # fine
+_tmp=1             # fine
+count2=5           # fine
+2count=5           # command not found: starts with a digit
+my-var=5           # command not found: a dash is not allowed
+```
+
+##### Where an Assigned Variable Lives
+
+A variable you assign exists in the **current shell** and in nothing else. Programs you start do not see it. How to pass variables on to them is a separate topic, which we'll cover with the `export` command.
+
+#### Strings and Numbers
+
+A string is just text: a sequence of characters such as `hello`, `rob`, or `/home/rob`. Bash really has only one basic type, and it is the string. Every value you put in a variable is stored as text, even when it looks like a number.
+
+```text
+name="Rob Smith"      # a string (quotes keep the space in it)
+count=5               # still stored as the text "5"
+echo "$count"         # 5
+```
+
+A number is a whole number (an integer) that you can do math with. Bash treats text as a number only when you ask it to do arithmetic, and it can only do whole-number math:
+
+```text
+echo $((2 + 3))       # 5
+echo $((count * 2))   # 10
+count=$((count + 1))  # add one to count; now 6
+echo $((7 / 2))       # 3 (the remainder is dropped, there are no decimals)
+echo $((7 % 2))       # 1 (the remainder)
+```
+
+- **`$(( ))` is arithmetic.** Inside it you can leave out the `$` on variable names.
+- **No decimals.** `$((7 / 2))` is `3`, not `3.5`. For decimals you will need another tool, which a later entry will cover.
+- **Text is not a number.** `$((hello + 1))` treats `hello` as an unset variable, which counts as `0`, so you get `1` and no error.
+- **Concatenating is just writing side by side.** `greeting="Hello, $name"` builds a longer string, and `"$count$count"` gives `55`, not `10`.
+
+> **Note:** Bash has other types, including arrays and associative arrays (lists and key-value pairs). We are not covering them yet. For now, think of everything as a string, and use `$(( ))` when you need to do math.
+
+#### Variables the Shell Sets for You
+
+```text
+echo "$HOME"       # your home directory
+echo "$USER"       # your login name
+echo "$PATH"       # where the shell looks for commands
+echo "$SHELL"      # your login shell
+echo "$PWD"        # the current directory
+echo "$OLDPWD"     # the previous directory
+echo "$?"          # exit status of the last command (0 means success)
+echo "$$"          # process ID of this shell
+```
+
+`PWD` and `OLDPWD` come up again under `pwd` and `cd`, which come later: the shell updates `PWD` every time you `cd`, so `echo "$PWD"` shows the same answer as `pwd`, and `cd -` uses `OLDPWD` to take you back.
+
+### Quoting
+
+`echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone. (What the shell hands over is called **arguments**, which is explained under [Arguments](#arguments) in the `printf` entry.)
+
+```text
+echo hello     world       # hello world (the extra spaces are gone)
+echo "hello     world"     # hello     world
+echo *                     # a.txt b.txt (every file here)
+echo "*"                   # *
+echo a;echo b              # two commands, so a then b
+echo "a;b"                 # a;b
+```
+
+| Style | Example | What happens inside |
+|---|---|---|
+| None | `echo $HOME *` | Variables expand, spaces split words, `*` expands to filenames, special characters act |
+| Single quotes | `echo '$HOME *'` | **Nothing** expands. Every character is literal. |
+| Double quotes | `echo "$HOME *"` | `$`, `` ` `` and `\` still work, but spaces and `*` stay literal |
+| Backslash | `echo \$HOME` | Makes the **next one character** literal |
+| ANSI-C | `echo $'a\tb'` | `$'...'` turns `\n` and `\t` into a newline and a tab |
+
+Rules of thumb:
+
+- **Default to double quotes** around anything with a variable: `"$name"`, `"$PWD"`, `"$(type -t cd)"`.
+- **Use single quotes** when you want text exactly as typed, such as `'$HOME'`, patterns, and anything with `$` or `!` in it.
+- **Quote anything with a space** in a filename or argument, or it becomes two arguments.
+- **`echo "a\nb"` does not make a newline.** The backslash stays. Use `echo $'a\nb'`, or better, `printf 'a\nb\n'`.
+
+Characters the shell treats as special when unquoted:
+
+```text
+space  tab  *  ?  [ ]  $  `  \  "  '  ;  &  |  <  >  (  )  #  !  ~
+```
+
+#### Getting a Quote Mark into the Text
+
+A single quote cannot go inside single quotes, because there is no escape inside them. Pick one of these:
+
+```text
+echo "it's"              # double quotes around it
+echo 'it'\''s'           # close, escaped quote, reopen
+echo $'it\'s'            # ANSI-C allows \'
+echo "say \"hi\""        # backslash inside double quotes
+echo 'say "hi"'          # or single quotes around double
+echo "cost: \$5"         # \$ keeps a dollar sign literal in double quotes
+```
+
+#### Errors That Quoting Causes
+
+- **A `>` prompt that will not go away.** `echo don't` opens a single quote that never closes, so Bash waits for more input and shows `>`. Press `Ctrl-C` to cancel, then fix the quote.
+- **`event not found`.** In an interactive shell, `!` starts history expansion even inside double quotes: `echo "wow!ok"` fails with `bash: !ok: event not found`. Use single quotes (`'wow!ok'`) or a backslash outside the quotes. This only happens at the prompt, not in scripts.
+- **Files with spaces.** `cat my notes.txt` looks for two files. Write `cat "my notes.txt"`.
+- **A `*` that turns into filenames.** `echo *` prints the files in the folder. Quote it, as in `echo "*"`, to print the star.
+- **Missing closing quote at the end of a script.** Bash reports `unexpected EOF while looking for matching`.
+
+> **Note:** When you are unsure what the shell is going to hand a command, run it through `printf '[%s]\n' ARGS...`, which prints each argument on its own line inside brackets. That shows exactly where the word splits happened.
+
+### Command Substitution
+
+```text
+kind=$(type -t cd)
+echo "cd is a $kind"
+echo "ls is a $(type -t ls)"
+```
+
+Command substitution, written `$(command)`, runs a command and **replaces itself with whatever that command prints**. It is how you capture output into a variable or put it in the middle of another command. Note the dollar sign: it is `$(command)`, not `(command)`.
+
+```text
+$ echo "ls is a $(type -t ls)"
+ls is a file
+```
+
+The shell runs `type -t ls` first, swaps the output into the line, and only then runs `echo` with the finished text. This ties directly to arguments: `echo` never sees `$(type -t ls)`. It sees the result as an argument.
+
+- **Quote it.** Write `"$(command)"`. Unquoted, the output is split on spaces and expanded like any other words: `printf '[%s]\n' $(echo "a  b")` gives `[a]` and `[b]`, while `"$(echo "a  b")"` gives `[a  b]`.
+- **Trailing newlines are removed.** `x=$(printf 'a\n\n\n')` leaves just `a`. Newlines in the middle stay.
+- **It can nest.** Inside `$( )` you can use quotes and more `$( )` without any special escaping: `echo "$(echo "$(echo deep)")"`.
+- **Old style: backticks.** `` `command` `` does the same thing. Prefer `$(command)`, since backticks are hard to read, can't nest cleanly, and confuse quoting.
+- **It runs in a subshell.** A **subshell** is a separate copy of the shell that runs the command and then goes away. Changes it makes to variables disappear with it: `n=$(count=5; echo $count)` sets `n` to `5`, but `count` in your shell is unchanged.
+- **The exit status** of an assignment like `kind=$(type -t nosuchcmd)` is the exit status of the command inside, so `$?` is `1`.
+
+Do not mix it up with similar-looking syntax:
+
+| Syntax | What it is |
+|---|---|
+| `$(command)` | Command substitution: the command's output |
+| `$((2 + 3))` | Arithmetic: the number `5` (see [Strings and Numbers](#strings-and-numbers) under Variables) |
+| `$var` or `${var}` | A variable's value |
+| `<(command)` | Process substitution: the output appears as a temporary file name, as in `cat <(type -t cd)`. See [Process Substitution](#process-substitution) under [Redirection and Pipelines](#redirection-and-pipelines) in the `cat` entry |
+| `(command)` | Runs the command in a subshell, but substitutes nothing |
+
+> **Note:** Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool, and it is covered right after `printf`.
 
 ## `printf` 🐚
 
@@ -306,165 +655,48 @@ echo "-n"             # prints nothing: -n is taken as an option
 printf '%s\n' "-n"    # prints -n
 ```
 
-Put the data in a `%s` placeholder and never in the format itself. A format with `%` or `\` in your data breaks. `printf "$line"` is a bug, and `printf '%s\n' "$line"` is correct. Variables such as `$line` are explained next, under [Variables](#variables).
+Put the data in a `%s` placeholder and never in the format itself. A format with `%` or `\` in your data breaks. `printf "$line"` is a bug, and `printf '%s\n' "$line"` is correct. Variables such as `$line` are explained under [Variables](#variables) in the `echo` entry.
 
 > **Note:** Use `echo` for quick messages you type yourself. Use `printf` whenever the text comes from a variable or a file, or when you need padding, numbers or exact control of the newline.
 
-## Variables
-
-A variable is a named place to keep a value. Set one with `NAME=value`, and read it by putting a `$` in front of the name.
+## `xargs`
 
 ```text
-name=rob              # set (no spaces around the =)
-echo $name            # rob
-echo "Hello, $name"   # Hello, rob
-echo 'Hello, $name'   # Hello, $name (single quotes do not expand)
-echo "${name}ish"     # robish (braces mark where the name ends)
-name=                 # set to empty
-unset name            # remove it
+printf '%s\n' a b c | xargs echo
+printf '%s\n' a b c | xargs -n 1 echo
+printf '%s\n' a b c | xargs -I {} echo "item: {}"
+printf '%s\0' a "b c" | xargs -0 printf '[%s]\n'
 ```
 
-- **No spaces around `=`.** `name = rob` tries to run a command called `name`.
-- **Quote your expansions.** Write `"$name"`, because an unquoted value with spaces or `*` gets split and expanded. Double quotes expand variables, and single quotes do not. See [Quoting](#quoting) below.
-- **Names are case sensitive.** By convention, the variables the shell sets for you are `UPPERCASE` and your own are `lowercase`.
-- **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `kind=$(type -t cd)` or `echo "I am in $(pwd)"`. See [Command Substitution](#command-substitution) for more.
+The `xargs` command turns **input** into **arguments**. It reads words from standard input, then runs another command with those words as its arguments. This is the missing link when a command only takes arguments, but your data is coming down a pipe.
 
-### Assigning a Variable
-
-**Assigning** means giving a variable a value. The form is always `NAME=value`, with the name on the left, an equals sign, and the value on the right, all without spaces:
+A pipe sends text to a command's stdin, and many commands (`echo`, `ls`, `printf`) never read stdin at all. They only look at their arguments. `xargs` bridges the gap:
 
 ```text
-name=rob                       # a word
-greeting="Hello, Rob Smith"    # quotes keep the spaces in the value
-count=5                        # a number (stored as text; see Strings and numbers)
-kind=$(type -t cd)             # the output of a command
-full="$first $last"            # built from other variables
-count=$((count + 1))           # the result of arithmetic
+printf '%s\n' a b c | echo        # prints an empty line: echo ignores stdin
+printf '%s\n' a b c | xargs echo  # a b c: the words became arguments
 ```
 
-- **No spaces around the `=`.** In `name = rob`, Bash sees a command called `name` with two arguments and reports `name: command not found`. In `name= rob`, it runs the command `rob`.
-- **Quote values with spaces.** `bad=Rob Smith` does not set `bad` to `Rob Smith`. The shell reads it as the command `Smith` run with `bad=Rob`, and reports `Smith: command not found`. Write `bad="Rob Smith"`.
-- **Assigning again replaces the old value.** `name=rob` then `name=$name-smith` leaves `rob-smith`.
-- **Several at once.** `a=1 b=2 c=3` sets all three on one line.
-- **Append with `+=`.** `msg=a` then `msg+=b` and `msg+=c` gives `abc`. For a number, `+=` still joins text, so use `$(( ))` to add.
-- **An empty value is not the same as unset.** `x=` sets `x` to empty, and `unset x` removes it. Reading either with `"$x"` gives an empty string, but the variable only exists in the first case.
-- **Reading a variable that was never set** gives an empty string, with no error. A typo in a name quietly becomes nothing.
-- **No `$` when assigning.** The `$` is only for reading. Write `name=rob`, not `$name=rob`.
+With no command, `xargs` defaults to `echo`.
 
-#### Valid Names
+> **Note:** The pipe (`|`) that feeds `xargs` is a kind of redirection: it connects one command's standard output to the next command's standard input. For the details, see [File descriptors](#file-descriptors) and [Pipes](#pipes) under [Redirection and Pipelines](#redirection-and-pipelines). A pipe sends text to **stdin**, and `xargs` is what turns that stdin into **arguments**.
 
-A name may use letters, digits and underscores, and it **cannot start with a digit**. Dashes and dots are not allowed:
+| Option | What it does |
+|---|---|
+| `-n 1` | Give the command at most 1 argument per run, so it runs once per word |
+| `-I {}` | Run once per input line, putting the line wherever `{}` appears |
+| `-0` | Input is separated by null bytes instead of whitespace, which is safe for any filename |
+| `-r` | Do nothing if the input is empty (GNU; see below) |
+| `-P 4` | Run up to 4 commands at the same time |
+| `-p` | Ask before each run |
 
-```text
-user_name=rob      # fine
-_tmp=1             # fine
-count2=5           # fine
-2count=5           # command not found: starts with a digit
-my-var=5           # command not found: a dash is not allowed
-```
+- **Splitting is by whitespace and quotes.** `printf '%s\n' a "b c" | xargs printf '[%s]\n'` gives `[a]`, `[b]`, `[c]`, because `b c` was split in two. This is the same word splitting the shell does, so filenames with spaces break it.
+- **Use `-0` when names can hold spaces.** `printf '%s\0' a "b c" | xargs -0 printf '[%s]\n'` keeps `b c` as one argument, because `printf '%s\0'` ends each item with a null byte and `-0` splits on those. Programs that list files can produce null-separated output too, and later entries cover them.
+- **Empty input still runs the command once.** `xargs echo none < /dev/null` prints `none`. With GNU `xargs`, `-r` stops that, which matters for destructive commands.
+- **It batches.** Given thousands of words, `xargs` splits them into several runs to stay under the system limit on argument length. That is a reason to use it instead of `$(...)` for very long lists.
+- **Parallel work.** `-P` is an easy way to run jobs side by side, but the output order is not guaranteed.
 
-#### Where an Assigned Variable Lives
-
-A variable you assign exists in the **current shell** and in nothing else. Programs you start do not see it. How to pass variables on to them is a separate topic, which we'll cover with the `export` command.
-
-### Strings and Numbers
-
-A string is just text: a sequence of characters such as `hello`, `rob`, or `/home/rob`. Bash really has only one basic type, and it is the string. Every value you put in a variable is stored as text, even when it looks like a number.
-
-```text
-name="Rob Smith"      # a string (quotes keep the space in it)
-count=5               # still stored as the text "5"
-echo "$count"         # 5
-```
-
-A number is a whole number (an integer) that you can do math with. Bash treats text as a number only when you ask it to do arithmetic, and it can only do whole-number math:
-
-```text
-echo $((2 + 3))       # 5
-echo $((count * 2))   # 10
-count=$((count + 1))  # add one to count; now 6
-echo $((7 / 2))       # 3 (the remainder is dropped, there are no decimals)
-echo $((7 % 2))       # 1 (the remainder)
-```
-
-- **`$(( ))` is arithmetic.** Inside it you can leave out the `$` on variable names.
-- **No decimals.** `$((7 / 2))` is `3`, not `3.5`. For decimals you will need another tool, which a later entry will cover.
-- **Text is not a number.** `$((hello + 1))` treats `hello` as an unset variable, which counts as `0`, so you get `1` and no error.
-- **Concatenating is just writing side by side.** `greeting="Hello, $name"` builds a longer string, and `"$count$count"` gives `55`, not `10`.
-
-> **Note:** Bash has other types, including arrays and associative arrays (lists and key-value pairs). We are not covering them yet. For now, think of everything as a string, and use `$(( ))` when you need to do math.
-
-### Variables the Shell Sets for You
-
-```text
-echo "$HOME"       # your home directory
-echo "$USER"       # your login name
-echo "$PATH"       # where the shell looks for commands
-echo "$SHELL"      # your login shell
-echo "$PWD"        # the current directory
-echo "$OLDPWD"     # the previous directory
-echo "$?"          # exit status of the last command (0 means success)
-echo "$$"          # process ID of this shell
-```
-
-`PWD` and `OLDPWD` are the ones to remember for the `pwd` command: the shell updates `PWD` every time you `cd`, so `echo "$PWD"` shows the same answer as `pwd`, and `cd -` uses `OLDPWD` to take you back.
-
-## Quoting
-
-`echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone. (What the shell hands over is called **arguments**, which is explained under [Arguments](#arguments) in the `printf` entry.)
-
-```text
-echo hello     world       # hello world (the extra spaces are gone)
-echo "hello     world"     # hello     world
-echo *                     # a.txt b.txt (every file here)
-echo "*"                   # *
-echo a;echo b              # two commands, so a then b
-echo "a;b"                 # a;b
-```
-
-| Style | Example | What happens inside |
-|---|---|---|
-| None | `echo $HOME *` | Variables expand, spaces split words, `*` expands to filenames, special characters act |
-| Single quotes | `echo '$HOME *'` | **Nothing** expands. Every character is literal. |
-| Double quotes | `echo "$HOME *"` | `$`, `` ` `` and `\` still work, but spaces and `*` stay literal |
-| Backslash | `echo \$HOME` | Makes the **next one character** literal |
-| ANSI-C | `echo $'a\tb'` | `$'...'` turns `\n` and `\t` into a newline and a tab |
-
-Rules of thumb:
-
-- **Default to double quotes** around anything with a variable: `"$name"`, `"$PWD"`, `"$(pwd)"`.
-- **Use single quotes** when you want text exactly as typed, such as `'$HOME'`, patterns, and anything with `$` or `!` in it.
-- **Quote anything with a space** in a filename or argument, or it becomes two arguments.
-- **`echo "a\nb"` does not make a newline.** The backslash stays. Use `echo $'a\nb'`, or better, `printf 'a\nb\n'`.
-
-Characters the shell treats as special when unquoted:
-
-```text
-space  tab  *  ?  [ ]  $  `  \  "  '  ;  &  |  <  >  (  )  #  !  ~
-```
-
-### Getting a Quote Mark into the Text
-
-A single quote cannot go inside single quotes, because there is no escape inside them. Pick one of these:
-
-```text
-echo "it's"              # double quotes around it
-echo 'it'\''s'           # close, escaped quote, reopen
-echo $'it\'s'            # ANSI-C allows \'
-echo "say \"hi\""        # backslash inside double quotes
-echo 'say "hi"'          # or single quotes around double
-echo "cost: \$5"         # \$ keeps a dollar sign literal in double quotes
-```
-
-### Errors That Quoting Causes
-
-- **A `>` prompt that will not go away.** `echo don't` opens a single quote that never closes, so Bash waits for more input and shows `>`. Press `Ctrl-C` to cancel, then fix the quote.
-- **`event not found`.** In an interactive shell, `!` starts history expansion even inside double quotes: `echo "wow!ok"` fails with `bash: !ok: event not found`. Use single quotes (`'wow!ok'`) or a backslash outside the quotes. This only happens at the prompt, not in scripts.
-- **Files with spaces.** `cat my notes.txt` looks for two files. Write `cat "my notes.txt"`.
-- **A `*` that turns into filenames.** `echo *` prints the files in the folder. Quote it, as in `echo "*"`, to print the star.
-- **Missing closing quote at the end of a script.** Bash reports `unexpected EOF while looking for matching`.
-
-> **Note:** When you are unsure what the shell is going to hand a command, run it through `printf '[%s]\n' ARGS...`, which prints each argument on its own line inside brackets. That shows exactly where the word splits happened.
+> **Note:** `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions.
 
 ## `pwd` 🐚
 
@@ -707,246 +939,9 @@ ls -l /etc/h*     # long listing of everything in /etc starting with h
 
 If nothing matches a pattern, the shell passes it through as written and `ls` complains: `ls: cannot access 'nofile': No such file or directory`, and exits with a non-zero status (`2` here).
 
-When its output goes into a pipe or a file, `ls` prints **one name per line** with no columns, so it is easy to hand to other commands. Pipes are covered under [Redirection and Pipelines](#redirection-and-pipelines).
+When its output goes into a pipe or a file, `ls` prints **one name per line** with no columns, so it is easy to hand to other commands. Pipes are covered under [Redirection and Pipelines](#redirection-and-pipelines) in the `cat` entry.
 
 > **Warning:** Do not use the output of `ls` as input to a script or to `xargs`. A name with a space, as in `c d.txt`, gets split into two words, and names can even contain a newline. To work with a list of files, let the shell expand a pattern such as `*.txt` and hand the names over as arguments. Later entries cover safe ways to loop over files.
-
-## Command Substitution
-
-```text
-kind=$(type -t cd)
-echo "cd is a $kind"
-echo "You are in $(pwd)"
-```
-
-Command substitution, written `$(command)`, runs a command and **replaces itself with whatever that command prints**. It is how you capture output into a variable or put it in the middle of another command. Note the dollar sign: it is `$(command)`, not `(command)`.
-
-```text
-$ echo "I am in $(pwd)"
-I am in /home/rob
-```
-
-The shell runs `pwd` first, swaps the output into the line, and only then runs `echo` with the finished text. This ties directly to arguments: `echo` never sees `$(pwd)`. It sees the result as an argument.
-
-- **Quote it.** Write `"$(command)"`. Unquoted, the output is split on spaces and expanded like any other words: `printf '[%s]\n' $(echo "a  b")` gives `[a]` and `[b]`, while `"$(echo "a  b")"` gives `[a  b]`.
-- **Trailing newlines are removed.** `x=$(printf 'a\n\n\n')` leaves just `a`. Newlines in the middle stay.
-- **It can nest.** Inside `$( )` you can use quotes and more `$( )` without any special escaping: `echo "$(echo "$(echo deep)")"`.
-- **Old style: backticks.** `` `command` `` does the same thing. Prefer `$(command)`, since backticks are hard to read, can't nest cleanly, and confuse quoting.
-- **It runs in a subshell.** A **subshell** is a separate copy of the shell that runs the command and then goes away. Changes it makes to variables disappear with it: `n=$(count=5; echo $count)` sets `n` to `5`, but `count` in your shell is unchanged.
-- **The exit status** of an assignment like `kind=$(type -t nosuchcmd)` is the exit status of the command inside, so `$?` is `1`.
-
-Do not mix it up with similar-looking syntax:
-
-| Syntax | What it is |
-|---|---|
-| `$(command)` | Command substitution: the command's output |
-| `$((2 + 3))` | Arithmetic: the number `5` (see [Strings and Numbers](#strings-and-numbers) under Variables) |
-| `$var` or `${var}` | A variable's value |
-| `<(command)` | Process substitution: the output appears as a temporary file name, as in `cat <(echo hi)`. See [Process Substitution](#process-substitution) under Redirection and Pipelines |
-| `(command)` | Runs the command in a subshell, but substitutes nothing |
-
-> **Note:** Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool, and it is covered after [Redirection and Pipelines](#redirection-and-pipelines).
-
-## Redirection and Pipelines
-
-Every command reads input from somewhere and writes output to somewhere. By default it reads from the keyboard and writes to the terminal. **Redirection** changes that, so a command can read from a file, write to a file, or hand its output to another command.
-
-### File Descriptors
-
-A file descriptor is a small number a process uses to refer to something it has open. Three are set up for every program:
-
-| FD | Name | Default | Redirect |
-|---|---|---|---|
-| 0 | stdin | Keyboard | `<` |
-| 1 | stdout | Terminal | `>` or `>>` |
-| 2 | stderr | Terminal | `2>` or `2>>` |
-
-`cat` reads from stdin (0) and writes to stdout (1), and it reports errors on stderr (2). It does not care whether those are a terminal, a file or a pipe, and that is why redirection works. Numbers 3 and up are free for your own use.
-
-### Redirection Operators
-
-```text
-echo hello > a.txt    # stdout to a file, overwriting it
-echo again >> a.txt   # stdout to a file, appending
-cat < a.txt           # a file into stdin
-cat a.txt b.txt > c.txt   # join two files into a third
-cmd 2> err.txt        # stderr to a file
-cmd > all.txt 2>&1    # both to the same file
-cmd 2> /dev/null      # throw errors away
-cmd <<< "text"        # a string into stdin (a here string)
-```
-
-With no file name, `cat > new.txt` writes what you type into `new.txt` until you press `Ctrl-D`.
-
-> **Note:** `>` replaces the file without asking. `cat a.txt > a.txt` empties it before `cat` reads anything. Order matters with `2>&1`: put it after `> file`.
-
-### Pipes
-
-A **pipe**, `|`, connects the standard output of one command to the standard input of the next, with no file in between:
-
-```text
-ls -l /etc | less
-cat /etc/passwd | more
-```
-
-Here `ls` writes its listing to stdout, and `less` reads it from stdin. Each side of a pipe runs in its own subshell (see [Command Substitution](#command-substitution)), so a pipe cannot change variables in your shell. Many commands read only their arguments and never read stdin, so a pipe does nothing for them. `xargs`, covered after this section, bridges that gap.
-
-### Here Strings (`<<<`)
-
-A **here string** feeds a string straight into a command's standard input, with no file and no pipe. Think of it as `<` for text you have in your hand instead of in a file.
-
-```text
-cat <<< "hi there"
-cat <<< "$name"
-cat <<< "hello $name"
-cat <<< 'no $expansion here'
-```
-
-- **The word after `<<<` is expanded** like an ordinary argument. Variables and `$(command)` work inside double quotes, as in `cat <<< "hello $name"`, and single quotes keep the text literal.
-- **A newline is added at the end.** `cat <<< "abc"` prints `abc` and then a newline, just as if you had written `echo abc | cat`.
-- **It replaces `echo ... |`.** `echo "$text" | cat` and `cat <<< "$text"` give the same answer, but the here string avoids the pipe and the extra subshell, and it keeps `echo`'s option problems (`-n`, `-e`) away from your data.
-- **Not a file name.** Unlike `<(command)`, it goes into stdin and never appears as a path, so it only works for commands that read stdin.
-
-When we reach reading input and loops, here strings matter more. A pipe puts the loop in a subshell, so it loses the variables it sets, and a here string does not.
-
-> **Warning:** A here string (`<<<`, three) is **not** a here document (`<<`, two). They look alike and both end up on stdin, but they are different features with different rules. The next section covers the here document and puts the two side by side.
-
-### Here Documents (`<<`)
-
-A **here document** sends a whole **block of text** into a command's standard input. You pick a made-up word as the delimiter. The shell reads the lines that follow, up to a line that contains only that word, and hands them to the command on stdin.
-
-```text
-cat <<EOF
-Hello, $USER.
-You are in $PWD.
-EOF
-```
-
-The delimiter (`EOF` is just the usual choice) can be any word, and it must appear **alone on its own line**, with nothing before or after it. The lines in between are the text.
-
-#### Here Document Versus Here String
-
-| | Here string `<<<` | Here document `<<` |
-|---|---|---|
-| Looks like | `cmd <<< "text"` | `cmd <<EOF` ... `EOF` |
-| Input is | **One** word or quoted string on the same line | A **block** of lines on the following lines |
-| Ends at | The end of that one word | A line with only the delimiter |
-| Delimiter needed | No | Yes |
-| Newline added | Yes, one at the end | Each line has its own |
-| Best for | A single value, such as a variable | Multi-line text, such as a message or config |
-| Quoting rule | Quote the word as in any argument | Quote the **delimiter** to turn off expansion |
-
-In short: `<<<` takes the string right in front of it, and `<<` takes the lines that come after. Mixing them up is a common mistake. `cat <<< EOF` prints the word `EOF`, and `cat << "hi"` waits forever for a line that says `hi`.
-
-#### Stripping Leading Tabs with `<<-`
-
-Indented code makes the closing delimiter hard to place, since it must be alone on its line. Add a dash, `<<-`, and the shell removes **leading tab characters** from every line of the text and from the delimiter line, so you can indent a here document inside a function or loop:
-
-```bash
-if true; then
-	cat <<-EOF
-		Indented with tabs.
-		Still prints flush left.
-	EOF
-fi
-```
-
-- **Only tabs are removed, never spaces.** If your editor turns the Tab key into spaces, `<<-` will not help, and the closing `EOF` will not be recognized. The text then keeps its spaces, and the shell keeps waiting for the delimiter.
-- **It removes tabs from all lines,** including extra levels of indentation. `\t\tdeeper` prints as `deeper`.
-- **A plain `<<` keeps everything,** and its delimiter has to start in the very first column.
-
-> **Warning:** Indent with **tabs**, not spaces, in your shell scripts. `<<-` only strips tabs, so a space-indented here document breaks. ShellCheck reports `SC1040: When using <<-, you can only indent with tabs`, and `shfmt` fails with `unclosed here-document`. The formatter `shfmt` also indents with tabs by default, so tabs keep your scripts consistent with the usual tools.
->
-> Writing whole scripts is outside this cheat sheet, but it is worth knowing now, because it is the first place the difference bites. Set your editor to insert a real tab character for shell files.
-
-#### Quoting the Delimiter Turns off Expansion
-
-```text
-cat <<EOF       # variables and $(commands) are expanded
-cat <<'EOF'     # nothing is expanded: text is literal
-cat <<"EOF"     # same as single quotes
-```
-
-With `<<EOF`, `$USER` and `$(pwd)` in the text are replaced, just as in double quotes. With `<<'EOF'`, they stay exactly as typed, which is what you want when writing a script or config that has its own `$` signs. A here string works differently, since its quoting is on the text itself.
-
-> **Note:** Use a here string for one value you already have, and a here document for a block of text you are typing. A here document is the usual way to write a multi-line file: `cat > notes.txt <<EOF`, then the lines, then `EOF`.
-
-### Clobbering and Noclobber
-
-To clobber a file is to overwrite it. By default `>` clobbers silently, which is how `cat a.txt > a.txt` empties a file.
-
-```text
-set -o noclobber      # same as set -C: > refuses to overwrite an existing file
-cmd > out.txt         # error if out.txt exists: cannot overwrite existing file
-cmd >| out.txt        # >| overrides noclobber for this one command
-cmd >> out.txt        # appending still works
-set +o noclobber      # turn it back off
-```
-
-> **Note:** `noclobber` is **off by default**, so `>` overwrites unless you turn it on. It only protects against `>`. It does not stop other commands that copy, move or delete files from overwriting them, and it does not stop you from appending the wrong thing with `>>`.
-
-To make it permanent you would put `set -o noclobber` in your `~/.bashrc`, the file Bash reads each time you start an interactive shell. We are not ready to do that in this cheat sheet, because `~/.bashrc` hasn't been covered yet. It is mentioned here only because you might land on this section out of order. Turning it on by default can also break scripts that rely on overwriting, so it is a choice and not a rule.
-
-### Process Substitution
-
-Process substitution, written `<(command)`, runs a command and gives you a **file name** to read its output from. It is listed with the look-alikes under [Command Substitution](#command-substitution).
-
-```text
-echo <(true)
-cat <(echo hi)
-cat <(echo one) <(echo two)
-cat < <(echo hi)
-```
-
-> **Warning:** `<(command)` is **not** a redirection by itself. It is replaced by a **file name** that leads to the command's output, usually something like `/dev/fd/63`, which is a file descriptor you can open as a file. `echo <(true)` just prints `/dev/fd/63`. Nothing is connected to any command's standard input.
->
-> That means it works with commands that take a **file name** as an argument, such as `cat <(echo hi)`. To feed it to a command's **standard input**, you still need your own `<` in front of it:
->
-> ```text
-> cat < <(echo hi)     # works: the first < redirects the file name's contents into stdin
-> cat <(echo hi)       # also works, but only because cat accepts a file name
-> ```
->
-> The two `<` characters are different things: `< <(command)` is a redirection followed by a process substitution. Commands that read only stdin, such as `read` (covered in a later entry), need the `< <(command)` form.
-
-## `xargs`
-
-```text
-printf '%s\n' a b c | xargs echo
-printf '%s\n' a b c | xargs -n 1 echo
-printf '%s\n' a b c | xargs -I {} echo "item: {}"
-printf '%s\0' a "b c" | xargs -0 printf '[%s]\n'
-```
-
-The `xargs` command turns **input** into **arguments**. It reads words from standard input, then runs another command with those words as its arguments. This is the missing link when a command only takes arguments, but your data is coming down a pipe.
-
-A pipe sends text to a command's stdin, and many commands (`echo`, `ls`, `printf`) never read stdin at all. They only look at their arguments. `xargs` bridges the gap:
-
-```text
-printf '%s\n' a b c | echo        # prints an empty line: echo ignores stdin
-printf '%s\n' a b c | xargs echo  # a b c: the words became arguments
-```
-
-With no command, `xargs` defaults to `echo`.
-
-> **Note:** The pipe (`|`) that feeds `xargs` is a kind of redirection: it connects one command's standard output to the next command's standard input. For the details, see [File descriptors](#file-descriptors) and [Pipes](#pipes) under [Redirection and Pipelines](#redirection-and-pipelines). A pipe sends text to **stdin**, and `xargs` is what turns that stdin into **arguments**.
-
-| Option | What it does |
-|---|---|
-| `-n 1` | Give the command at most 1 argument per run, so it runs once per word |
-| `-I {}` | Run once per input line, putting the line wherever `{}` appears |
-| `-0` | Input is separated by null bytes instead of whitespace, which is safe for any filename |
-| `-r` | Do nothing if the input is empty (GNU; see below) |
-| `-P 4` | Run up to 4 commands at the same time |
-| `-p` | Ask before each run |
-
-- **Splitting is by whitespace and quotes.** `printf '%s\n' a "b c" | xargs printf '[%s]\n'` gives `[a]`, `[b]`, `[c]`, because `b c` was split in two. This is the same word splitting the shell does, so filenames with spaces break it.
-- **Use `-0` when names can hold spaces.** `printf '%s\0' a "b c" | xargs -0 printf '[%s]\n'` keeps `b c` as one argument, because `printf '%s\0'` ends each item with a null byte and `-0` splits on those. Programs that list files can produce null-separated output too, and later entries cover them.
-- **Empty input still runs the command once.** `xargs echo none < /dev/null` prints `none`. With GNU `xargs`, `-r` stops that, which matters for destructive commands.
-- **It batches.** Given thousands of words, `xargs` splits them into several runs to stay under the system limit on argument length. That is a reason to use it instead of `$(...)` for very long lists.
-- **Parallel work.** `-P` is an easy way to run jobs side by side, but the output order is not guaranteed.
-
-> **Note:** `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions.
 
 ## `bash`
 
@@ -968,9 +963,9 @@ Each idea below was introduced earlier, and this entry is where they are combine
 | Idea | Where it was introduced |
 |---|---|
 | Words on the command line are arguments | [Arguments](#arguments) under `printf` |
-| Quotes keep words together | [Quoting](#quoting) |
-| Variables and `$(...)` | [Variables](#variables) and [Command Substitution](#command-substitution) |
-| Sending output to files, other commands and back | [Redirection and Pipelines](#redirection-and-pipelines) |
+| Quotes keep words together | [Quoting](#quoting) under `echo` |
+| Variables and `$(...)` | [Variables](#variables) and [Command Substitution](#command-substitution) under `echo` |
+| Sending output to files, other commands and back | [Redirection and Pipelines](#redirection-and-pipelines) under `cat` |
 | Turning piped data into arguments | [`xargs`](#xargs) |
 
 ### Running a Command String
