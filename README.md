@@ -2,7 +2,7 @@
 
 A friendly, step-by-step guide to the Linux command line, for anyone. You might be brand new to the terminal, coming over from Windows or macOS, or a longtime user with gaps you would like to fill. You do not need a project, a job or any special equipment. Work through it in order and you will come out the other end a confident command line power user.
 
-> **Join In:** This cheat sheet is free to read, use and share. It is built live, a few commands at a time, during streams on [rwxrob's YouTube channel](https://youtube.com/rwxrob). Come watch, ask questions and follow along as it grows.
+> **Join In:** This cheat sheet is free to read, use and share under a [Creative Commons Attribution-ShareAlike license](#license). It is built live, a few commands at a time, during streams on [rwxrob's YouTube channel](https://youtube.com/rwxrob). Come watch, ask questions and follow along as it grows.
 
 ## Why Learn the Command Line
 
@@ -1046,3 +1046,14 @@ echo "$?"     # 3
 By default `bash` keeps going after a failure. In `bash -c 'echo a; false; echo b'` both `a` and `b` are printed. Use `&&` between commands when each step depends on the one before.
 
 > **Note:** This entry is unfinished by design. Entries that come later will add to it as they use more of what `bash` can do, such as loops and reading input one line at a time.
+
+## License
+
+This cheat sheet is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). The full text is in [LICENSE](LICENSE).
+
+You are free to copy, share, remix and build on it, for any purpose, including commercial use, as long as you:
+
+- **Give credit.** Name the work and its author, link to the license, and say if you made changes. For example: "Linux Command Cheat Sheet by rwxrob, <https://github.com/rwxrob/linux-command-cheat-sheet>, CC BY-SA 4.0."
+- **Share alike.** If you remix or build on it, share your version under the same license.
+
+The commands and examples in it are meant to be typed, copied and used, and the same terms apply to them.
