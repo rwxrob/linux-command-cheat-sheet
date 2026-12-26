@@ -9,3 +9,7 @@ style = "title-case"
 # Paragraphs are written as one line each, so long lines are expected.
 [MD013]
 enabled = false
+
+# The shell mark that tags built-ins is a superscript.
+[MD033]
+allowed-elements = ["sup"]

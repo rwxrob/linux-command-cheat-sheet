@@ -19,30 +19,18 @@ The command line is one of the most useful and portable skills in computing. The
 
 - Each command entry opens with a block of commands to try, then explains them, then adds notes about the traps people fall into.
 - In an example that shows a `$` prompt, do not type the `$`. The lines after the command without a `$` are what it prints. A block with no prompt is just commands for you to type.
-- A 🐚 after a heading means the command is a **built-in**: part of Bash itself. Get help for those with `help NAME`. A heading with no shell is a **program**, a separate file on disk. Get help for those with `man NAME`. Aliases, keywords and functions are other kinds you may meet, and the `type` entry explains them.
+- A tiny <sup>🐚</sup> after a command name means the command is a **built-in**: part of Bash itself. Get help for those with `help NAME`. A name with no shell is a **program**, a separate file on disk. Get help for those with `man NAME`. Aliases, keywords and functions are other kinds you may meet, and the `type` entry explains them.
 - It is not a replacement for the manual. Only the main things are here, the ones that are used all the time, because half of every man page is stuff most people never touch. For opinions and answers to common questions, see the [FAQ](faq.md).
 
 > **Note:** Even though this says Linux, the commands are almost identical on Unix and macOS, with very few exceptions. Where they differ, the entry says so.
 
 ## Contents
 
-1. [`type` 🐚](#type-), what kind of command a name is
-2. [`man`](#man)
-3. [`help` 🐚](#help-)
-4. [`info`](#info)
-5. [`more`](#more)
-6. [`less`](#less)
-7. [`cat`](#cat), with [redirection and pipelines](#redirection-and-pipelines), including file descriptors, here strings, here documents, noclobber and process substitution
-8. [`echo` 🐚](#echo-), with [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution)
-9. [`printf` 🐚](#printf-), with [arguments](#arguments) and parameters
-10. [`xargs`](#xargs)
-11. [`pwd` 🐚](#pwd-)
-12. [`cd` 🐚](#cd-)
-13. [`ls`](#ls)
-14. [`bash`](#bash), where one-line scripting comes together and which grows as later entries add to it
-15. [FAQ](faq.md), starting with whether `man`, `help` and `info` still matter
+[`type`](#type)<sup>🐚</sup> · [`man`](#man) · [`help`](#help)<sup>🐚</sup> · [`info`](#info) · [`more`](#more) · [`less`](#less) · [`cat`](#cat) · [`echo`](#echo)<sup>🐚</sup> · [`printf`](#printf)<sup>🐚</sup> · [`xargs`](#xargs) · [`pwd`](#pwd)<sup>🐚</sup> · [`cd`](#cd)<sup>🐚</sup> · [`ls`](#ls) · [`bash`](#bash) · [FAQ](faq.md)
 
-## `type` 🐚
+The ideas that several commands share live inside the first entry that needs them: [redirection and pipelines](#redirection-and-pipelines) under `cat`, [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution) under `echo`, and [arguments](#arguments) under `printf`.
+
+## `type`<sup>🐚</sup>
 
 ```text
 type cd
@@ -109,7 +97,7 @@ The `man` command provides the primary help system that dates back to the origin
 >
 > Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many virtual machine images leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See the [FAQ](faq.md#do-man-help-and-info-still-matter) at the end.
 
-## `help` 🐚
+## `help`<sup>🐚</sup>
 
 ```text
 help
@@ -354,7 +342,7 @@ cat < <(type -t cd)
 >
 > The two `<` characters are different things: `< <(command)` is a redirection followed by a process substitution. Commands that read only stdin, such as `read` (covered in a later entry), need the `< <(command)` form.
 
-## `echo` 🐚
+## `echo`<sup>🐚</sup>
 
 ```text
 echo hello
@@ -560,7 +548,7 @@ Do not mix it up with similar-looking syntax:
 
 > **Note:** Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool, and it is covered right after `printf`.
 
-## `printf` 🐚
+## `printf`<sup>🐚</sup>
 
 ```text
 printf 'hello\n'
@@ -698,7 +686,7 @@ With no command, `xargs` defaults to `echo`.
 
 > **Note:** `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions.
 
-## `pwd` 🐚
+## `pwd`<sup>🐚</sup>
 
 ```text
 pwd
@@ -752,7 +740,7 @@ They differ only when a symlink is involved. Use `-P` when you need to know wher
 
 > **Note:** In Bash, `pwd` is a built-in, so use `help pwd` for its documentation. There is also a separate program, `/bin/pwd`, which is what `man pwd` shows. `type -a pwd` lists both. The GNU program defaults to the physical path (like `pwd -P`) while the built-in defaults to the logical one, so through a symlink the two can print different answers.
 
-## `cd` 🐚
+## `cd`<sup>🐚</sup>
 
 ```text
 cd /etc
