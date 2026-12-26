@@ -273,6 +273,40 @@ unset name            # remove it
 - **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
 - **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
 
+### Arguments
+
+Everything you type after a command's name is an **argument**. When you press `Enter`, the shell splits the line into **words**, using spaces and tabs as the dividers. The first word is the command, and every word after it is an argument handed to that command.
+
+```
+echo hello world
+```
+
+Here `echo` is the command, and it receives two arguments: `hello` and `world`. `echo` simply prints its arguments, with one space between them. That is why extra spaces in what you typed disappear.
+
+```
+ls -l /etc           # 2 arguments: -l and /etc
+cat a.txt b.txt      # 2 arguments: two files
+echo                 # 0 arguments: prints an empty line
+echo "a b"           # 1 argument: a b
+echo a b             # 2 arguments: a and b
+```
+
+- **Options (flags)** are just arguments that start with `-`, such as `-l` or `-n`. The command decides what they mean, not the shell. That is how `echo -n` is "an option", and why `echo "-n"` swallows your text: the argument looks like an option.
+- **`--` ends the options.** Many programs treat everything after `--` as plain arguments, so `cat -- -x` reads a file named `-x`.
+- **The shell does the splitting, not the command.** By the time `echo` runs, it has only the list of arguments. It cannot tell how many spaces you typed, or whether you used quotes.
+- **Scripts and functions get arguments the same way.** Inside them, `$1` is the first argument, `$2` the second, `$#` is how many there are, and `"$@"` is all of them. For example, after `set -- a "b c"`, `$#` is `2` and `$2` is `b c`.
+
+To see the arguments a command really receives, print them one per line in brackets:
+
+```
+printf '[%s]\n' a   b "c d"
+[a]
+[b]
+[c d]
+```
+
+Three words went in, but the quotes made `c d` a single argument. Controlling where one argument ends and the next begins is exactly what quoting is for.
+
 ### Quoting
 
 `echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone.
