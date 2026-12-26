@@ -1,0 +1,11 @@
+# Headings use title case. Command names are case sensitive, so they must
+# never be capitalized, even when a command is the whole heading. Write every
+# command in a heading as inline code, as in "## `ls`", because rumdl never
+# changes the case of text inside backticks.
+[MD063]
+enabled = true
+style = "title-case"
+
+# Paragraphs are written as one line each, so long lines are expected.
+[MD013]
+enabled = false
