@@ -612,6 +612,61 @@ With no command, `xargs` defaults to `echo`.
 >[!NOTE]
 > `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions. In a modern Bash script, a `while IFS= read -r` loop or `find -exec` is often an alternative.
 
+## pwd 🐚
+
+```
+pwd
+pwd -L
+pwd -P
+echo "$PWD"
+dir=$(pwd)
+```
+
+The `pwd` command prints the full path of the directory you are in, its **p**rint **w**orking **d**irectory. Every relative path you type, like `notes.txt` or `../src`, is worked out from this location. It is the first command to run when you are lost in a shell, especially on a CTF box where the prompt may not show where you are.
+
+```
+$ pwd
+/home/rob/repos
+```
+
+It prints the **absolute** path, starting from `/`, with nothing abbreviated. Your prompt may show only a short form like `~/repos`, but `pwd` always shows the whole thing.
+
+### The PWD variable
+
+Bash keeps the same value in the `PWD` variable (see [Variables the shell sets for you](#variables-the-shell-sets-for-you) under `echo`). The shell updates it every time you `cd`, so these give the same answer:
+
+```
+pwd
+echo "$PWD"
+```
+
+- **`$PWD` is faster** because it just reads a variable instead of running a command, and it works inside a quoted string: `echo "You are in $PWD"`.
+- **`$OLDPWD`** holds the directory you were in before the last `cd`. That is what `cd -` uses to take you back.
+- **Command substitution** captures the output into a variable: `dir=$(pwd)`. See [Command substitution](#command-substitution).
+- **Always quote it:** `"$PWD"`, because a path with a space in it would otherwise split into two arguments.
+
+### Logical and physical paths
+
+If you reached a directory through a symbolic link (a shortcut), there are two correct answers:
+
+```
+$ cd link              # link is a symlink to real
+$ pwd -L
+/tmp/work/link
+$ pwd -P
+/tmp/work/real
+```
+
+- **`-L` (logical)** shows the path the way you typed it to get there, including the link. This is the default in Bash.
+- **`-P` (physical)** shows the real path with every symlink resolved.
+
+They differ only when a symlink is involved. Use `-P` when you need to know where you really are on disk.
+
+### Built-in and program
+
+>[!NOTE]
+> In Bash, `pwd` is a built-in, so use `help pwd` for its documentation. There is also a separate program, `/bin/pwd`, which is what `man pwd` shows. `type -a pwd` lists both. The GNU program defaults to the physical path (like `pwd -P`) while the built-in defaults to the logical one, so through a symlink the two can print different answers.
+
 ## Command substitution
 
 ```
