@@ -194,10 +194,40 @@ cmd 2> err.txt        # stderr to a file
 cmd > all.txt 2>&1    # both to the same file
 cmd 2> /dev/null      # throw errors away
 cmd1 | cmd2           # stdout of cmd1 into stdin of cmd2
+cmd <<< "text"        # a string into stdin (a here string)
 ```
 
 >[!NOTE]
 > `>` replaces the file without asking. `cat a.txt > a.txt` empties it before `cat` reads anything. Order matters with `2>&1`: put it after `> file`.
+
+### Here strings (`<<<`)
+
+A **here string** feeds a string straight into a command's standard input, with no file and no pipe. Think of it as `<` for text you have in your hand instead of in a file.
+
+```
+cat <<< "hi there"
+read -r a b <<< "x y"
+wc -w <<< "$text"
+tr a-z A-Z <<< "shout"
+IFS=, read -r first second <<< "a,b"
+```
+
+- **The word after `<<<` is expanded** like an ordinary argument. Variables and `$(command)` work inside double quotes, as in `cat <<< "hello $name"`, and single quotes keep the text literal.
+- **A newline is added at the end.** `wc -c <<< "abc"` says `4`, not `3`, because the shell appends `\n`. That is usually what line-reading commands expect.
+- **It replaces `echo ... |`.** `echo "$text" | wc -w` and `wc -w <<< "$text"` give the same answer, but the here string avoids the pipe and the extra subshell, and it keeps `echo`'s option problems (`-n`, `-e`) away from your data.
+- **No subshell, so variables survive.** `echo hi | read p` loses `p`, because the right side of a pipe runs in a subshell. `read -r q <<< hi` sets `q` in your shell. This is the same trap as the piped `while` loop under `cat`.
+- **Not a file name.** Unlike `<(command)`, it goes into stdin and never appears as a path, so it only works for commands that read stdin.
+
+Looping over the lines of a string works just like looping over a file:
+
+```bash
+while IFS= read -r line; do
+  printf '> %s\n' "$line"
+done <<< "$lines"
+```
+
+>[!NOTE]
+> The multi-line cousin is the **here document**, `<<WORD`, which sends every line up to a line containing only `WORD` into stdin: `cat <<EOF`, then the text, then `EOF`. A here string is for one value, and a here document is for a block of text. Compare `<<<` (three), `<<` (two) and `<` (one file).
 
 ### Clobbering and noclobber
 
