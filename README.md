@@ -6,7 +6,21 @@ A friendly, step-by-step guide to the Linux command line, for anyone. The comman
 
 ## Why Learn the Command Line
 
-The command line is one of the most useful skills in computing, because it works almost everywhere. The same few commands work on a laptop, on a server in the cloud (a computer you reach over the internet), and on a tiny single-board computer. They also work in a virtual machine (a pretend computer running inside a real one) and when you need to rescue a broken system. Once you can read what a machine is doing and tell it what to do in plain text, you can make the computer do boring work for you. You can fix problems others cannot, and you can work on almost any system you sit down at. It is also much less scary than it looks, because each command is small and the pieces fit together.
+The command line is a way to talk to a computer by typing. It is one of the most useful computer skills, because it works almost everywhere. The same few commands work on:
+
+- your own laptop
+- a server in the cloud (a computer you reach over the internet)
+- a tiny single-board computer (a whole computer about the size of a credit card)
+- a virtual machine (a pretend computer that runs inside a real one)
+- a broken system that you are trying to rescue
+
+Once you can see what a computer is doing and tell it what to do, you can:
+
+- make it do boring work for you
+- fix problems that other people cannot
+- work on almost any machine you sit down at
+
+It is also much less scary than it looks. Each command is small, and the pieces fit together.
 
 ## Two Ways to Use This Cheat Sheet
 
@@ -204,7 +218,16 @@ less +F /var/log/syslog
 
 The `less` command does the same job as `more`, but better. The name is a joke: "less is more." Use it whenever it is available.
 
-> **Note:** Keys: `Space` or `f` forward, `b` back, arrow keys and `PageUp`/`PageDown` also work, `/pattern` search forward, `?pattern` search backward, `n`/`N` next and previous match, `g`/`G` top and bottom, `F` follow a growing file (`Ctrl-C` to stop), `q` quit.
+Keys you will use most while `less` is open:
+
+- `Space` or `f`: go forward one screen.
+- `b`: go back one screen.
+- Arrow keys, `PageUp` and `PageDown`: move around.
+- `/pattern`: search forward for `pattern`. `?pattern` searches backward.
+- `n` and `N`: jump to the next or the previous match.
+- `g` and `G`: jump to the top or the bottom.
+- `F`: follow a file that keeps growing, such as a log. Press `Ctrl-C` to stop.
+- `q`: quit.
 
 ### `more` Versus `less`
 
@@ -397,16 +420,16 @@ cat <(type -t cd) <(type -t ls)
 cat < <(type -t cd)
 ```
 
-> **Warning:** `<(command)` is **not** a redirection by itself. It is replaced by a **file name** that leads to the command's output. The name is usually something like `/dev/fd/63`, a special name that lets you open a file descriptor as if it were a file. Once you have met `echo`, you can see the name for yourself: `echo <(true)` just prints `/dev/fd/63`. Nothing is connected to any command's standard input.
+> **Warning:** `<(command)` is **not** a redirection. It does not connect anything to a command's input. Instead, the shell swaps it for a **file name**. When a command opens that file, it reads the output of your command. The name looks like `/dev/fd/63`. (It is a special name that lets you open a file descriptor as if it were a file.) Once you have met `echo`, you can see one for yourself: `echo <(true)` prints `/dev/fd/63`.
 >
-> That means it works with commands that take a **file name** as an argument, such as `cat <(type -t cd)`. To feed it to a command's **standard input**, you still need your own `<` in front of it:
+> So `<(command)` works with commands that take a **file name**, such as `cat <(type -t cd)`. To send the output to a command's **standard input** (the text it reads, as if you had typed it), you need your own `<` in front:
 >
 > ```text
 > cat < <(type -t cd)     # works: the first < redirects the file name's contents into stdin
 > cat <(type -t cd)       # also works, but only because cat accepts a file name
 > ```
 >
-> The two `<` characters are different things. `< <(command)` is a redirection followed by a process substitution. Commands that read only stdin, such as `read` (covered in a later entry), need the `< <(command)` form.
+> The two `<` characters are different things. `< <(command)` is a redirection followed by a process substitution. Some commands read only standard input, such as `read`, which a later entry covers. They need the `< <(command)` form.
 
 ## `echo`
 
@@ -469,7 +492,13 @@ count=$((count + 1))           # the result of arithmetic
 
 ##### Valid Names
 
-A name may use letters, digits and underscores, and it **cannot start with a digit**. Dashes and dots are not allowed:
+A variable name follows three rules:
+
+- It can use letters, digits and underscores (`_`).
+- It **cannot start with a digit**.
+- It cannot contain dashes or dots.
+
+Here are some examples:
 
 ```text
 user_name=rob      # fine
@@ -525,9 +554,13 @@ echo "$?"          # exit status of the last command (0 means success)
 echo "$$"          # process ID of this shell
 ```
 
-A directory is a folder that holds files. The exit status is a number a command leaves behind to say how it went. A process is a program that is running right now, and its process ID is its number.
+Some words in that list may be new:
 
-`PWD` and `OLDPWD` come up again under `pwd` and `cd`, which come later. The shell updates `PWD` every time you `cd` (change directory). So `echo "$PWD"` shows the same answer as `pwd`, and `cd -` uses `OLDPWD` to take you back.
+- A **directory** is a folder that holds files.
+- An **exit status** is a number a command leaves behind to say how it went. `0` means it worked. Any other number means something went wrong.
+- A **process** is a program that is running right now. Its **process ID** is its number.
+
+`PWD` and `OLDPWD` come up again under `pwd` and `cd`, which come later. The shell updates `PWD` every time you change directory with `cd`. So `echo "$PWD"` shows the same thing as `pwd`. And `cd -` uses `OLDPWD` to take you back.
 
 ### Quoting
 
@@ -793,7 +826,13 @@ echo "$PWD"
 dir=$(pwd)
 ```
 
-The `pwd` command prints the full path of the directory you are in. Its name stands for **p**rint **w**orking **d**irectory. A directory is a folder. A path is the address of a file or folder, like `/home/rob/repos`. A relative path is an address that starts from where you are now. Examples are `notes.txt` or `../src`. `pwd` tells you the place those paths start from. It is the first command to run when you are lost in a shell. (The shell is the program that reads your commands.) It helps most when the prompt does not show where you are. (The prompt is the text the shell shows before you type.)
+The `pwd` command shows where you are. Its name stands for **p**rint **w**orking **d**irectory. Three words will help here:
+
+- A **directory** is a folder.
+- A **path** is the address of a file or folder, such as `/home/rob/repos`.
+- A **relative path** is an address that starts from where you are now, such as `notes.txt` or `../src`.
+
+`pwd` tells you the place that relative paths start from. It is the first command to try when you feel lost. It helps most when your prompt does not show where you are. (The **shell** is the program that reads your commands. The **prompt** is the text it shows before you type.)
 
 ```text
 $ pwd
@@ -1067,13 +1106,13 @@ Each idea below was introduced earlier. This entry is where they are combined:
 
 ### Running a Command String
 
-`bash -c` runs a command line given as a string, then exits. (A string is just a piece of text.) Put the string in **single quotes**. That way, the shell you are typing in does not expand it before the new `bash` sees it:
+`bash -c` runs a command line that you give it as a string, then stops. (A string is just a piece of text.) Put the string in **single quotes**. Then the shell you are typing in leaves it alone, and the new `bash` gets it exactly as you wrote it:
 
 ```text
 bash -c 'echo hello; pwd'
 ```
 
-The new `bash` is a separate process. (A process is a program that is running.) It starts with its own copy of the shell's settings and variables. A `cd` inside it does not move your shell. This is the same reason `cd` has to be a built-in, a command that is part of the shell itself instead of a separate program (see [Built-In, and Why It Must Be](#built-in-and-why-it-must-be)):
+The new `bash` is a separate process. (A process is a program that is running.) It starts with its own copy of your shell's settings and variables. So a `cd` inside it does not move your shell. This is also why `cd` has to be a built-in, which is a command that is part of the shell itself. See [Built-In, and Why It Must Be](#built-in-and-why-it-must-be). Here is the proof:
 
 ```text
 bash -c 'cd /usr; pwd'    # prints /usr
