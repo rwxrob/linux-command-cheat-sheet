@@ -8,7 +8,16 @@ This is my live command cheat sheet that I'll use for doing capture the flags an
 >[!NOTE]
 > Even though this says Linux, the truth is that these commands are almost identical on Unix with very few exceptions.
 
+Each command below is tagged with what kind of thing it is, as `type -t` would report it:
+
+- 🧱 **built-in**: part of Bash itself. Get help with `help NAME`.
+- 📦 **program**: a separate file on disk. Get help with `man NAME`.
+
+Other kinds you may meet are aliases, keywords and functions. See the `type` entry.
+
 ## type
+
+🧱 **built-in**
 
 ```
 type cd
@@ -63,6 +72,8 @@ When you are not sure which to use, run `type NAME` first and let the answer pic
 
 ## man
 
+📦 **program**
+
 ```
 man man
 man ls
@@ -79,6 +90,8 @@ The `man` command provides the primary help system that dates back to the origin
 
 ## help
 
+🧱 **built-in**
+
 ```
 help
 help alias
@@ -92,6 +105,8 @@ The `help` command is a Bash built-in that shows help for other built-ins (like 
 > Running `help` alone lists every built-in. Use `help -d NAME` for a one-line description. For external programs (like `ls`), use `man` or try `ls --help` instead.
 
 ## info
+
+📦 **program**
 
 ```
 info
@@ -107,6 +122,8 @@ The `info` command reads GNU Info manuals, which are longer and more structured 
 
 ## more
 
+📦 **program**
+
 ```
 more file.txt
 ls -l /etc | more
@@ -118,6 +135,8 @@ The `more` command shows a file one screen at a time. It is the original pager a
 > Keys: `Space` next page, `Enter` next line, `/pattern` search forward, `q` quit. Going backward is limited or missing depending on the version, and many versions quit by themselves at the end of the file.
 
 ## less
+
+📦 **program**
 
 ```
 less file.txt
@@ -143,6 +162,8 @@ The `less` command does the same job as `more` but better, and the name is a jok
 Try `less` first, and fall back to `more` if it says `command not found`. Both quit with `q` and advance a page with `Space`.
 
 ## cat
+
+📦 **program**
 
 ```
 cat file.txt
@@ -235,6 +256,8 @@ done 3< text.txt
 ```
 
 ## echo
+
+🧱 **built-in** (a program with the same name also exists)
 
 ```
 echo hello
