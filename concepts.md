@@ -1,0 +1,63 @@
+---
+---
+
+# Concept Index
+
+[Back to the cheat sheet](README.md)
+
+Looking for an idea but not sure which command it belongs to? Find it here. Each concept points to the entry where it is **first introduced**, and to the section inside that entry. Ideas that several commands share live inside the first entry that needs them, so this is where to look first when a name like "redirection" or "quoting" does not match any command.
+
+## Concepts
+
+| Concept | First introduced in |
+|---|---|
+| Absolute and relative paths | [`pwd`](README.md#pwd) |
+| Aliases, keywords and functions | [`type`](README.md#type) |
+| Arguments | [`printf`](README.md#printf), under [Arguments](README.md#arguments) |
+| Arithmetic, `$(( ))` | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
+| Built-ins versus programs | [`type`](README.md#type), under [Why This Explains `help` Versus `man`](README.md#why-this-explains-help-versus-man) |
+| Chaining commands, with `;`, `&&` and the "or" operator | [`bash`](README.md#bash), under [Chaining on One Line](README.md#chaining-on-one-line) |
+| Clobbering and `noclobber` | [`cat`](README.md#cat), under [Clobbering and Noclobber](README.md#clobbering-and-noclobber) |
+| Command substitution, `$(command)` | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
+| Current directory `.` and parent directory `..` | [`cd`](README.md#cd), under [Special Directory Names](README.md#special-directory-names) |
+| Dotfiles and hidden files | [`ls`](README.md#ls), under [Hidden Files](README.md#hidden-files) |
+| Escaping with a backslash | [`echo`](README.md#echo), under [Quoting](README.md#quoting) |
+| Exit status, `$?` | [`echo`](README.md#echo), under [Variables the Shell Sets for You](README.md#variables-the-shell-sets-for-you) |
+| File descriptors | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
+| Globbing and wildcards, `*` | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`ls`](README.md#ls), under [The Shell and `ls`](README.md#the-shell-and-ls) |
+| Help for a command | [`type`](README.md#type), then [`man`](README.md#man), [`help`](README.md#help) and [`info`](README.md#info) |
+| Here documents, `<<` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |
+| Here strings, `<<<` | [`cat`](README.md#cat), under [Here Strings](README.md#here-strings-) |
+| History expansion, `!` | [`echo`](README.md#echo), under [Errors That Quoting Causes](README.md#errors-that-quoting-causes) |
+| Home directory, `~` | [`cd`](README.md#cd), under [Special Directory Names](README.md#special-directory-names) |
+| Inodes and hard links | [`ls`](README.md#ls), under [Common Options](README.md#common-options) |
+| Options and flags | [`printf`](README.md#printf), under [More About Arguments](README.md#more-about-arguments) |
+| Pagers and paging | [`more`](README.md#more) and [`less`](README.md#less) |
+| Parameters | [`printf`](README.md#printf), under [Parameters and Arguments](README.md#parameters-and-arguments) |
+| Permissions | [`ls`](README.md#ls), under [The Long Listing](README.md#the-long-listing) |
+| Pipes | [`cat`](README.md#cat), under [Pipes](README.md#pipes) |
+| Positional parameters, `$1` and `$#` | [`printf`](README.md#printf), under [More About Arguments](README.md#more-about-arguments) |
+| Previous directory, `cd -` and `OLDPWD` | [`cd`](README.md#cd), under [How `cd` Uses PWD and OLDPWD](README.md#how-cd-uses-pwd-and-oldpwd) |
+| Process substitution, `<(command)` | [`cat`](README.md#cat), under [Process Substitution](README.md#process-substitution) |
+| Quoting | [`echo`](README.md#echo), under [Quoting](README.md#quoting) |
+| Redirection, `>`, `>>` and `<` | [`cat`](README.md#cat), under [Redirection and Pipelines](README.md#redirection-and-pipelines) |
+| Running a script file | [`bash`](README.md#bash), under [Running a File](README.md#running-a-file) |
+| Standard input, output and error | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
+| Strings and numbers | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
+| Subshells | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
+| Symbolic links | [`pwd`](README.md#pwd), under [Logical and Physical Paths](README.md#logical-and-physical-paths) |
+| Tabs, ShellCheck and `shfmt` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |
+| Variables and assigning them | [`echo`](README.md#echo), under [Variables](README.md#variables) |
+| Word splitting | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`printf`](README.md#printf), under [Arguments](README.md#arguments) |
+| Null-separated input, `xargs -0` | [`xargs`](README.md#xargs) |
+| Turning piped input into arguments | [`xargs`](README.md#xargs) |
+
+## Not Covered Yet
+
+These are on the way. When they are added, they will be listed above with the entry that introduces them:
+
+- Environment variables and `export`
+- Functions and scripts, including the shebang line
+- Loops and reading input one line at a time with `read`
+- Setting permissions with `chmod`
+- Searching with `grep` and `find`

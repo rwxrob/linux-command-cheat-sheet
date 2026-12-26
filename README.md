@@ -28,7 +28,7 @@ The command line is one of the most useful and portable skills in computing. The
 
 [`type`](#type) [`man`](#man) [`help`](#help) [`info`](#info) [`more`](#more) [`less`](#less) [`cat`](#cat) [`echo`](#echo) [`printf`](#printf) [`xargs`](#xargs) [`pwd`](#pwd) [`cd`](#cd) [`ls`](#ls) [`bash`](#bash)
 
-The ideas that several commands share live inside the first entry that needs them: [redirection and pipelines](#redirection-and-pipelines) under `cat`, [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution) under `echo`, and [arguments](#arguments) under `printf`. Answers to common questions and a few opinions are in the [FAQ](faq.md), starting with whether `man`, `help` and `info` still matter.
+The ideas that several commands share live inside the first entry that needs them: [redirection and pipelines](#redirection-and-pipelines) under `cat`, [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution) under `echo`, and [arguments](#arguments) under `printf`. Looking for a concept and not sure which command it goes with? Try the [concept index](concepts.md). Answers to common questions and a few opinions are in the [FAQ](faq.md), starting with whether `man`, `help` and `info` still matter.
 
 ## `type`
 
