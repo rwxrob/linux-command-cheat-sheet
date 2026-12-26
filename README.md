@@ -52,6 +52,43 @@ The `info` command reads GNU Info manuals, which are longer and more structured 
 >[!NOTE]
 > Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page.
 
+## more
+
+```
+more file.txt
+ls -l /etc | more
+```
+
+The `more` command shows a file one screen at a time. It is the original pager and is on nearly every Unix and Linux system, including stripped-down ones where `less` is missing. Learn it because sometimes it is the only pager you have.
+
+>[!NOTE]
+> Keys: `Space` next page, `Enter` next line, `/pattern` search forward, `q` quit. Going backward is limited or missing depending on the version, and many versions quit by themselves at the end of the file.
+
+## less
+
+```
+less file.txt
+ls -l /etc | less
+less +F /var/log/syslog
+```
+
+The `less` command does the same job as `more` but better, and the name is a joke: "less is more." Use it whenever it is available.
+
+>[!NOTE]
+> Keys: `Space` or `f` forward, `b` back, arrow keys and `PageUp`/`PageDown` also work, `/pattern` search forward, `?pattern` search backward, `n`/`N` next and previous match, `g`/`G` top and bottom, `F` follow a growing file (`Ctrl-C` to stop), `q` quit.
+
+### more vs. less
+
+| | `more` | `less` |
+|---|---|---|
+| Scroll back | Limited or missing | Yes |
+| Search | Forward only | Forward and backward, with `n`/`N` |
+| Large files | May read the whole file first | Starts at once |
+| At end of file | Often quits | Stays open until `q` |
+| Availability | Nearly everywhere | Almost everywhere, sometimes missing on minimal systems |
+
+Try `less` first, and fall back to `more` if it says `command not found`. Both quit with `q` and advance a page with `Space`.
+
 ## Do man, help and info still matter?
 
 >[!NOTE]
