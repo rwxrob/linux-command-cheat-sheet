@@ -15,6 +15,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Aliases, keywords and functions | [`type`](README.md#type) |
 | Arguments | [`printf`](README.md#printf), under [Arguments](README.md#arguments) |
 | Arithmetic, `$(( ))` | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
+| Backticks, the older form of command substitution | [`echo`](README.md#echo), under [Backticks, the Older Form](README.md#backticks-the-older-form) |
 | Built-ins versus programs | [`type`](README.md#type), under [Why This Explains `help` Versus `man`](README.md#why-this-explains-help-versus-man) |
 | Chaining commands, with `;`, `&&` and the "or" operator | [`bash`](README.md#bash), under [Chaining on One Line](README.md#chaining-on-one-line) |
 | Clobbering and `noclobber` | [`cat`](README.md#cat), under [Clobbering and Noclobber](README.md#clobbering-and-noclobber) |
