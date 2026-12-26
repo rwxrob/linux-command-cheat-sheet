@@ -181,6 +181,56 @@ while IFS= read -r line <&3; do
 done 3< text.txt
 ```
 
+## echo
+
+```
+echo hello
+echo "hello   world"
+echo -n "no newline"
+echo "$HOME"
+echo "$PWD"
+```
+
+The `echo` command prints its arguments to standard output, separated by single spaces, followed by a newline. It is how you show a message or look at what a variable holds.
+
+>[!NOTE]
+> `echo` is a Bash built-in (see `help echo`), and there is also a separate `/bin/echo` program. Their options differ between shells and systems, and a value that looks like an option (such as `-n` or `-e`) is eaten. For anything exact or unpredictable, use `printf`, which comes next.
+
+### Variables in Bash
+
+A variable is a named place to keep a value. Set one with `NAME=value`, and read it by putting a `$` in front of the name.
+
+```
+name=rob              # set (no spaces around the =)
+echo $name            # rob
+echo "Hello, $name"   # Hello, rob
+echo 'Hello, $name'   # Hello, $name (single quotes do not expand)
+echo "${name}ish"     # robish (braces mark where the name ends)
+name=                 # set to empty
+unset name            # remove it
+```
+
+- **No spaces around `=`.** `name = rob` tries to run a command called `name`.
+- **Quote your expansions.** Write `"$name"`, because an unquoted value with spaces or `*` gets split and expanded. Double quotes expand variables, and single quotes do not.
+- **Shell variables and environment variables.** A plain variable exists only in the current shell. `export NAME=value` (or `export NAME` afterward) hands a copy to every program that shell starts. `env` lists the exported ones, and `set` lists everything.
+- **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
+- **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
+
+### Variables the shell sets for you
+
+```
+echo "$HOME"       # your home directory
+echo "$USER"       # your login name
+echo "$PATH"       # where the shell looks for commands
+echo "$SHELL"      # your login shell
+echo "$PWD"        # the current directory
+echo "$OLDPWD"     # the previous directory
+echo "$?"          # exit status of the last command (0 means success)
+echo "$$"          # process ID of this shell
+```
+
+`PWD` and `OLDPWD` are the ones to remember for the `pwd` command: the shell updates `PWD` every time you `cd`, so `echo "$PWD"` shows the same answer as `pwd`, and `cd -` uses `OLDPWD` to take you back.
+
 ## Do man, help and info still matter?
 
 >[!NOTE]
