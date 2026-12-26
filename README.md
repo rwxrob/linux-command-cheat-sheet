@@ -766,6 +766,20 @@ They differ only when a symlink is involved. Use `-P` when you need to know wher
 
 > **Note:** In Bash, `pwd` is a built-in, so use `help pwd` for its documentation. There is also a separate program, `/bin/pwd`, which is what `man pwd` shows. `type -a pwd` lists both. The GNU program defaults to the physical path (like `pwd -P`) while the built-in defaults to the logical one, so through a symlink the two can print different answers.
 
+### Choosing Which One Runs
+
+When you type a name, Bash picks the first match in this order: an alias, then a built-in, then a program. `type -a pwd` lists every match in that order. To pick a different one, change how you type it:
+
+```text
+pwd         # an alias if you have one, otherwise the built-in
+\pwd        # skips any alias, so the built-in runs
+/bin/pwd    # the program itself
+```
+
+> **Tip:** Put a backslash in front of a command name, as in `\pwd` or `\ls`, to run the real command when an alias has taken over the name. Quoting the name turns off alias lookup, and the backslash is the shortest quote (see [Quoting](#quoting)). This is handy when an alias changes what a command does, such as adding colors or extra options, and you want the plain behavior.
+
+The backslash only skips **aliases**. It does not skip a built-in, so `\pwd` still runs the built-in `pwd`. To run the program instead, type its full path, which `type -a pwd` shows. With `-L` and `-P` that difference matters: in a directory reached through a symlink, `\pwd` prints the logical path and `/bin/pwd` prints the physical one.
+
 ## `cd`
 
 🐚 **Bash built-in.** Help: `help cd`.
@@ -886,7 +900,7 @@ $ ls dir
 sub
 ```
 
-It is a program (see `man ls`), and `type ls` shows where it lives. Your interactive shell may also wrap it in an alias that adds colors. `type ls` tells you.
+It is a program (see `man ls`), and `type ls` shows where it lives. Your interactive shell may also wrap it in an alias that adds colors. `type ls` tells you, and `\ls` runs the real `ls` without the alias (see [Choosing Which One Runs](#choosing-which-one-runs) under `pwd`).
 
 ### Hidden Files
 

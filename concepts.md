@@ -44,6 +44,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Quoting | [`echo`](README.md#echo), under [Quoting](README.md#quoting) |
 | Redirection, `>`, `>>` and `<` | [`cat`](README.md#cat), under [Redirection and Pipelines](README.md#redirection-and-pipelines) |
 | Running a script file | [`bash`](README.md#bash), under [Running a File](README.md#running-a-file) |
+| Skipping an alias, with `\ls` or `\pwd` | [`pwd`](README.md#pwd), under [Choosing Which One Runs](README.md#choosing-which-one-runs) |
 | Standard input, output and error | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
 | Strings and numbers | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Subshells | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
