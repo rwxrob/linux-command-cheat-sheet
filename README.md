@@ -23,8 +23,6 @@ The command line is one of the most useful and portable skills in computing. The
 - It is not a replacement for the manual. Only the main things are here, the ones that are used all the time, because half of every man page is stuff most people never touch. For opinions and answers to common questions, see the [FAQ](faq.md).
 
 > **Note:** Even though this says Linux, the commands are almost identical on Unix and macOS, with very few exceptions. Where they differ, the entry says so.
->
-> **Note:** This cheat sheet is a work in progress. Many more entries will be added over time, each one building on the concepts introduced by the entries before it. Expect the list to grow at the end, and the earlier entries to get small fixes as later ones show what they were missing.
 
 ## Contents
 
