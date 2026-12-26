@@ -24,20 +24,9 @@ The command line is one of the most useful and portable skills in computing. The
 
 > **Note:** Even though this says Linux, the commands are almost identical on Unix and macOS, with very few exceptions. Where they differ, the entry says so.
 
-## No Project Needed, but Projects Help
+## Capture the Flag
 
-You can learn everything here without a project. Skills stick better when you use them for something, though, and a small made-up project is plenty. Here are ideas that fit what each part of the cheat sheet teaches. Try one as you go, and come back to it as new entries are added:
-
-- **Tour a new machine.** Open a fresh virtual machine, cloud shell, Raspberry Pi or Windows Subsystem for Linux. Use `type`, `man` and `help` to learn what is installed, `cat` to read system files such as `/etc/os-release`, and `ls` to see what is where.
-- **Keep a command line journal.** Add one line a day to a file with `echo` and `>>`, then read it back with `less`, or newest-first with `tac`. It becomes a log of what you learned.
-- **Build a welcome message.** Use a here document to write a message that greets you by name using variables, then show it with `cat`.
-- **Create a treasure hunt.** Make a small tree of folders with `cd` and `echo`, hide clues in dotfiles and notes, and write them with here documents. Then ask a friend to find the flag using `ls -a`, `cd` and `cat`. It is a mini capture the flag.
-- **Map your home directory.** Save the output of `ls -R` to a file, read it, and write notes about what lives where. It is a good way to get comfortable with paths.
-- **Write one-line tools.** Combine what you know with `bash -c`, pipes and `&&` to make a few useful one-liners, and keep the good ones in your journal.
-
-### Capture the Flag
-
-This cheat sheet began as a personal reference for capture the flag competitions, and that is still the best test of it. We plan to run live capture the flag sessions on the stream, and we will do them using this cheat sheet: only the commands it has taught so far, plus whatever we find we wish it had. Those sessions, and any you invent yourself, make a fun project. Hiding and finding flags uses nearly everything here. Follow [the channel](https://youtube.com/rwxrob) for when they happen.
+This cheat sheet began as a personal reference for capture the flag competitions, and that is still the best test of it. We plan to run live capture the flag sessions on the stream, and we will do them using this cheat sheet: only the commands it has taught so far, plus whatever we find we wish it had. Hiding and finding flags uses nearly everything here. Follow [the channel](https://youtube.com/rwxrob) for when they happen.
 
 > **Note:** This cheat sheet is a work in progress. Many more entries will be added over time, each one building on the concepts introduced by the entries before it. Expect the list to grow at the end, and the earlier entries to get small fixes as later ones show what they were missing.
 
