@@ -841,6 +841,12 @@ ls -A       # almost all: hidden files, but not . and ..
 
 The dot only affects how `ls` and the shell's `*` treat the name. It is a normal file in every other way.
 
+- **It is a naming convention, not protection.** Anyone can read a hidden file, and you can open it, edit it or delete it like any other. Hiding only keeps your listings tidy.
+- **They are called dotfiles.** Programs keep per-user settings in them, usually in your home directory: `.bashrc` for Bash, `.ssh` for SSH keys, `.gitconfig` for Git. Your home directory has many that `ls` alone never shows, so run `ls -a ~` to see them.
+- **`.` and `..` are real entries in every directory.** They are the current directory and its parent, which is why `ls -a` lists them and why `cd ..` works (see `cd`).
+- **`*` does not match dotfiles.** Pattern `*` skips names that start with a dot, so `echo *` leaves out `.hidden`. To match them, write the dot yourself: `.*`.
+- **`.*` may also match `.` and `..`.** Recent Bash (5.2 and later) leaves those two out, but older versions and some other shells include them, so a command like `rm -r .*` can reach up into the parent directory. Be careful with `.*`, and prefer naming the files you mean.
+
 ### The long listing
 
 `ls -l` shows one file per line with its details:
