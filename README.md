@@ -499,6 +499,9 @@ printf '%s\n' a b c | xargs echo  # a b c: the words became arguments
 
 With no command, `xargs` defaults to `echo`.
 
+>[!NOTE]
+> The pipe (`|`) that feeds `xargs` is a kind of redirection: it connects one command's standard output to the next command's standard input. For the details, see [File descriptors](#file-descriptors) and [Redirection](#redirection) under `cat`. A pipe sends text to **stdin**, and `xargs` is what turns that stdin into **arguments**.
+
 | Option | What it does |
 |---|---|
 | `-n 1` | Give the command at most 1 argument per run, so it runs once per word |
