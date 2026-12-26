@@ -181,6 +181,84 @@ while IFS= read -r line <&3; do
 done 3< text.txt
 ```
 
+## echo
+
+```
+echo hello
+echo "hello   world"
+echo -n "no newline"
+echo "$HOME"
+echo "$PWD"
+```
+
+The `echo` command prints its arguments to standard output, separated by single spaces, followed by a newline. It is how you show a message or look at what a variable holds.
+
+>[!NOTE]
+> `echo` is a Bash built-in (see `help echo`), and there is also a separate `/bin/echo` program. Their options differ between shells and systems, and a value that looks like an option (such as `-n` or `-e`) is eaten. For anything exact or unpredictable, use `printf`, which comes next.
+
+### Variables in Bash
+
+A variable is a named place to keep a value. Set one with `NAME=value`, and read it by putting a `$` in front of the name.
+
+```
+name=rob              # set (no spaces around the =)
+echo $name            # rob
+echo "Hello, $name"   # Hello, rob
+echo 'Hello, $name'   # Hello, $name (single quotes do not expand)
+echo "${name}ish"     # robish (braces mark where the name ends)
+name=                 # set to empty
+unset name            # remove it
+```
+
+- **No spaces around `=`.** `name = rob` tries to run a command called `name`.
+- **Quote your expansions.** Write `"$name"`, because an unquoted value with spaces or `*` gets split and expanded. Double quotes expand variables, and single quotes do not.
+- **Shell variables and environment variables.** A plain variable exists only in the current shell. `export NAME=value` (or `export NAME` afterward) hands a copy to every program that shell starts. `env` lists the exported ones, and `set` lists everything.
+- **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
+- **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
+
+### Strings and numbers
+
+A string is just text: a sequence of characters such as `hello`, `rob`, or `/home/rob`. Bash really has only one basic type, and it is the string. Every value you put in a variable is stored as text, even when it looks like a number.
+
+```
+name="Rob Smith"      # a string (quotes keep the space in it)
+count=5               # still stored as the text "5"
+echo "$count"         # 5
+```
+
+A number is a whole number (an integer) that you can do math with. Bash treats text as a number only when you ask it to do arithmetic, and it can only do whole-number math:
+
+```
+echo $((2 + 3))       # 5
+echo $((count * 2))   # 10
+count=$((count + 1))  # add one to count; now 6
+echo $((7 / 2))       # 3 (the remainder is dropped, there are no decimals)
+echo $((7 % 2))       # 1 (the remainder)
+```
+
+- **`$(( ))` is arithmetic.** Inside it you can leave out the `$` on variable names.
+- **No decimals.** `$((7 / 2))` is `3`, not `3.5`. For decimals use another tool such as `bc` or `awk`.
+- **Text is not a number.** `$((hello + 1))` treats `hello` as an unset variable, which counts as `0`, so you get `1` and no error.
+- **Concatenating is just writing side by side.** `greeting="Hello, $name"` builds a longer string, and `"$count$count"` gives `55`, not `10`.
+
+>[!NOTE]
+> Bash has other types, including arrays and associative arrays (lists and key-value pairs). We are not covering them yet. For now, think of everything as a string, and use `$(( ))` when you need to do math.
+
+### Variables the shell sets for you
+
+```
+echo "$HOME"       # your home directory
+echo "$USER"       # your login name
+echo "$PATH"       # where the shell looks for commands
+echo "$SHELL"      # your login shell
+echo "$PWD"        # the current directory
+echo "$OLDPWD"     # the previous directory
+echo "$?"          # exit status of the last command (0 means success)
+echo "$$"          # process ID of this shell
+```
+
+`PWD` and `OLDPWD` are the ones to remember for the `pwd` command: the shell updates `PWD` every time you `cd`, so `echo "$PWD"` shows the same answer as `pwd`, and `cd -` uses `OLDPWD` to take you back.
+
 ## Do man, help and info still matter?
 
 >[!NOTE]
