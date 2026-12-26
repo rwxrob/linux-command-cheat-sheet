@@ -273,6 +273,116 @@ unset name            # remove it
 - **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
 - **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
 
+### Arguments
+
+Everything you type after a command's name is an **argument**. When you press `Enter`, the shell splits the line into **words**, using spaces and tabs as the dividers. The first word is the command, and every word after it is an argument handed to that command.
+
+```
+echo hello world
+```
+
+Here `echo` is the command, and it receives two arguments: `hello` and `world`. `echo` simply prints its arguments, with one space between them. That is why extra spaces in what you typed disappear.
+
+#### Parameters and arguments
+
+People often mix up these two words, but they are different sides of the same thing:
+
+- A **parameter** is a named slot that says "a value is expected here." It belongs to the command (or function) and is part of how it was written. It describes what the command can receive.
+- An **argument** is the actual value you put into that slot when you run the command.
+
+Think of a parameter as a blank on a form, and the argument as what you write in the blank. For example, `cat` has a parameter for "the file to read". `cat notes.txt` supplies `notes.txt` as the argument that fills it.
+
+In your own functions and scripts, the parameters are the positional names `$1`, `$2` and so on, and the arguments are whatever the caller types:
+
+```
+greet() { echo "Hello, $1"; }   # $1 is the parameter: a name is expected here
+greet Rob                       # Rob is the argument that fills it
+```
+
+`man` pages and `--help` list a command's parameters (often shown as `FILE` or `NAME` in capitals). You supply the arguments.
+
+```
+ls -l /etc           # 2 arguments: -l and /etc
+cat a.txt b.txt      # 2 arguments: two files
+echo                 # 0 arguments: prints an empty line
+echo "a b"           # 1 argument: a b
+echo a b             # 2 arguments: a and b
+```
+
+- **Options (flags)** are just arguments that start with `-`, such as `-l` or `-n`. The command decides what they mean, not the shell. That is how `echo -n` is "an option", and why `echo "-n"` swallows your text: the argument looks like an option.
+- **`--` ends the options.** Many programs treat everything after `--` as plain arguments, so `cat -- -x` reads a file named `-x`.
+- **The shell does the splitting, not the command.** By the time `echo` runs, it has only the list of arguments. It cannot tell how many spaces you typed, or whether you used quotes.
+- **Scripts and functions get arguments the same way.** Inside them, `$1` is the first argument, `$2` the second, `$#` is how many there are, and `"$@"` is all of them. For example, after `set -- a "b c"`, `$#` is `2` and `$2` is `b c`.
+
+To see the arguments a command really receives, print them one per line in brackets:
+
+```
+printf '[%s]\n' a   b "c d"
+[a]
+[b]
+[c d]
+```
+
+Three words went in, but the quotes made `c d` a single argument. Controlling where one argument ends and the next begins is exactly what quoting is for.
+
+### Quoting
+
+`echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone.
+
+```
+echo hello     world       # hello world (the extra spaces are gone)
+echo "hello     world"     # hello     world
+echo *                     # a.txt b.txt (every file here)
+echo "*"                   # *
+echo a;echo b              # two commands, so a then b
+echo "a;b"                 # a;b
+```
+
+| Style | Example | What happens inside |
+|---|---|---|
+| None | `echo $HOME *` | Variables expand, spaces split words, `*` expands to filenames, special characters act |
+| Single quotes | `echo '$HOME *'` | **Nothing** expands. Every character is literal. |
+| Double quotes | `echo "$HOME *"` | `$`, `` ` `` and `\` still work, but spaces and `*` stay literal |
+| Backslash | `echo \$HOME` | Makes the **next one character** literal |
+| ANSI-C | `echo $'a\tb'` | `$'...'` turns `\n` and `\t` into a newline and a tab |
+
+Rules of thumb:
+
+- **Default to double quotes** around anything with a variable: `"$name"`, `"$PWD"`, `"$(date)"`.
+- **Use single quotes** when you want text exactly as typed, such as `'$HOME'`, patterns, and anything with `$` or `!` in it.
+- **Quote anything with a space** in a filename or argument, or it becomes two arguments.
+- **`echo "a\nb"` does not make a newline.** The backslash stays. Use `echo $'a\nb'`, or better, `printf 'a\nb\n'`.
+
+Characters the shell treats as special when unquoted:
+
+```
+space  tab  *  ?  [ ]  $  `  \  "  '  ;  &  |  <  >  (  )  #  !  ~
+```
+
+#### Getting a quote mark into the text
+
+A single quote cannot go inside single quotes, because there is no escape inside them. Pick one of these:
+
+```
+echo "it's"              # double quotes around it
+echo 'it'\''s'           # close, escaped quote, reopen
+echo $'it\'s'            # ANSI-C allows \'
+echo "say \"hi\""        # backslash inside double quotes
+echo 'say "hi"'          # or single quotes around double
+echo "cost: \$5"         # \$ keeps a dollar sign literal in double quotes
+```
+
+#### Errors that quoting causes
+
+- **A `>` prompt that will not go away.** `echo don't` opens a single quote that never closes, so Bash waits for more input and shows `>`. Press `Ctrl-C` to cancel, then fix the quote.
+- **`event not found`.** In an interactive shell, `!` starts history expansion even inside double quotes: `echo "wow!ok"` fails with `bash: !ok: event not found`. Use single quotes (`'wow!ok'`) or a backslash outside the quotes. This only happens at the prompt, not in scripts.
+- **Files with spaces.** `cat my notes.txt` looks for two files. Write `cat "my notes.txt"`.
+- **A `*` that turns into filenames.** `echo *` prints the files in the folder. Quote it, as in `echo "*"`, to print the star.
+- **Missing closing quote at the end of a script.** Bash reports `unexpected EOF while looking for matching`.
+
+>[!NOTE]
+> When you are unsure what the shell is going to hand a command, run it through `printf '[%s]\n' ARGS...`, which prints each argument on its own line inside brackets. That shows exactly where the word splits happened.
+
 ### Strings and numbers
 
 A string is just text: a sequence of characters such as `hello`, `rob`, or `/home/rob`. Bash really has only one basic type, and it is the string. Every value you put in a variable is stored as text, even when it looks like a number.
