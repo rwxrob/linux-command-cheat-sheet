@@ -8,16 +8,11 @@ This is my live command cheat sheet that I'll use for doing capture the flags an
 >[!NOTE]
 > Even though this says Linux, the truth is that these commands are almost identical on Unix with very few exceptions.
 
-Each command below is tagged with what kind of thing it is, as `type -t` would report it:
+A 🐚 after a heading means the command is a **built-in**: part of Bash itself. Get help for those with `help NAME`. A heading with no shell is a **program**, a separate file on disk. Get help for those with `man NAME`.
 
-- 🧱 **built-in**: part of Bash itself. Get help with `help NAME`.
-- 📦 **program**: a separate file on disk. Get help with `man NAME`.
+Aliases, keywords and functions are other kinds you may meet. See the `type` entry.
 
-Other kinds you may meet are aliases, keywords and functions. See the `type` entry.
-
-## type
-
-🧱 **built-in**
+## type 🐚
 
 ```
 type cd
@@ -72,8 +67,6 @@ When you are not sure which to use, run `type NAME` first and let the answer pic
 
 ## man
 
-📦 **program**
-
 ```
 man man
 man ls
@@ -88,9 +81,7 @@ The `man` command provides the primary help system that dates back to the origin
 >
 > Most of the time, you won't need to use this command because you can just use your AI agent, but sometimes you might not have it. Unfortunately, the man command is frequently omitted from modern Linux distributions because it takes up too much space for all those man pages unnecessarily. Ubuntu Minimal, for example, does not include it, which many capture the flag and other virtual machine systems will not have on it because it just takes too much space and it's unnecessary. But it's still good to know just in case you don't have access to your agent, even though it's probably largely deprecated.
 
-## help
-
-🧱 **built-in**
+## help 🐚
 
 ```
 help
@@ -106,8 +97,6 @@ The `help` command is a Bash built-in that shows help for other built-ins (like 
 
 ## info
 
-📦 **program**
-
 ```
 info
 info ls
@@ -122,8 +111,6 @@ The `info` command reads GNU Info manuals, which are longer and more structured 
 
 ## more
 
-📦 **program**
-
 ```
 more file.txt
 ls -l /etc | more
@@ -135,8 +122,6 @@ The `more` command shows a file one screen at a time. It is the original pager a
 > Keys: `Space` next page, `Enter` next line, `/pattern` search forward, `q` quit. Going backward is limited or missing depending on the version, and many versions quit by themselves at the end of the file.
 
 ## less
-
-📦 **program**
 
 ```
 less file.txt
@@ -162,8 +147,6 @@ The `less` command does the same job as `more` but better, and the name is a jok
 Try `less` first, and fall back to `more` if it says `command not found`. Both quit with `q` and advance a page with `Space`.
 
 ## cat
-
-📦 **program**
 
 ```
 cat file.txt
@@ -255,9 +238,7 @@ while IFS= read -r line <&3; do
 done 3< text.txt
 ```
 
-## echo
-
-🧱 **built-in** (a program with the same name also exists)
+## echo 🐚
 
 ```
 echo hello
