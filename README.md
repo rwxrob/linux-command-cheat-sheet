@@ -316,6 +316,51 @@ echo "$$"          # process ID of this shell
 
 `PWD` and `OLDPWD` are the ones to remember for the `pwd` command: the shell updates `PWD` every time you `cd`, so `echo "$PWD"` shows the same answer as `pwd`, and `cd -` uses `OLDPWD` to take you back.
 
+## printf 🐚
+
+```
+printf 'hello\n'
+printf '%s\n' "hello world"
+printf '%s is %d years old\n' Rob 30
+printf '%5d|%-5d|%05d\n' 42 42 42
+printf '%.2f\n' 3.14159
+printf -v out '%03d' 7
+```
+
+The `printf` command prints text exactly as you describe it. The first argument is a **format**, and the rest are values that fill in the format's placeholders. It is the precise, predictable version of `echo`. Like `echo`, it is a Bash built-in, and a program with the same name exists too.
+
+Unlike `echo`, `printf` adds **no newline** by itself. You have to put `\n` in the format.
+
+| Placeholder | Meaning | Example |
+|---|---|---|
+| `%s` | a string | `printf '%s\n' hello` |
+| `%d` | a whole number | `printf '%d\n' 42` |
+| `%f` | a decimal number | `printf '%.2f\n' 3.14159` prints `3.14` |
+| `%x` / `%o` | hexadecimal / octal | `printf '%x\n' 255` prints `ff` |
+| `%q` | quoted so the shell can reuse it | `printf '%q\n' 'a b'` prints `a\ b` |
+| `%%` | a literal percent sign | `printf '100%%\n'` |
+
+- **Widths and padding.** `%5d` pads to 5 wide, `%-5d` pads on the right, and `%05d` pads with zeros.
+- **Reuses the format.** If there are more values than placeholders, the format repeats: `printf '%s\n' a b c` prints three lines. This is a handy way to print one item per line.
+- **Escapes.** `\n` is a newline, `\t` is a tab, and `\\` is a backslash.
+- **`-v NAME`** stores the result in a variable instead of printing it, which is a Bash feature: `printf -v out '%03d' 7` sets `out` to `007`.
+- **Decimals work here.** Bash's own `$(( ))` math has no decimals, but `printf` can format them. It cannot calculate with them.
+- **Bad numbers.** `printf '%d\n' abc` prints an error, returns a non-zero exit status, and uses `0`.
+
+### Why prefer printf to echo
+
+`echo` guesses. A value like `-n` or `-e` is taken as an option, and whether `\n` is expanded depends on the shell and the system. `printf` does what the format says every time:
+
+```
+echo "-n"             # prints nothing: -n is taken as an option
+printf '%s\n' "-n"    # prints -n
+```
+
+Put the data in a `%s` placeholder and never in the format itself. A format with `%` or `\` in your data breaks. `printf "$line"` is a bug, and `printf '%s\n' "$line"` is correct. This is the form we used for reading a file line by line under `cat`.
+
+>[!NOTE]
+> Use `echo` for quick messages you type yourself. Use `printf` whenever the text comes from a variable or a file, or when you need padding, numbers or exact control of the newline.
+
 ## Do man, help and info still matter?
 
 >[!NOTE]
