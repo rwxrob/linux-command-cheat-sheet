@@ -105,6 +105,16 @@ The `cat` command prints files to the screen. The name comes from "concatenate" 
 >[!NOTE]
 > Use `cat` for short files. For long ones use `less`, so the text doesn't scroll past you. `cat -n` numbers the lines. `cat > new.txt` writes what you type into a file until you press `Ctrl-D`.
 
+### Related: tac and bat
+
+```
+tac file.txt
+bat file.txt
+```
+
+- **`tac`** is `cat` spelled backwards, and it does the same thing backwards: it prints the lines of a file in reverse order, last line first. It is handy for reading logs newest-first, as in `tac /var/log/syslog | less`. It is part of GNU coreutils, so it is on most Linux systems, but often missing on macOS.
+- **`bat`** is a nicer `cat` with syntax highlighting, line numbers and automatic paging. It is not installed by default, so learn `cat` first. On Debian and Ubuntu the package is `bat` but the command is `batcat`. When its output goes to a pipe or file it acts like plain `cat`.
+
 ### File descriptors
 
 A file descriptor is a small number a process uses to refer to something it has open. Three are set up for every program:
