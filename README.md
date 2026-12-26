@@ -361,9 +361,50 @@ unset name            # remove it
 
 - **No spaces around `=`.** `name = rob` tries to run a command called `name`.
 - **Quote your expansions.** Write `"$name"`, because an unquoted value with spaces or `*` gets split and expanded. Double quotes expand variables, and single quotes do not.
-- **Shell variables and environment variables.** A plain variable exists only in the current shell. `export NAME=value` (or `export NAME` afterward) hands a copy to every program that shell starts. `env` lists the exported ones, and `set` lists everything.
-- **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
+- **Names are case sensitive.** By convention, the variables the shell sets for you are `UPPERCASE` and your own are `lowercase`.
 - **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`. See [Command substitution](#command-substitution) for more.
+
+#### Assigning a variable
+
+**Assigning** means giving a variable a value. The form is always `NAME=value`, with the name on the left, an equals sign, and the value on the right, all without spaces:
+
+```
+name=rob                       # a word
+greeting="Hello, Rob Smith"    # quotes keep the spaces in the value
+count=5                        # a number (stored as text; see Strings and numbers)
+today=$(date +%F)              # the output of a command
+full="$first $last"            # built from other variables
+count=$((count + 1))           # the result of arithmetic
+```
+
+- **No spaces around the `=`.** In `name = rob`, Bash sees a command called `name` with two arguments and reports `name: command not found`. In `name= rob`, it runs the command `rob`.
+- **Quote values with spaces.** `bad=Rob Smith` does not set `bad` to `Rob Smith`. The shell reads it as the command `Smith` run with `bad=Rob`, and reports `Smith: command not found`. Write `bad="Rob Smith"`.
+- **Assigning again replaces the old value.** `name=rob` then `name=$name-smith` leaves `rob-smith`.
+- **Several at once.** `a=1 b=2 c=3` sets all three on one line.
+- **Append with `+=`.** `msg=a` then `msg+=b` and `msg+=c` gives `abc`. For a number, `+=` still joins text, so use `$(( ))` to add.
+- **An empty value is not the same as unset.** `x=` sets `x` to empty, and `unset x` removes it. Reading either with `"$x"` gives an empty string, but the variable only exists in the first case.
+- **Reading a variable that was never set** gives an empty string, with no error. A typo in a name quietly becomes nothing.
+- **No `$` when assigning.** The `$` is only for reading. Write `name=rob`, not `$name=rob`.
+
+##### Valid names
+
+A name may use letters, digits and underscores, and it **cannot start with a digit**. Dashes and dots are not allowed:
+
+```
+user_name=rob      # fine
+_tmp=1             # fine
+count2=5           # fine
+2count=5           # command not found: starts with a digit
+my-var=5           # command not found: a dash is not allowed
+```
+
+##### Where an assigned variable lives
+
+A variable you assign exists in the **current shell** and in nothing else. Programs you start do not see it. How to pass variables on to them is a separate topic, which we'll cover with the `export` command.
+
+##### Making one read-only
+
+`readonly NAME=value` assigns it and then locks it, so later assignments fail with `NAME: readonly variable`. It is a built-in, so use `help readonly`.
 
 ### Quoting
 
