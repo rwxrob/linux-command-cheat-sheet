@@ -1,10 +1,10 @@
-# Headings use title case, except that the names of commands stay exactly as
-# typed, because commands are case sensitive. Add each new command that gets
-# its own entry to ignore-words.
+# Headings use title case. Command names are case sensitive, so they must
+# never be capitalized, even when a command is the whole heading. Write every
+# command in a heading as inline code, as in "## `ls`", because rumdl never
+# changes the case of text inside backticks.
 [MD063]
 enabled = true
 style = "title-case"
-ignore-words = ["type", "man", "help", "info", "more", "less", "cat", "echo", "printf", "pwd", "cd", "ls", "xargs", "tac", "bat"]
 
 # Paragraphs are written as one line each, so long lines are expected.
 [MD013]

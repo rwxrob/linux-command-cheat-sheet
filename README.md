@@ -33,9 +33,9 @@ Read it from top to bottom. The entries run in the order they build on each othe
 15. [Command Substitution](#command-substitution)
 16. [Redirection and Pipelines](#redirection-and-pipelines), with file descriptors, pipes, here strings, here documents, noclobber and process substitution
 17. [`xargs`](#xargs)
-18. [Do man, help and info Still Matter?](#do-man-help-and-info-still-matter)
+18. [Do `man`, `help` and `info` Still Matter?](#do-man-help-and-info-still-matter)
 
-## type 🐚
+## `type` 🐚
 
 ```text
 type cd
@@ -72,7 +72,7 @@ bash: type: nosuchcmd: not found
 - **`-p`** prints just the file path, and prints nothing for built-ins.
 - **Exit status.** `type` returns 0 when it finds the name and 1 when it does not, so a script can use it to check that a tool is installed. Exit status is covered under [Variables](#variables).
 
-### Why This Explains help Versus man
+### Why This Explains `help` Versus `man`
 
 Built-ins and keywords are part of Bash itself, not separate programs, so they have no man page of their own. Programs on disk are the opposite. `help` is Bash's own documentation for its built-ins, and `man` covers the files on your system:
 
@@ -87,7 +87,7 @@ When you are not sure which to use, run `type NAME` first and let the answer pic
 
 > **Note:** `type` is the portable way to ask this question. The older `which` is an external program that only looks for files, so it cannot see aliases, built-ins or keywords. `command -v NAME` is the other POSIX-standard way to ask.
 
-## man
+## `man`
 
 ```text
 man man
@@ -100,9 +100,9 @@ The `man` command provides the primary help system that dates back to the origin
 
 > **Note:** RTFM ("Read The Fine Manual") is a common saying in the Linux and Unix world, aimed at someone who has not done the work to understand how something works. It is a lot like saying "let me Google that for you."
 >
-> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See [Do man, help and info Still Matter?](#do-man-help-and-info-still-matter) at the end.
+> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See [Do `man`, `help` and `info` Still Matter?](#do-man-help-and-info-still-matter) at the end.
 
-## help 🐚
+## `help` 🐚
 
 ```text
 help
@@ -115,7 +115,7 @@ The `help` command is a Bash built-in that shows help for other built-ins (like 
 
 > **Note:** Running `help` alone lists every built-in. Use `help -d NAME` for a one-line description. For external programs (like `ls`), use `man` or try `ls --help` instead.
 
-## info
+## `info`
 
 ```text
 info
@@ -128,7 +128,7 @@ The `info` command reads GNU Info manuals, which are longer and more structured 
 
 > **Note:** Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page.
 
-## more
+## `more`
 
 ```text
 more file.txt
@@ -139,7 +139,7 @@ The `more` command shows a file one screen at a time. It is the original pager a
 
 > **Note:** Keys: `Space` next page, `Enter` next line, `/pattern` search forward, `q` quit. Going backward is limited or missing depending on the version, and many versions quit by themselves at the end of the file.
 
-## less
+## `less`
 
 ```text
 less file.txt
@@ -151,7 +151,7 @@ The `less` command does the same job as `more` but better, and the name is a jok
 
 > **Note:** Keys: `Space` or `f` forward, `b` back, arrow keys and `PageUp`/`PageDown` also work, `/pattern` search forward, `?pattern` search backward, `n`/`N` next and previous match, `g`/`G` top and bottom, `F` follow a growing file (`Ctrl-C` to stop), `q` quit.
 
-### more Versus less
+### `more` Versus `less`
 
 | | `more` | `less` |
 |---|---|---|
@@ -163,7 +163,7 @@ The `less` command does the same job as `more` but better, and the name is a jok
 
 Try `less` first, and fall back to `more` if it says `command not found`. Both quit with `q` and advance a page with `Space`.
 
-## cat
+## `cat`
 
 ```text
 cat file.txt
@@ -176,7 +176,7 @@ The `cat` command prints files to the screen. The name comes from "concatenate" 
 
 > **Note:** Use `cat` for short files. For long ones use `less`, so the text doesn't scroll past you. `cat -n` numbers the lines. With no file name, `cat` copies what you type to the screen until you press `Ctrl-D`. That becomes useful once you can redirect, which is covered under [Redirection and Pipelines](#redirection-and-pipelines).
 
-### Related: tac and bat
+### Related: `tac` and `bat`
 
 ```text
 tac file.txt
@@ -186,7 +186,7 @@ bat file.txt
 - **`tac`** is `cat` spelled backwards, and it does the same thing backwards: it prints the lines of a file in reverse order, last line first. It is handy for reading logs newest-first, as in `tac /var/log/syslog`. It is part of GNU coreutils, so it is on most Linux systems, but often missing on macOS.
 - **`bat`** is a nicer `cat` with syntax highlighting, line numbers and automatic paging. It is not installed by default, so learn `cat` first. On Debian and Ubuntu the package is `bat` but the command is `batcat`. When its output goes to a pipe or file it acts like plain `cat`.
 
-## echo 🐚
+## `echo` 🐚
 
 ```text
 echo hello
@@ -200,7 +200,7 @@ The `echo` command prints its arguments to standard output, separated by single 
 
 > **Note:** `echo` is a Bash built-in (see `help echo`), and there is also a separate `/bin/echo` program. Their options differ between shells and systems, and a value that looks like an option (such as `-n` or `-e`) is eaten. For anything exact or unpredictable, use `printf`, which comes next.
 
-## printf 🐚
+## `printf` 🐚
 
 ```text
 printf 'hello\n'
@@ -286,7 +286,7 @@ printf '[%s]\n' a   b "c d"
 
 Three words went in, but the quotes made `c d` a single argument. Controlling where one argument ends and the next begins is exactly what quoting is for. See [Quoting](#quoting) below.
 
-### Why Prefer printf to echo
+### Why Prefer `printf` to `echo`
 
 `echo` guesses. A value like `-n` or `-e` is taken as an option, and whether `\n` is expanded depends on the shell and the system. `printf` does what the format says every time:
 
@@ -455,7 +455,7 @@ echo "cost: \$5"         # \$ keeps a dollar sign literal in double quotes
 
 > **Note:** When you are unsure what the shell is going to hand a command, run it through `printf '[%s]\n' ARGS...`, which prints each argument on its own line inside brackets. That shows exactly where the word splits happened.
 
-## pwd 🐚
+## `pwd` 🐚
 
 ```text
 pwd
@@ -509,7 +509,7 @@ They differ only when a symlink is involved. Use `-P` when you need to know wher
 
 > **Note:** In Bash, `pwd` is a built-in, so use `help pwd` for its documentation. There is also a separate program, `/bin/pwd`, which is what `man pwd` shows. `type -a pwd` lists both. The GNU program defaults to the physical path (like `pwd -P`) while the built-in defaults to the logical one, so through a symlink the two can print different answers.
 
-## cd 🐚
+## `cd` 🐚
 
 ```text
 cd /etc
@@ -531,7 +531,7 @@ $ pwd
 
 `cd` prints nothing when it works, and prints an error when it cannot move, such as `cd: /nonexistent: No such file or directory` with a non-zero exit status.
 
-### cd and PWD and OLDPWD
+### How `cd` Uses PWD and OLDPWD
 
 `cd` works by updating two variables that the shell keeps (see [The PWD Variable](#the-pwd-variable) under `pwd`):
 
@@ -604,7 +604,7 @@ The shell expands a `~` at the start of a word to your home directory, the path 
 
 > **Note:** `cd` is a built-in (see `help cd`), and `man cd` finds nothing, as we saw under `type`. It has to be a built-in. A program runs in a separate process, and a process can only change **its own** directory, so a separate `cd` program would change its own location and exit, leaving your shell where it was. For the same reason, `$(cd /usr; pwd)` changes nothing in your shell. The `cd` happens inside a subshell (a separate copy of the shell, explained under [Command Substitution](#command-substitution)), and your `PWD` stays the same.
 
-## ls
+## `ls`
 
 ```text
 ls
@@ -684,7 +684,7 @@ Options combine into one word, so `ls -lAh` means `-l -A -h`. A common pair is `
 - **`ls -ld dir`** is how you see the details of a directory itself. `ls -l dir` would list what is inside it, and `-d` stops that.
 - **`ls -i`** shows each file's **inode number**. An inode is the filesystem's record for a file: its type, owner, permissions, size and where its data lives. It does not hold the name. A directory is a list that maps names to inode numbers, so one file can have several names. Two names with the same inode number are hard links to the same file.
 
-### ls and the Shell
+### The Shell and `ls`
 
 The shell, not `ls`, expands patterns like `*`. By the time `ls` runs, `ls *.txt` has become `ls a.txt b.txt "c d.txt"`, a list of arguments. See [Arguments](#arguments) under `printf`.
 
@@ -898,7 +898,7 @@ cat < <(echo hi)
 >
 > The two `<` characters are different things: `< <(command)` is a redirection followed by a process substitution. Commands that read only stdin, such as `read` (covered in a later entry), need the `< <(command)` form.
 
-## xargs
+## `xargs`
 
 ```text
 printf '%s\n' a b c | xargs echo
@@ -937,7 +937,7 @@ With no command, `xargs` defaults to `echo`.
 
 > **Note:** `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions.
 
-## Do man, help and info Still Matter?
+## Do `man`, `help` and `info` Still Matter?
 
 > **Note:** This is opinion, not reference.
 
