@@ -8,50 +8,6 @@ This is my live command cheat sheet that I'll use for doing capture the flags an
 >[!NOTE]
 > Even though this says Linux, the truth is that these commands are almost identical on Unix with very few exceptions.
 
-## man
-
-```
-man man
-man ls
-man pwd
-man info
-```
-
-The `man` command provides the primary help system that dates back to the origins of Unix and used to actually be printed out and put on the bookshelf.
-
->[!NOTE]
->RTFM Read the fancy manual, or alternative is a common term used in the Linux and Unix world when someone has not done the work to understand how something works. Sort of like saying, let me Google that for you.
->
-> Most of the time, you won't need to use this command because you can just use your AI agent, but sometimes you might not have it. Unfortunately, the man command is frequently omitted from modern Linux distributions because it takes up too much space for all those man pages unnecessarily. Ubuntu Minimal, for example, does not include it, which many capture the flag and other virtual machine systems will not have on it because it just takes too much space and it's unnecessary. But it's still good to know just in case you don't have access to your agent, even though it's probably largely deprecated.
-
-## help
-
-```
-help
-help alias
-help cd
-help -d cd
-```
-
-The `help` command is a Bash built-in that shows help for other built-ins (like `cd`, `alias`, and `export`). Use it when `man` has nothing to say, which happens because built-ins are not separate programs and often have no man page of their own.
-
->[!NOTE]
-> Running `help` alone lists every built-in. Use `help -d NAME` for a one-line description. For external programs (like `ls`), use `man` or try `ls --help` instead.
-
-## info
-
-```
-info
-info ls
-info coreutils
-info --usage ls
-```
-
-The `info` command reads GNU Info manuals, which are longer and more structured than man pages. They are split into linked nodes you can navigate, much like web pages. It is mostly useful for GNU tools such as `coreutils`, `bash` and `sed`.
-
->[!NOTE]
-> Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page.
-
 ## type
 
 ```
@@ -104,6 +60,50 @@ When you are not sure which to use, run `type NAME` first and let the answer pic
 
 >[!NOTE]
 > `type` is the portable way to ask this question. The older `which` is an external program that only looks for files, so it cannot see aliases, built-ins or keywords. `command -v NAME` is the other POSIX-standard way to ask.
+
+## man
+
+```
+man man
+man ls
+man pwd
+man info
+```
+
+The `man` command provides the primary help system that dates back to the origins of Unix and used to actually be printed out and put on the bookshelf.
+
+>[!NOTE]
+>RTFM Read the fancy manual, or alternative is a common term used in the Linux and Unix world when someone has not done the work to understand how something works. Sort of like saying, let me Google that for you.
+>
+> Most of the time, you won't need to use this command because you can just use your AI agent, but sometimes you might not have it. Unfortunately, the man command is frequently omitted from modern Linux distributions because it takes up too much space for all those man pages unnecessarily. Ubuntu Minimal, for example, does not include it, which many capture the flag and other virtual machine systems will not have on it because it just takes too much space and it's unnecessary. But it's still good to know just in case you don't have access to your agent, even though it's probably largely deprecated.
+
+## help
+
+```
+help
+help alias
+help cd
+help -d cd
+```
+
+The `help` command is a Bash built-in that shows help for other built-ins (like `cd`, `alias`, and `export`). Use it when `man` has nothing to say, which happens because built-ins are not separate programs and often have no man page of their own.
+
+>[!NOTE]
+> Running `help` alone lists every built-in. Use `help -d NAME` for a one-line description. For external programs (like `ls`), use `man` or try `ls --help` instead.
+
+## info
+
+```
+info
+info ls
+info coreutils
+info --usage ls
+```
+
+The `info` command reads GNU Info manuals, which are longer and more structured than man pages. They are split into linked nodes you can navigate, much like web pages. It is mostly useful for GNU tools such as `coreutils`, `bash` and `sed`.
+
+>[!NOTE]
+> Basic keys: `n` next node, `p` previous node, `u` up a level, `Enter` follow a link, `/` search, `q` quit. If a tool has no info page, `info` usually falls back to showing its man page.
 
 ## more
 
