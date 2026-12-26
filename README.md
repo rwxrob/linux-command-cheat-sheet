@@ -33,7 +33,8 @@ Read it from top to bottom. The entries run in the order they build on each othe
 15. [Command Substitution](#command-substitution)
 16. [Redirection and Pipelines](#redirection-and-pipelines), with file descriptors, pipes, here strings, here documents, noclobber and process substitution
 17. [`xargs`](#xargs)
-18. [Appendix A: Do `man`, `help` and `info` Still Matter?](#appendix-a-do-man-help-and-info-still-matter)
+18. [`bash`](#bash), where one-line scripting comes together and which grows as later entries add to it
+19. [Appendix A: Do `man`, `help` and `info` Still Matter?](#appendix-a-do-man-help-and-info-still-matter)
 
 ## `type` 🐚
 
@@ -936,6 +937,88 @@ With no command, `xargs` defaults to `echo`.
 - **Parallel work.** `-P` is an easy way to run jobs side by side, but the output order is not guaranteed.
 
 > **Note:** `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions.
+
+## `bash`
+
+```text
+bash --version
+bash -c 'echo hello; pwd'
+bash hello.sh
+bash hello.sh a "b c"
+```
+
+The `bash` command is the shell itself, the program that reads the commands you type, runs them, and gives you a prompt. Everything in this cheat sheet so far has been typed into a `bash` that was already running. Running `bash` yourself lets you start a new shell, run a single command line from a string, or run a file full of commands.
+
+This is the last entry on purpose. It is where **one-line scripting** comes together, and it grows each time a new entry introduces something it uses. Right now it covers what the earlier entries make possible. More will be added at the end of the list.
+
+### What `bash` Builds On
+
+Each idea below was introduced earlier, and this entry is where they are combined:
+
+| Idea | Where it was introduced |
+|---|---|
+| Words on the command line are arguments | [Arguments](#arguments) under `printf` |
+| Quotes keep words together | [Quoting](#quoting) |
+| Variables and `$(...)` | [Variables](#variables) and [Command Substitution](#command-substitution) |
+| Sending output to files, other commands and back | [Redirection and Pipelines](#redirection-and-pipelines) |
+| Turning piped data into arguments | [`xargs`](#xargs) |
+
+### Running a Command String
+
+`bash -c` runs a command line given as a string, then exits. The string should be in **single quotes**, so the calling shell does not expand it first:
+
+```text
+bash -c 'echo hello; pwd'
+```
+
+The new `bash` is a separate process, so it starts with its own copy of the shell's state. A `cd` inside it does not move your shell, which is the same reason `cd` has to be a built-in (see [Built-In, and Why It Must Be](#built-in-and-why-it-must-be)):
+
+```text
+bash -c 'cd /usr; pwd'    # prints /usr
+pwd                       # still where you were
+```
+
+### Arguments After the String
+
+Words after the string become the arguments of that one-line script. The **first** one is `$0`, the script's name, and the rest are `$1`, `$2` and so on:
+
+```text
+bash -c 'echo "[$0] [$1] [$2]"' name one "two words"
+```
+
+That prints `[name] [one] [two words]`. The quotes around `two words` keep it as one argument, exactly as in [Arguments](#arguments). Because the first word is taken as `$0`, `bash -c 'echo "$#"' a b c` prints `2`, not `3`. Many people put a throwaway word such as `_` first so that `$1` is really the first argument.
+
+### Running a File
+
+`bash` followed by a file name runs the commands in that file. Arguments after the file name arrive as `$1`, `$2` and so on, the same as above:
+
+```text
+echo 'echo "$1 and $2"' > args.sh
+bash args.sh a "b c"
+```
+
+The first line uses a redirect to create the file, as in [Redirection Operators](#redirection-operators), and the second prints `a and b c`. Add `-n` to check a file for syntax errors without running it: `bash -n args.sh`.
+
+### Chaining on One Line
+
+Several commands can share a line, joined by an operator that says when the next one runs:
+
+- **`;`** runs the next command no matter what: `echo a; echo b`
+- **`&&`** runs the next command only if the last one **succeeded**: `type cd && echo found`
+- **`||`** runs the next command only if the last one **failed**: `type nosuchcmd 2> /dev/null || echo missing`
+
+Success and failure come from the **exit status**: `0` means success and anything else means failure. The special variable `$?` holds the status of the last command (see [Variables the Shell Sets for You](#variables-the-shell-sets-for-you)):
+
+```text
+type nosuchcmd > /dev/null 2>&1
+echo "$?"     # 1
+bash -c 'exit 3'
+echo "$?"     # 3
+```
+
+By default `bash` keeps going after a failure. In `bash -c 'echo a; false; echo b'` both `a` and `b` are printed. Use `&&` between commands when each step depends on the one before.
+
+> **Note:** This entry is unfinished by design. Entries that come later will add to it as they use more of what `bash` can do, such as loops and reading input one line at a time.
 
 ## Appendix A: Do `man`, `help` and `info` Still Matter?
 
