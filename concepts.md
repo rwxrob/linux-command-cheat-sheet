@@ -13,7 +13,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 |---|---|
 | Absolute and relative paths | [`pwd`](README.md#pwd) |
 | Aliases, keywords and functions | [`type`](README.md#type) |
-| Arguments | [`printf`](README.md#printf), under [Arguments](README.md#arguments) |
+| Arguments | [`type`](README.md#type), under [Arguments, Options and Flags](README.md#arguments-options-and-flags), and in depth under [`printf`](README.md#printf), in [Arguments](README.md#arguments) |
 | Arithmetic, `$(( ))` | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Backticks, the older form of command substitution | [`echo`](README.md#echo), under [Backticks, the Older Form](README.md#backticks-the-older-form) |
 | Built-ins versus programs | [`type`](README.md#type), under [Why This Explains `help` Versus `man`](README.md#why-this-explains-help-versus-man) |
@@ -33,7 +33,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | History expansion, `!` | [`echo`](README.md#echo), under [Errors That Quoting Causes](README.md#errors-that-quoting-causes) |
 | Home directory, `~` | [`cd`](README.md#cd), under [Special Directory Names](README.md#special-directory-names) |
 | Inodes and hard links | [`ls`](README.md#ls), under [Common Options](README.md#common-options) |
-| Options and flags | [`printf`](README.md#printf), under [More About Arguments](README.md#more-about-arguments) |
+| Options, flags and `--` | [`type`](README.md#type), under [Arguments, Options and Flags](README.md#arguments-options-and-flags) |
 | Pagers and paging | [`more`](README.md#more) and [`less`](README.md#less) |
 | Parameters | [`printf`](README.md#printf), under [Parameters and Arguments](README.md#parameters-and-arguments) |
 | Permissions | [`ls`](README.md#ls), under [The Long Listing](README.md#the-long-listing) |
@@ -48,6 +48,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Strings and numbers | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Subshells | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
 | Symbolic links | [`pwd`](README.md#pwd), under [Logical and Physical Paths](README.md#logical-and-physical-paths) |
+| Tab completion | [`type`](README.md#type), under [Tab Completion](README.md#tab-completion) |
 | Tabs, ShellCheck and `shfmt` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |
 | Variables and assigning them | [`echo`](README.md#echo), under [Variables](README.md#variables) |
 | Word splitting | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`printf`](README.md#printf), under [Arguments](README.md#arguments) |

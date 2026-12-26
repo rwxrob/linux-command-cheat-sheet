@@ -14,6 +14,8 @@ The command line is one of the most useful and portable skills in computing. The
 2. **Look it up.** Forgot a command? Use the [Contents](#contents) to jump straight to it. Each command entry begins with the examples most people need, then explains them, so you can stop reading as soon as you have your answer.
 
 > **Tip:** If you only have time for one habit, make it this one: when something surprises you, run `type NAME` and then `help NAME` or `man NAME`. The first entries teach exactly that.
+>
+> **Tip:** The other habit worth building from day one is pressing **Tab**. It completes names for you, and pressing it twice prints the possibilities. Try it for everything. See [Tab Completion](#tab-completion) in the `type` entry.
 
 ### How Each Entry Works
 
@@ -83,6 +85,60 @@ help ls      # bash: help: no help topics match `ls'
 When you are not sure which to use, run `type NAME` first and let the answer pick the command. A built-in with the same name as a program (like `echo` or `pwd`) can behave a little differently from the program, and `type -a` shows you both.
 
 > **Note:** `type` is the portable way to ask this question. The older `which` is an external program that only looks for files, so it cannot see aliases, built-ins or keywords. `command -v NAME` is the other POSIX-standard way to ask.
+
+### Arguments, Options and Flags
+
+Every command line is a command name followed by words. You have already seen several in this entry:
+
+```text
+type cd         # command: type, one argument: cd
+type -t cd      # command: type, two arguments: -t and cd
+cat --help      # command: cat, one argument: --help
+```
+
+These words have several names, and people use them loosely, so here is how this cheat sheet uses them:
+
+| Word | What it means | Example |
+|---|---|---|
+| **Argument** | Anything you type after the command name. The shell splits the line into words and hands the command the list. | `cd` and `-t` in `type -t cd` |
+| **Option** | An argument that starts with `-` (short) or `--` (long) and that the command treats as a setting, not as data. | `-t` and `--help` |
+| **Flag** | An option that only switches something on, with no value of its own. Many people use "flag" for any option. | `-a` in `type -a echo` |
+| **Option with a value** | An option that takes the next word as its own argument. | `-n 1` in `xargs -n 1`, covered later |
+| **Plain argument** | What is left after the options: a file name, a name to look up, a pattern. Some call these operands. | `cd` in `type cd` |
+
+**Options and flags are arguments.** The shell does not treat a word that starts with a dash any differently from any other word. It only splits the line into words. The command receives all of them as one list and decides what each one means, so `-t` is an option only because `type` says so. That is also why the same letter can mean different things in different commands.
+
+A few more things to know:
+
+- **Short options can be combined.** `-lah` usually means `-l -a -h`, and many commands also accept the value glued on (`-n1`) or as the next word (`-n 1`).
+- **Long options start with two dashes** and are whole words, such as `--help` or `--version`. Many commands accept `--help` and print a short summary of their own options.
+- **`--` ends the options.** Many commands treat everything after a lone `--` as plain arguments, so `cat -- -x` reads a file named `-x` instead of seeing an option.
+- **Not every command has options.** Some take only plain arguments, and the kind of command decides how its words are read.
+
+The idea of an argument is covered in depth under [Arguments](#arguments) in the `printf` entry, including how the number of arguments can change what a command does, and the difference between a **parameter** and an **argument**.
+
+> **Note:** All this dash-and-letter business is easy to confuse, and every command invents its own rules. The [Bonzai framework](https://github.com/rwxrob/bonzai) was created, in part, to avoid that confusion. Commands built with it are organized as trees of subcommands, so a command takes plain arguments instead of piles of flags and options. Some other programs also stick to arguments only. You will meet both kinds, so learn to read a command's own help to see which it is.
+
+### Tab Completion
+
+Before going any further, learn this one habit: **press the Tab key**. Tab asks Bash to finish the word you are typing, and it works almost everywhere on the command line:
+
+```text
+ty<Tab>                   # completes to type
+type -<Tab><Tab>          # lists the options type accepts, if completion for it is installed
+cat /etc/os-<Tab>         # completes the file name
+echo $HO<Tab>             # completes the variable name to $HOME
+```
+
+Here is how it behaves:
+
+- **If there is only one match,** Tab completes it for you, and adds a space or a slash when that makes sense.
+- **If there are several matches,** Tab fills in as much as they have in common and then stops. Press **Tab a second time** and Bash **prints all the possibilities** so you can see what you can type next.
+- **If there is no match,** nothing happens. That is a useful signal too: you misspelled it, or it does not exist.
+- **On an empty line,** pressing Tab twice offers to list every command available to you.
+- **What it completes:** command names (programs, built-ins and aliases), file and directory names, variable names after a `$`, and user names after a `~`. For many commands it also completes their options and arguments, but that part comes from an add-on package called `bash-completion`, which minimal systems often leave out. Try it anyway.
+
+> **Tip:** Try Tab for **everything**. Make it a reflex before you type a whole name: it saves typing, catches typos before you press Enter, and shows you what exists. When you are not sure what comes next, press Tab twice and read the list. It is one of the fastest ways to learn a system, because the possibilities are printed right there on the screen.
 
 ## `man`
 
@@ -642,8 +698,7 @@ In your own scripts and functions, which come in later entries, the parameters a
 
 #### More About Arguments
 
-- **Options (flags)** are just arguments that start with `-`, such as `-l` or `-n`. The command decides what they mean, not the shell. That is how `echo -n` is "an option", and why `echo "-n"` swallows your text: the argument looks like an option.
-- **`--` ends the options.** Many programs treat everything after `--` as plain arguments, so `cat -- -x` reads a file named `-x`.
+- **Options and flags are arguments too.** The command decides what a dash word means, not the shell, as explained under [Arguments, Options and Flags](#arguments-options-and-flags) in the `type` entry. That is how `echo -n` is "an option", and why `echo "-n"` swallows your text: the argument looks like an option.
 - **The shell does the splitting, not the command.** By the time a command runs, it has only the list of arguments. It cannot tell how many spaces you typed, or whether you used quotes.
 - **Scripts and functions get arguments the same way.** Inside them, `$1` is the first argument, `$2` the second, `$#` is how many there are, and `"$@"` is all of them. We will use these when we reach scripts.
 
