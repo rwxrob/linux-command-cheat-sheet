@@ -273,61 +273,9 @@ unset name            # remove it
 - **Names are case sensitive.** By convention, environment and system variables are `UPPERCASE` and your own are `lowercase`.
 - **Command substitution.** `$(cmd)` replaces itself with the output of `cmd`, as in `today=$(date)` or `echo "I am in $(pwd)"`.
 
-### Arguments
-
-Everything you type after a command's name is an **argument**. When you press `Enter`, the shell splits the line into **words**, using spaces and tabs as the dividers. The first word is the command, and every word after it is an argument handed to that command.
-
-```
-echo hello world
-```
-
-Here `echo` is the command, and it receives two arguments: `hello` and `world`. `echo` simply prints its arguments, with one space between them. That is why extra spaces in what you typed disappear.
-
-#### Parameters and arguments
-
-People often mix up these two words, but they are different sides of the same thing:
-
-- A **parameter** is a named slot that says "a value is expected here." It belongs to the command (or function) and is part of how it was written. It describes what the command can receive.
-- An **argument** is the actual value you put into that slot when you run the command.
-
-Think of a parameter as a blank on a form, and the argument as what you write in the blank. For example, `cat` has a parameter for "the file to read". `cat notes.txt` supplies `notes.txt` as the argument that fills it.
-
-In your own functions and scripts, the parameters are the positional names `$1`, `$2` and so on, and the arguments are whatever the caller types:
-
-```
-greet() { echo "Hello, $1"; }   # $1 is the parameter: a name is expected here
-greet Rob                       # Rob is the argument that fills it
-```
-
-`man` pages and `--help` list a command's parameters (often shown as `FILE` or `NAME` in capitals). You supply the arguments.
-
-```
-ls -l /etc           # 2 arguments: -l and /etc
-cat a.txt b.txt      # 2 arguments: two files
-echo                 # 0 arguments: prints an empty line
-echo "a b"           # 1 argument: a b
-echo a b             # 2 arguments: a and b
-```
-
-- **Options (flags)** are just arguments that start with `-`, such as `-l` or `-n`. The command decides what they mean, not the shell. That is how `echo -n` is "an option", and why `echo "-n"` swallows your text: the argument looks like an option.
-- **`--` ends the options.** Many programs treat everything after `--` as plain arguments, so `cat -- -x` reads a file named `-x`.
-- **The shell does the splitting, not the command.** By the time `echo` runs, it has only the list of arguments. It cannot tell how many spaces you typed, or whether you used quotes.
-- **Scripts and functions get arguments the same way.** Inside them, `$1` is the first argument, `$2` the second, `$#` is how many there are, and `"$@"` is all of them. For example, after `set -- a "b c"`, `$#` is `2` and `$2` is `b c`.
-
-To see the arguments a command really receives, print them one per line in brackets:
-
-```
-printf '[%s]\n' a   b "c d"
-[a]
-[b]
-[c d]
-```
-
-Three words went in, but the quotes made `c d` a single argument. Controlling where one argument ends and the next begins is exactly what quoting is for.
-
 ### Quoting
 
-`echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone.
+`echo` is where most people first get burned by quoting, because the shell rewrites your command line **before** `echo` ever sees it. Spaces split words, `*` turns into filenames, `$` turns into values, and `;` ends the command. Quoting tells the shell to leave something alone. (What the shell hands over is called **arguments**, which is explained under `printf`.)
 
 ```
 echo hello     world       # hello world (the extra spaces are gone)
@@ -457,6 +405,66 @@ Unlike `echo`, `printf` adds **no newline** by itself. You have to put `\n` in t
 - **Decimals work here.** Bash's own `$(( ))` math has no decimals, but `printf` can format them. It cannot calculate with them.
 - **Bad numbers.** `printf '%d\n' abc` prints an error, returns a non-zero exit status, and uses `0`.
 
+### Arguments
+
+Everything you type after a command's name is an **argument**. When you press `Enter`, the shell splits the line into **words**, using spaces and tabs as the dividers. The first word is the command, and every word after it is an argument handed to that command.
+
+```
+ls -l /etc           # 2 arguments: -l and /etc
+cat a.txt b.txt      # 2 arguments: two files
+echo                 # 0 arguments: prints an empty line
+echo "a b"           # 1 argument: a b
+echo a b             # 2 arguments: a and b
+```
+
+`printf` is the best place to see why this matters, because **what it does depends on how many arguments it gets**. `echo` does not care: it prints however many arguments arrive, joined by single spaces. `printf` treats the first argument as the format and the rest as values for the format's placeholders:
+
+```
+printf '%s %s\n' a          # "a " (a missing value becomes empty)
+printf '%d\n'               # 0 (a missing number becomes 0)
+printf '%s-%s\n' a b c d    # a-b, then c-d (the format repeats)
+```
+
+- **Too few values:** the placeholders with nothing to fill them print as empty text, or `0` for numbers.
+- **Too many values:** the format is used again from the start until the values run out.
+- **A different count means different output**, so the number of arguments is part of the command's behavior, not just its input.
+
+#### Parameters and arguments
+
+People often mix up these two words, but they are different sides of the same thing:
+
+- A **parameter** is a named slot that says "a value is expected here." It belongs to the command (or function) and is part of how it was written. It describes what the command can receive.
+- An **argument** is the actual value you put into that slot when you run the command.
+
+Think of a parameter as a blank on a form, and the argument as what you write in the blank. For example, `cat` has a parameter for "the file to read". `cat notes.txt` supplies `notes.txt` as the argument that fills it. In `printf`, each placeholder like `%s` is a parameter, and the values you give are the arguments that fill them.
+
+In your own functions and scripts, the parameters are the positional names `$1`, `$2` and so on, and the arguments are whatever the caller types:
+
+```
+greet() { echo "Hello, $1"; }   # $1 is the parameter: a name is expected here
+greet Rob                       # Rob is the argument that fills it
+```
+
+`man` pages and `--help` list a command's parameters (often shown as `FILE` or `NAME` in capitals). You supply the arguments.
+
+#### More about arguments
+
+- **Options (flags)** are just arguments that start with `-`, such as `-l` or `-n`. The command decides what they mean, not the shell. That is how `echo -n` is "an option", and why `echo "-n"` swallows your text: the argument looks like an option.
+- **`--` ends the options.** Many programs treat everything after `--` as plain arguments, so `cat -- -x` reads a file named `-x`.
+- **The shell does the splitting, not the command.** By the time a command runs, it has only the list of arguments. It cannot tell how many spaces you typed, or whether you used quotes.
+- **Scripts and functions get arguments the same way.** Inside them, `$1` is the first argument, `$2` the second, `$#` is how many there are, and `"$@"` is all of them. For example, after `set -- a "b c"`, `$#` is `2` and `$2` is `b c`.
+
+To see the arguments a command really receives, print them one per line in brackets:
+
+```
+printf '[%s]\n' a   b "c d"
+[a]
+[b]
+[c d]
+```
+
+Three words went in, but the quotes made `c d` a single argument. Controlling where one argument ends and the next begins is exactly what quoting is for (see Quoting under `echo`).
+
 ### Why prefer printf to echo
 
 `echo` guesses. A value like `-n` or `-e` is taken as an option, and whether `\n` is expanded depends on the shell and the system. `printf` does what the format says every time:
@@ -470,6 +478,44 @@ Put the data in a `%s` placeholder and never in the format itself. A format with
 
 >[!NOTE]
 > Use `echo` for quick messages you type yourself. Use `printf` whenever the text comes from a variable or a file, or when you need padding, numbers or exact control of the newline.
+
+## xargs
+
+```
+printf '%s\n' a b c | xargs echo
+printf '%s\n' a b c | xargs -n 1 echo
+printf '%s\n' a b c | xargs -I {} echo "item: {}"
+find . -name '*.txt' -print0 | xargs -0 ls -l
+```
+
+The `xargs` command turns **input** into **arguments**. It reads words from standard input, then runs another command with those words as its arguments. This is the missing link when a command only takes arguments, but your data is coming down a pipe.
+
+A pipe sends text to a command's stdin, and many commands (`echo`, `ls`, `rm`, `printf`) never read stdin at all. They only look at their arguments. `xargs` bridges the gap:
+
+```
+printf '%s\n' a b c | echo        # prints an empty line: echo ignores stdin
+printf '%s\n' a b c | xargs echo  # a b c: the words became arguments
+```
+
+With no command, `xargs` defaults to `echo`.
+
+| Option | What it does |
+|---|---|
+| `-n 1` | Give the command at most 1 argument per run, so it runs once per word |
+| `-I {}` | Run once per input line, putting the line wherever `{}` appears |
+| `-0` | Input is separated by null bytes instead of whitespace, which is safe for any filename |
+| `-r` | Do nothing if the input is empty (GNU; see below) |
+| `-P 4` | Run up to 4 commands at the same time |
+| `-p` | Ask before each run |
+
+- **Splitting is by whitespace and quotes.** `printf '%s\n' a "b c" | xargs printf '[%s]\n'` gives `[a]`, `[b]`, `[c]`, because `b c` was split in two. This is the same word splitting the shell does, so filenames with spaces break it.
+- **Use `-0` with `find -print0` for filenames.** `find . -name '*.txt' -print0 | xargs -0 ls -l` keeps `c d.txt` as one argument. The same works with `printf '%s\0'` for your own lists.
+- **Empty input still runs the command once.** `xargs echo none < /dev/null` prints `none`. With GNU `xargs`, `-r` stops that, which matters for dangerous commands like `rm`.
+- **It batches.** Given thousands of words, `xargs` splits them into several runs to stay under the system limit on argument length. That is a reason to use it instead of `$(...)` for very long lists.
+- **Parallel work.** `-P` is an easy way to run jobs side by side, but the output order is not guaranteed.
+
+>[!NOTE]
+> `xargs` is a program, not a built-in, so `man xargs` has the details. Options such as `-r` and `-0` differ slightly between GNU and BSD or macOS versions. In a modern Bash script, a `while IFS= read -r` loop or `find -exec` is often an alternative.
 
 ## Do man, help and info still matter?
 
