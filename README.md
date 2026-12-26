@@ -6,7 +6,7 @@ A friendly, step-by-step guide to the Linux command line, for anyone. You might 
 
 ## Why Learn the Command Line
 
-The command line is one of the most useful and portable skills in computing. The same few commands work on a laptop, a server in the cloud, a tiny single-board computer, a virtual machine, and in many competitions and rescue situations. Once you can read what a machine is doing and tell it what to do in plain text, you can automate boring work, fix problems others cannot, and work on almost any system you sit down at. It is also much less scary than it looks, because each command is small and the pieces fit together.
+The command line is one of the most useful and portable skills in computing. The same few commands work on a laptop, a server in the cloud, a tiny single-board computer, a virtual machine, and in rescue situations. Once you can read what a machine is doing and tell it what to do in plain text, you can automate boring work, fix problems others cannot, and work on almost any system you sit down at. It is also much less scary than it looks, because each command is small and the pieces fit together.
 
 ## Two Ways to Use This Cheat Sheet
 
@@ -23,11 +23,7 @@ The command line is one of the most useful and portable skills in computing. The
 - It is not a replacement for the manual. Only the main things are here, the ones that are used all the time, because half of every man page is stuff most people never touch. For opinions and answers to common questions, see the [FAQ](faq.md).
 
 > **Note:** Even though this says Linux, the commands are almost identical on Unix and macOS, with very few exceptions. Where they differ, the entry says so.
-
-## Capture the Flag
-
-This cheat sheet began as a personal reference for capture the flag competitions, and that is still the best test of it. We plan to run live capture the flag sessions on the stream, and we will do them using this cheat sheet: only the commands it has taught so far, plus whatever we find we wish it had. Hiding and finding flags uses nearly everything here. Follow [the channel](https://youtube.com/rwxrob) for when they happen.
-
+>
 > **Note:** This cheat sheet is a work in progress. Many more entries will be added over time, each one building on the concepts introduced by the entries before it. Expect the list to grow at the end, and the earlier entries to get small fixes as later ones show what they were missing.
 
 ## Contents
@@ -117,7 +113,7 @@ The `man` command provides the primary help system that dates back to the origin
 
 > **Note:** RTFM ("Read The Fine Manual") is a common saying in the Linux and Unix world, aimed at someone who has not done the work to understand how something works. It is a lot like saying "let me Google that for you."
 >
-> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many capture the flag and other virtual machine systems leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See the [FAQ](faq.md#do-man-help-and-info-still-matter) at the end.
+> Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Unfortunately, `man` is often left out of modern Linux distributions because all those man pages take up too much space. Ubuntu Minimal, for example, does not include it, and many virtual machine images leave it out for the same reason. It is still good to know in case you can't reach your agent, even though it is probably largely deprecated. See the [FAQ](faq.md#do-man-help-and-info-still-matter) at the end.
 
 ## `help` 🐚
 
@@ -482,7 +478,7 @@ echo "$PWD"
 dir=$(pwd)
 ```
 
-The `pwd` command prints the full path of the directory you are in, its **p**rint **w**orking **d**irectory. Every relative path you type, like `notes.txt` or `../src`, is worked out from this location. It is the first command to run when you are lost in a shell, especially on a CTF box where the prompt may not show where you are.
+The `pwd` command prints the full path of the directory you are in, its **p**rint **w**orking **d**irectory. Every relative path you type, like `notes.txt` or `../src`, is worked out from this location. It is the first command to run when you are lost in a shell, especially on a machine where the prompt does not show where you are.
 
 ```text
 $ pwd
