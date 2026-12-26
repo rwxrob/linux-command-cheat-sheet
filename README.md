@@ -132,6 +132,23 @@ cmd1 | cmd2           # stdout of cmd1 into stdin of cmd2
 >[!NOTE]
 > `>` replaces the file without asking. `cat a.txt > a.txt` empties it before `cat` reads anything. Order matters with `2>&1`: put it after `> file`.
 
+### Clobbering and noclobber
+
+To clobber a file is to overwrite it. By default `>` clobbers silently, which is how `cat a.txt > a.txt` empties a file.
+
+```
+set -o noclobber      # same as set -C: > refuses to overwrite an existing file
+cmd > out.txt         # error if out.txt exists: cannot overwrite existing file
+cmd >| out.txt        # >| overrides noclobber for this one command
+cmd >> out.txt        # appending still works
+set +o noclobber      # turn it back off
+```
+
+>[!NOTE]
+> `noclobber` is **off by default**, so `>` overwrites unless you turn it on. It only protects against `>`. It does not stop `rm`, `mv` or `cp` from overwriting files, and it does not stop you from appending the wrong thing with `>>`.
+
+To make it permanent you would put `set -o noclobber` in your `~/.bashrc`, the file Bash reads each time you start an interactive shell. We are not ready to do that in this cheat sheet, because `~/.bashrc` hasn't been covered yet. It is mentioned here only because you might land on this section out of order. Turning it on by default can also break scripts that rely on overwriting, so it is a choice and not a rule.
+
 ### Reading a text file line by line
 
 Don't pipe from `cat` into a loop. It starts a needless process, and the loop runs in a subshell, so any variables it sets are lost. Redirect the file in instead:
