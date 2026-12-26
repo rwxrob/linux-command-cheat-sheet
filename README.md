@@ -283,6 +283,24 @@ echo hello world
 
 Here `echo` is the command, and it receives two arguments: `hello` and `world`. `echo` simply prints its arguments, with one space between them. That is why extra spaces in what you typed disappear.
 
+#### Parameters and arguments
+
+People often mix up these two words, but they are different sides of the same thing:
+
+- A **parameter** is a named slot that says "a value is expected here." It belongs to the command (or function) and is part of how it was written. It describes what the command can receive.
+- An **argument** is the actual value you put into that slot when you run the command.
+
+Think of a parameter as a blank on a form, and the argument as what you write in the blank. For example, `cat` has a parameter for "the file to read". `cat notes.txt` supplies `notes.txt` as the argument that fills it.
+
+In your own functions and scripts, the parameters are the positional names `$1`, `$2` and so on, and the arguments are whatever the caller types:
+
+```
+greet() { echo "Hello, $1"; }   # $1 is the parameter: a name is expected here
+greet Rob                       # Rob is the argument that fills it
+```
+
+`man` pages and `--help` list a command's parameters (often shown as `FILE` or `NAME` in capitals). You supply the arguments.
+
 ```
 ls -l /etc           # 2 arguments: -l and /etc
 cat a.txt b.txt      # 2 arguments: two files
