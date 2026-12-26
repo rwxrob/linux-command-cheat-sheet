@@ -805,6 +805,103 @@ The shell expands a `~` at the start of a word to your home directory, the path 
 >[!NOTE]
 > `cd` is a built-in (see `help cd`), and `man cd` finds nothing, as we saw under `type`. It has to be a built-in. A program runs in a separate process, and a process can only change **its own** directory, so a separate `cd` program would change its own location and exit, leaving your shell where it was. For the same reason, `$(cd /usr; pwd)` changes nothing in your shell. The `cd` happens inside the subshell, and your `PWD` stays the same.
 
+## ls
+
+```
+ls
+ls -l
+ls -a
+ls -la
+ls -lh
+ls -ld dir
+ls -R dir
+ls *.txt
+```
+
+The `ls` command **l**i**s**ts what is in a directory. With no arguments it lists the current directory (the one `pwd` shows). With arguments, it lists those directories, or shows just the names of the files you give it.
+
+```
+$ ls
+a.txt  b.txt  dir  link
+$ ls /etc
+$ ls dir
+sub
+```
+
+It is a program (see `man ls`), and `type ls` shows where it lives. Your interactive shell may also wrap it in an alias that adds colors. `type ls` tells you, and `command ls` skips the alias.
+
+### Hidden files
+
+Names that start with a dot, like `.bashrc` or `.git`, are **hidden**, and `ls` skips them by default.
+
+```
+ls -a       # all: includes hidden files, plus . and ..
+ls -A       # almost all: hidden files, but not . and ..
+```
+
+The dot only affects how `ls` and the shell's `*` treat the name. It is a normal file in every other way.
+
+- **It is a naming convention, not protection.** Anyone can read a hidden file, and you can open it, edit it or delete it like any other. Hiding only keeps your listings tidy.
+- **They are called dotfiles.** Programs keep per-user settings in them, usually in your home directory: `.bashrc` for Bash, `.ssh` for SSH keys, `.gitconfig` for Git. Your home directory has many that `ls` alone never shows, so run `ls -a ~` to see them.
+- **`.` and `..` are real entries in every directory.** They are the current directory and its parent, which is why `ls -a` lists them and why `cd ..` works (see `cd`).
+- **`*` does not match dotfiles.** Pattern `*` skips names that start with a dot, so `echo *` leaves out `.hidden`. To match them, write the dot yourself: `.*`.
+- **`.*` may also match `.` and `..`.** Recent Bash (5.2 and later) leaves those two out, but older versions and some other shells include them, so a command like `rm -r .*` can reach up into the parent directory. Be careful with `.*`, and prefer naming the files you mean.
+
+### The long listing
+
+`ls -l` shows one file per line with its details:
+
+```
+$ ls -l
+-rw-r--r-- 1 rob rob  3 Dec 26 13:16 a.txt
+drwxr-xr-x 3 rob rob 60 Dec 26 13:16 dir
+lrwxrwxrwx 1 rob rob  5 Dec 26 13:16 link -> a.txt
+```
+
+From left to right: the **type and permissions**, the link count, the **owner**, the **group**, the **size** in bytes, the **modified time**, and the **name**.
+
+- **The first character is the type.** `-` is a regular file, `d` is a directory, and `l` is a symbolic link, which also shows `-> target`.
+- **The next nine are permissions,** in three groups of `rwx` for the owner, the group and everyone else. We'll cover them with `chmod`.
+- **`-h`** makes sizes human-readable (`4K`, `2M`) instead of raw bytes. Use `-lh` together.
+
+### Common options
+
+| Option | What it does |
+|---|---|
+| `-l` | Long listing, one per line with details |
+| `-a` / `-A` | Include hidden files (`-a` also shows `.` and `..`) |
+| `-h` | Human-readable sizes, with `-l` |
+| `-t` | Sort by modified time, newest first |
+| `-S` | Sort by size, largest first |
+| `-r` | Reverse the sort order |
+| `-1` | One name per line |
+| `-d` | Show the directory itself, not its contents |
+| `-R` | Recurse into every sub-directory |
+| `-F` | Add a marker: `/` for directories, `@` for links, `*` for programs |
+| `-i` | Show the inode number of each file |
+
+Options combine into one word, so `ls -lAh` means `-l -A -h`. A common pair is `ls -lt`, which puts the most recently changed file first, and `ls -ltr`, which reverses it so the newest is at the bottom, just above your prompt.
+
+- **`ls -ld dir`** is how you see the details of a directory itself. `ls -l dir` would list what is inside it, and `-d` stops that.
+- **`ls -i`** ties back to inodes: the number is the file's inode, which names the file's record on disk. Two names with the same inode number are hard links to the same file.
+
+### ls and the shell
+
+The shell, not `ls`, expands patterns like `*`. By the time `ls` runs, `ls *.txt` has become `ls a.txt b.txt "c d.txt"`, a list of arguments. See [Arguments](#arguments) under `printf`.
+
+```
+ls *.txt          # every file ending in .txt
+ls ~              # your home directory
+ls -l /etc/h*     # long listing of everything in /etc starting with h
+```
+
+If nothing matches a pattern, the shell passes it through as written and `ls` complains: `ls: cannot access 'nofile': No such file or directory`, and exits with a non-zero status (`2` here).
+
+When its output goes into a pipe or a file, `ls` prints **one name per line** with no columns, so it is easy to count or filter: `ls | wc -l`.
+
+>[!WARNING]
+> Do not use the output of `ls` as input to a script or to `xargs`. A name with a space, as in `c d.txt`, gets split into two words, and names can even contain a newline. To work with a list of files, let the shell expand a pattern, as in `for f in *.txt; do ...; done`, or use `find` with `-print0` and `xargs -0`.
+
 ## Command substitution
 
 ```
