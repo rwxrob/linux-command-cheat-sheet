@@ -31,7 +31,7 @@ Read it from top to bottom. The entries run in the order they build on each othe
 13. [`cd` 🐚](#cd-)
 14. [`ls`](#ls)
 15. [Command substitution](#command-substitution)
-16. [Redirection](#redirection), with file descriptors, pipes, here strings, here documents, noclobber and process substitution
+16. [Redirection and Pipelines](#redirection-and-pipelines), with file descriptors, pipes, here strings, here documents, noclobber and process substitution
 17. [`xargs`](#xargs)
 18. [Do man, help and info still matter?](#do-man-help-and-info-still-matter)
 
@@ -174,7 +174,7 @@ cat /etc/os-release
 
 The `cat` command prints files to the screen. The name comes from "concatenate" because it joins files one after another and writes the result to standard output. With no file, it copies standard input to standard output.
 
-> **Note:** Use `cat` for short files. For long ones use `less`, so the text doesn't scroll past you. `cat -n` numbers the lines. With no file name, `cat` copies what you type to the screen until you press `Ctrl-D`. That becomes useful once you can redirect, which is covered under [Redirection](#redirection).
+> **Note:** Use `cat` for short files. For long ones use `less`, so the text doesn't scroll past you. `cat -n` numbers the lines. With no file name, `cat` copies what you type to the screen until you press `Ctrl-D`. That becomes useful once you can redirect, which is covered under [Redirection and Pipelines](#redirection-and-pipelines).
 
 ### Related: tac and bat
 
@@ -696,7 +696,7 @@ ls -l /etc/h*     # long listing of everything in /etc starting with h
 
 If nothing matches a pattern, the shell passes it through as written and `ls` complains: `ls: cannot access 'nofile': No such file or directory`, and exits with a non-zero status (`2` here).
 
-When its output goes into a pipe or a file, `ls` prints **one name per line** with no columns, so it is easy to hand to other commands. Pipes are covered under [Redirection](#redirection).
+When its output goes into a pipe or a file, `ls` prints **one name per line** with no columns, so it is easy to hand to other commands. Pipes are covered under [Redirection and Pipelines](#redirection-and-pipelines).
 
 > **Warning:** Do not use the output of `ls` as input to a script or to `xargs`. A name with a space, as in `c d.txt`, gets split into two words, and names can even contain a newline. To work with a list of files, let the shell expand a pattern such as `*.txt` and hand the names over as arguments. Later entries cover safe ways to loop over files.
 
@@ -731,12 +731,12 @@ Do not mix it up with similar-looking syntax:
 | `$(command)` | Command substitution: the command's output |
 | `$((2 + 3))` | Arithmetic: the number `5` (see [Strings and numbers](#strings-and-numbers) under Variables) |
 | `$var` or `${var}` | A variable's value |
-| `<(command)` | Process substitution: the output appears as a temporary file name, as in `cat <(echo hi)`. See [Process substitution](#process-substitution) under Redirection |
+| `<(command)` | Process substitution: the output appears as a temporary file name, as in `cat <(echo hi)`. See [Process substitution](#process-substitution) under Redirection and Pipelines |
 | `(command)` | Runs the command in a subshell, but substitutes nothing |
 
-> **Note:** Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool, and it is covered after [Redirection](#redirection).
+> **Note:** Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool, and it is covered after [Redirection and Pipelines](#redirection-and-pipelines).
 
-## Redirection
+## Redirection and Pipelines
 
 Every command reads input from somewhere and writes output to somewhere. By default it reads from the keyboard and writes to the terminal. **Redirection** changes that, so a command can read from a file, write to a file, or hand its output to another command.
 
@@ -918,7 +918,7 @@ printf '%s\n' a b c | xargs echo  # a b c: the words became arguments
 
 With no command, `xargs` defaults to `echo`.
 
-> **Note:** The pipe (`|`) that feeds `xargs` is a kind of redirection: it connects one command's standard output to the next command's standard input. For the details, see [File descriptors](#file-descriptors) and [Pipes](#pipes) under [Redirection](#redirection). A pipe sends text to **stdin**, and `xargs` is what turns that stdin into **arguments**.
+> **Note:** The pipe (`|`) that feeds `xargs` is a kind of redirection: it connects one command's standard output to the next command's standard input. For the details, see [File descriptors](#file-descriptors) and [Pipes](#pipes) under [Redirection and Pipelines](#redirection-and-pipelines). A pipe sends text to **stdin**, and `xargs` is what turns that stdin into **arguments**.
 
 | Option | What it does |
 |---|---|
