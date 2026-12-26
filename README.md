@@ -89,6 +89,71 @@ The `less` command does the same job as `more` but better, and the name is a jok
 
 Try `less` first, and fall back to `more` if it says `command not found`. Both quit with `q` and advance a page with `Space`.
 
+## cat
+
+```
+cat file.txt
+cat file1.txt file2.txt
+cat -n file.txt
+cat > new.txt
+cat file.txt > copy.txt
+cat file.txt >> all.txt
+```
+
+The `cat` command prints files to the screen. The name comes from "concatenate" because it joins files one after another and writes the result to standard output. With no file, it copies standard input to standard output.
+
+>[!NOTE]
+> Use `cat` for short files. For long ones use `less`, so the text doesn't scroll past you. `cat -n` numbers the lines. `cat > new.txt` writes what you type into a file until you press `Ctrl-D`.
+
+### File descriptors
+
+A file descriptor is a small number a process uses to refer to something it has open. Three are set up for every program:
+
+| FD | Name | Default | Redirect |
+|---|---|---|---|
+| 0 | stdin | Keyboard | `<` |
+| 1 | stdout | Terminal | `>` or `>>` |
+| 2 | stderr | Terminal | `2>` or `2>>` |
+
+`cat` reads from stdin (0) and writes to stdout (1), and it reports errors on stderr (2). It does not care whether those are a terminal, a file or a pipe, and that is why redirection works. Numbers 3 and up are free for your own use.
+
+### Redirection
+
+```
+cmd > out.txt         # stdout to a file, overwriting it
+cmd >> out.txt        # stdout to a file, appending
+cmd < in.txt          # a file into stdin
+cmd 2> err.txt        # stderr to a file
+cmd > all.txt 2>&1    # both to the same file
+cmd 2> /dev/null      # throw errors away
+cmd1 | cmd2           # stdout of cmd1 into stdin of cmd2
+```
+
+>[!NOTE]
+> `>` replaces the file without asking. `cat a.txt > a.txt` empties it before `cat` reads anything. Order matters with `2>&1`: put it after `> file`.
+
+### Reading a text file line by line
+
+Don't pipe from `cat` into a loop. It starts a needless process, and the loop runs in a subshell, so any variables it sets are lost. Redirect the file in instead:
+
+```bash
+while IFS= read -r line; do
+  printf '%s\n' "$line"
+done < text.txt
+```
+
+- `< text.txt` feeds the file to the loop on stdin, in your current shell.
+- `IFS=` and `-r` keep each line exactly as it is, leading spaces and backslashes included.
+- `"$line"` is quoted so spaces and `*` are not expanded, and `printf` is used because `echo` can mistake a line like `-n` for an option.
+
+If the loop body also needs the keyboard (a prompt, or a command such as `ssh`), give the file its own descriptor so it doesn't use stdin:
+
+```bash
+while IFS= read -r line <&3; do
+  printf '%s\n' "$line"
+done 3< text.txt
+```
+
 ## Do man, help and info still matter?
 
 >[!NOTE]
