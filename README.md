@@ -1,16 +1,43 @@
 # Linux Command Cheat Sheet
 
-This is my live command cheat sheet that I'll use for doing capture the flags and other competitions when I can't remember a command, and I want to use it in the way that I like to use it best. I'm not going to put all the detailed description of the whole options like you would find in the man page because half that stuff I don't use. I just want to use the main thing.
+A friendly, step-by-step guide to the Linux command line, for anyone. You might be brand new to the terminal, coming over from Windows or macOS, or a longtime user with gaps you would like to fill. You do not need a project, a job or any special equipment. Work through it in order and you will come out the other end a confident command line power user.
 
-> **Note:** This cheat sheet is built live, a few commands at a time, during streams on [rwxrob's YouTube channel](https://youtube.com/rwxrob).
->
-> **Note:** Even though this says Linux, the truth is that these commands are almost identical on Unix with very few exceptions.
+> **Join In:** This cheat sheet is free to read, use and share. It is built live, a few commands at a time, during streams on [rwxrob's YouTube channel](https://youtube.com/rwxrob). Come watch, ask questions and follow along as it grows.
 
-A 🐚 after a heading means the command is a **built-in**: part of Bash itself. Get help for those with `help NAME`. A heading with no shell is a **program**, a separate file on disk. Get help for those with `man NAME`.
+## Why Learn the Command Line
 
-Aliases, keywords and functions are other kinds you may meet. See the `type` entry.
+The command line is one of the most useful and portable skills in computing. The same few commands work on a laptop, a server in the cloud, a tiny single-board computer, a virtual machine, and in many competitions and rescue situations. Once you can read what a machine is doing and tell it what to do in plain text, you can automate boring work, fix problems others cannot, and work on almost any system you sit down at. It is also much less scary than it looks, because each command is small and the pieces fit together.
 
-Read it from top to bottom. The entries run in the order they build on each other, so an entry only uses commands and ideas that are explained earlier, and when it points ahead it says so with a link.
+## Two Ways to Use This Cheat Sheet
+
+1. **Learn it.** Start at the top and read to the end. The entries run in the order they build on each other, so an entry only uses commands and ideas that are explained earlier, and when it points ahead it says so with a link. Type the examples instead of pasting them, then change them and see what happens. Breaking things safely is how the skill sticks.
+2. **Look it up.** Forgot a command? Use the [Contents](#contents) to jump straight to it. Each command entry begins with the examples most people need, then explains them, so you can stop reading as soon as you have your answer.
+
+> **Tip:** If you only have time for one habit, make it this one: when something surprises you, run `type NAME` and then `help NAME` or `man NAME`. The first entries teach exactly that.
+
+### How Each Entry Works
+
+- Each command entry opens with a block of commands to try, then explains them, then adds notes about the traps people fall into.
+- In an example that shows a `$` prompt, do not type the `$`. The lines after the command without a `$` are what it prints. A block with no prompt is just commands for you to type.
+- A 🐚 after a heading means the command is a **built-in**: part of Bash itself. Get help for those with `help NAME`. A heading with no shell is a **program**, a separate file on disk. Get help for those with `man NAME`. Aliases, keywords and functions are other kinds you may meet, and the `type` entry explains them.
+- It is not a replacement for the manual. Only the main things are here, the ones that are used all the time, because half of every man page is stuff most people never touch. For opinions and answers to common questions, see the [FAQ](faq.md).
+
+> **Note:** Even though this says Linux, the commands are almost identical on Unix and macOS, with very few exceptions. Where they differ, the entry says so.
+
+## No Project Needed, but Projects Help
+
+You can learn everything here without a project. Skills stick better when you use them for something, though, and a small made-up project is plenty. Here are ideas that fit what each part of the cheat sheet teaches. Try one as you go, and come back to it as new entries are added:
+
+- **Tour a new machine.** Open a fresh virtual machine, cloud shell, Raspberry Pi or Windows Subsystem for Linux. Use `type`, `man` and `help` to learn what is installed, `cat` to read system files such as `/etc/os-release`, and `ls` to see what is where.
+- **Keep a command line journal.** Add one line a day to a file with `echo` and `>>`, then read it back with `less`, or newest-first with `tac`. It becomes a log of what you learned.
+- **Build a welcome message.** Use a here document to write a message that greets you by name using variables, then show it with `cat`.
+- **Create a treasure hunt.** Make a small tree of folders with `cd` and `echo`, hide clues in dotfiles and notes, and write them with here documents. Then ask a friend to find the flag using `ls -a`, `cd` and `cat`. It is a mini capture the flag.
+- **Map your home directory.** Save the output of `ls -R` to a file, read it, and write notes about what lives where. It is a good way to get comfortable with paths.
+- **Write one-line tools.** Combine what you know with `bash -c`, pipes and `&&` to make a few useful one-liners, and keep the good ones in your journal.
+
+### Capture the Flag
+
+This cheat sheet began as a personal reference for capture the flag competitions, and that is still the best test of it. We plan to run live capture the flag sessions on the stream, and we will do them using this cheat sheet: only the commands it has taught so far, plus whatever we find we wish it had. Those sessions, and any you invent yourself, make a fun project. Hiding and finding flags uses nearly everything here. Follow [the channel](https://youtube.com/rwxrob) for when they happen.
 
 > **Note:** This cheat sheet is a work in progress. Many more entries will be added over time, each one building on the concepts introduced by the entries before it. Expect the list to grow at the end, and the earlier entries to get small fixes as later ones show what they were missing.
 
