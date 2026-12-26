@@ -226,8 +226,65 @@ while IFS= read -r line; do
 done <<< "$lines"
 ```
 
+>[!WARNING]
+> A here string (`<<<`, three) is **not** a here document (`<<`, two). They look alike and both end up on stdin, but they are different features with different rules. The next section covers the here document and puts the two side by side.
+
+### Here documents (`<<`)
+
+A **here document** sends a whole **block of text** into a command's standard input. You pick a made-up word as the delimiter. The shell reads the lines that follow, up to a line that contains only that word, and hands them to the command on stdin.
+
+```
+cat <<EOF
+Hello, $USER.
+You are in $PWD.
+EOF
+```
+
+The delimiter (`EOF` is just the usual choice) can be any word, and it must appear **alone on its own line**, with nothing before or after it. The lines in between are the text.
+
+#### Here document versus here string
+
+| | Here string `<<<` | Here document `<<` |
+|---|---|---|
+| Looks like | `cmd <<< "text"` | `cmd <<EOF` ... `EOF` |
+| Input is | **One** word or quoted string on the same line | A **block** of lines on the following lines |
+| Ends at | The end of that one word | A line with only the delimiter |
+| Delimiter needed | No | Yes |
+| Newline added | Yes, one at the end | Each line has its own |
+| Best for | A single value, such as a variable | Multi-line text, such as a message or config |
+| Quoting rule | Quote the word as in any argument | Quote the **delimiter** to turn off expansion |
+
+In short: `<<<` takes the string right in front of it, and `<<` takes the lines that come after. Mixing them up is a common mistake. `cat <<< EOF` prints the word `EOF`, and `cat << "hi"` waits forever for a line that says `hi`.
+
+#### Stripping leading tabs with `<<-`
+
+Indented code makes the closing delimiter hard to place, since it must be alone on its line. Add a dash, `<<-`, and the shell removes **leading tab characters** from every line of the text and from the delimiter line, so you can indent a here document inside a function or loop:
+
+```bash
+if true; then
+	cat <<-EOF
+		Indented with tabs.
+		Still prints flush left.
+	EOF
+fi
+```
+
+- **Only tabs are removed, never spaces.** If your editor turns the Tab key into spaces, `<<-` will not help, and the closing `EOF` will not be recognized. The text then keeps its spaces, and the shell keeps waiting for the delimiter.
+- **It removes tabs from all lines,** including extra levels of indentation. `\t\tdeeper` prints as `deeper`.
+- **A plain `<<` keeps everything,** and its delimiter has to start in the very first column.
+
+#### Quoting the delimiter turns off expansion
+
+```
+cat <<EOF       # variables and $(commands) are expanded
+cat <<'EOF'     # nothing is expanded: text is literal
+cat <<"EOF"     # same as single quotes
+```
+
+With `<<EOF`, `$USER` and `$(date)` in the text are replaced, just as in double quotes. With `<<'EOF'`, they stay exactly as typed, which is what you want when writing a script or config that has its own `$` signs. A here string works differently, since its quoting is on the text itself.
+
 >[!NOTE]
-> The multi-line cousin is the **here document**, `<<WORD`, which sends every line up to a line containing only `WORD` into stdin: `cat <<EOF`, then the text, then `EOF`. A here string is for one value, and a here document is for a block of text. Compare `<<<` (three), `<<` (two) and `<` (one file).
+> Use a here string for one value you already have, and a here document for a block of text you are typing. A here document is the usual way to write a multi-line file: `cat > notes.txt <<EOF`, then the lines, then `EOF`.
 
 ### Clobbering and noclobber
 
