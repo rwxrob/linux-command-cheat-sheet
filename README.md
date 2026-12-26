@@ -8,7 +8,11 @@ This is my live command cheat sheet that I'll use for doing capture the flags an
 >[!NOTE]
 > Even though this says Linux, the truth is that these commands are almost identical on Unix with very few exceptions.
 
-## type
+A 🐚 after a heading means the command is a **built-in**: part of Bash itself. Get help for those with `help NAME`. A heading with no shell is a **program**, a separate file on disk. Get help for those with `man NAME`.
+
+Aliases, keywords and functions are other kinds you may meet. See the `type` entry.
+
+## type 🐚
 
 ```
 type cd
@@ -77,7 +81,7 @@ The `man` command provides the primary help system that dates back to the origin
 >
 > Most of the time, you won't need to use this command because you can just use your AI agent, but sometimes you might not have it. Unfortunately, the man command is frequently omitted from modern Linux distributions because it takes up too much space for all those man pages unnecessarily. Ubuntu Minimal, for example, does not include it, which many capture the flag and other virtual machine systems will not have on it because it just takes too much space and it's unnecessary. But it's still good to know just in case you don't have access to your agent, even though it's probably largely deprecated.
 
-## help
+## help 🐚
 
 ```
 help
@@ -234,7 +238,7 @@ while IFS= read -r line <&3; do
 done 3< text.txt
 ```
 
-## echo
+## echo 🐚
 
 ```
 echo hello
