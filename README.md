@@ -273,6 +273,11 @@ fi
 - **It removes tabs from all lines,** including extra levels of indentation. `\t\tdeeper` prints as `deeper`.
 - **A plain `<<` keeps everything,** and its delimiter has to start in the very first column.
 
+>[!WARNING]
+> Indent with **tabs**, not spaces, in your shell scripts. `<<-` only strips tabs, so a space-indented here document breaks. ShellCheck reports `SC1040: When using <<-, you can only indent with tabs`, and `shfmt` fails with `unclosed here-document`. The formatter `shfmt` also indents with tabs by default, so tabs keep your scripts consistent with the usual tools.
+>
+> Writing whole scripts is outside this cheat sheet, but it is worth knowing now, because it is the first place the difference bites. Set your editor to insert a real tab character for shell files.
+
 #### Quoting the delimiter turns off expansion
 
 ```
