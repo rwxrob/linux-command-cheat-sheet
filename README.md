@@ -555,6 +555,19 @@ Do not mix it up with similar-looking syntax:
 | `<(command)` | Process substitution: the output appears as a temporary file name, as in `cat <(echo hi)` |
 | `(command)` | Runs the command in a subshell, but substitutes nothing |
 
+>[!WARNING]
+> `<(command)` is **not** a redirection by itself. It only turns into a file name that points at the command's output, usually something like `/dev/fd/63`, which is a file descriptor you can open as a file. `echo <(true)` just prints `/dev/fd/63`. The `<` in the syntax is part of the name of the feature and does nothing to the standard input of the command in front of it.
+>
+> That means it works with commands that take a **file name** as an argument, such as `cat <(echo hi)` or `diff <(sort a) <(sort b)`. To feed it to a command's **standard input**, such as a `while read` loop, you still need your own `<` in front of it:
+>
+> ```
+> while read -r line; do ...; done < <(command)   # works: < redirects the file in
+> while read -r line; do ...; done <(command)     # syntax error: no redirection
+> read -r x <(echo hi)                            # wrong: read gets a file name as a variable name
+> ```
+>
+> The two `<` characters are different things: `< <(command)` is a redirection followed by a process substitution. See [Redirection](#redirection) under `cat`.
+
 >[!NOTE]
 > Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool. See `xargs` above. For reading a file's lines, prefer the `while read` loop under `cat` to `$(cat file)`, which loads everything at once.
 
