@@ -538,7 +538,7 @@ The shell runs `type -t ls` first, swaps the output into the line, and only then
 - **Quote it.** Write `"$(command)"`. Unquoted, the output is split on spaces and expanded like any other words: `printf '[%s]\n' $(echo "a  b")` gives `[a]` and `[b]`, while `"$(echo "a  b")"` gives `[a  b]`.
 - **Trailing newlines are removed.** `x=$(printf 'a\n\n\n')` leaves just `a`. Newlines in the middle stay.
 - **It can nest.** Inside `$( )` you can use quotes and more `$( )` without any special escaping: `echo "$(echo "$(echo deep)")"`.
-- **Old style: backticks.** `` `command` `` does the same thing. Prefer `$(command)`, since backticks are hard to read, can't nest cleanly, and confuse quoting.
+- **Old style: backticks.** `` `command` `` does the same thing, but only use it as a convenience. See [Backticks, the Older Form](#backticks-the-older-form) below.
 - **It runs in a subshell.** A **subshell** is a separate copy of the shell that runs the command and then goes away. Changes it makes to variables disappear with it: `n=$(count=5; echo $count)` sets `n` to `5`, but `count` in your shell is unchanged.
 - **The exit status** of an assignment like `kind=$(type -t nosuchcmd)` is the exit status of the command inside, so `$?` is `1`.
 
@@ -553,6 +553,22 @@ Do not mix it up with similar-looking syntax:
 | `(command)` | Runs the command in a subshell, but substitutes nothing |
 
 > **Note:** Use command substitution when you need the output as a **value**. When you need the output as a **list of arguments** for another command, `xargs` is the other tool, and it is covered right after `printf`.
+
+#### Backticks, the Older Form
+
+Command substitution has an older spelling that puts the command between backtick characters instead of `$( )`:
+
+```text
+kind=`type -t cd`
+echo "cd is a `type -t cd`"
+```
+
+It does the same thing as `$(command)`: it runs the command and replaces itself with the output. You will see it all over older scripts, forum answers and books, so you need to recognize it. For your own writing, treat it as a **convenience** and nothing more. It is a little quicker to type, so it is fine for a short, one-off command at the prompt that has a single level. Use `$(command)` for anything else, mostly because **backticks do not nest**.
+
+- **They do not nest.** The opening mark and the closing mark are the same character, so the shell cannot tell an inner backtick from an outer one. To nest them you have to put a backslash in front of each inner backtick, and more backslashes for each level deeper: `` echo `echo \`echo deep\`` ``. With `$( )` the start and end differ, so nesting just works: `echo "$(echo "$(echo deep)")"`.
+- **Backslashes behave differently.** Inside backticks the shell processes backslashes before running the command. `` echo `echo \\n` `` prints `n`, while `echo $(echo \\n)` prints `\n`. This is a classic source of confusing bugs.
+- **They are hard to see.** A backtick looks a lot like a single quote in many fonts, so `` `date` `` and `'date'` are easy to mix up, and they mean very different things.
+- **They are awkward to write about.** In Markdown, a code span that contains a backtick needs extra backticks around it, which is why examples like the ones above look the way they do.
 
 ## `printf`
 
