@@ -708,6 +708,103 @@ They differ only when a symlink is involved. Use `-P` when you need to know wher
 >[!NOTE]
 > In Bash, `pwd` is a built-in, so use `help pwd` for its documentation. There is also a separate program, `/bin/pwd`, which is what `man pwd` shows. `type -a pwd` lists both. The GNU program defaults to the physical path (like `pwd -P`) while the built-in defaults to the logical one, so through a symlink the two can print different answers.
 
+## cd 🐚
+
+```
+cd /etc
+cd ..
+cd -
+cd ~
+cd
+```
+
+The `cd` command (**c**hange **d**irectory) moves you to another directory. It is the partner of `pwd`: `pwd` tells you where you are, and `cd` changes it. After a `cd`, every relative path you type is worked out from the new place.
+
+```
+$ pwd
+/home/rob
+$ cd repos
+$ pwd
+/home/rob/repos
+```
+
+`cd` prints nothing when it works, and prints an error when it cannot move, such as `cd: /nonexistent: No such file or directory` with a non-zero exit status.
+
+### cd and PWD and OLDPWD
+
+`cd` works by updating two variables that the shell keeps (see [The PWD variable](#the-pwd-variable) under `pwd`):
+
+- **`PWD`** is set to the directory you moved **to**.
+- **`OLDPWD`** is set to the directory you were in **before**.
+
+```
+$ cd /usr
+$ cd /tmp
+$ echo "$PWD"       # where you are now
+/tmp
+$ echo "$OLDPWD"    # where you just came from
+/usr
+```
+
+Every successful `cd` shifts the old `PWD` into `OLDPWD` and puts the new place in `PWD`. That is all `cd` really does, besides asking the system to change the process's directory. It is also why `$PWD` and `pwd` agree.
+
+### Special directory names
+
+Some names always mean something, no matter where you are:
+
+| Name | Meaning | Example |
+|---|---|---|
+| `.` | The current directory | `cd .` stays where you are |
+| `..` | The **parent** directory, one level up | `cd ..` |
+| `../..` | Two levels up (chain them) | `cd ../..` |
+| `/` | The root, the top of everything | `cd /` |
+| `~` | Your **home** directory | `cd ~` |
+| `~/dir` | A directory inside your home | `cd ~/repos` |
+| `-` | The **previous** directory (`OLDPWD`) | `cd -` |
+
+#### `..` is the parent
+
+Every directory contains a hidden entry named `..` that points to the directory above it, so `cd ..` goes up one level. You can chain them, and mix them with names:
+
+```
+cd ..               # up one level
+cd ../..            # up two levels
+cd ../sibling       # up one, then down into a sibling directory
+```
+
+At the top, `/..` is just `/`, so you cannot go higher than the root.
+
+#### `.` is here
+
+`.` means the current directory. `cd .` does nothing useful, but `.` is handy in other commands, such as `ls .` and `cp file .`, and it makes a relative path explicit, as in `./script.sh`.
+
+#### `-` is back
+
+`cd -` takes you back to the directory you were in before, which is whatever `OLDPWD` holds. It also **prints** the directory it moved to, so you can see where you landed:
+
+```
+$ cd /usr
+$ cd /tmp
+$ cd -
+/usr
+$ cd -
+/tmp
+```
+
+Running `cd -` twice puts you back where you started, so it flips between two places. That makes it a quick way to bounce between two directories. It remembers only **one** previous directory, not a history of them.
+
+#### `~` is home
+
+The shell expands a `~` at the start of a word to your home directory, the path stored in the `HOME` variable. So `cd ~` and `cd "$HOME"` go to the same place. `~/repos` means a directory called `repos` inside your home. The tilde is expanded by the shell, before `cd` runs, so it does nothing inside quotes: `cd "~"` looks for a directory literally named `~`.
+
+>[!NOTE]
+> `cd` with **no arguments** is the same as `cd ~`: it takes you home. That is the quickest way to get back to a known place when you are lost. If `HOME` is not set, `cd` fails with `cd: HOME not set`.
+
+### Built-in, and why it must be
+
+>[!NOTE]
+> `cd` is a built-in (see `help cd`), and `man cd` finds nothing, as we saw under `type`. It has to be a built-in. A program runs in a separate process, and a process can only change **its own** directory, so a separate `cd` program would change its own location and exit, leaving your shell where it was. For the same reason, `$(cd /usr; pwd)` changes nothing in your shell. The `cd` happens inside the subshell, and your `PWD` stays the same.
+
 ## Command substitution
 
 ```
