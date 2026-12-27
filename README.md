@@ -1194,7 +1194,7 @@ This field guide is licensed under the [Creative Commons Attribution-ShareAlike 
 
 You are free to copy, share, remix and build on it, for any purpose, including commercial use, as long as you:
 
-- **Give credit.** Name the work and its author, link to the license, and say if you made changes. For example: "Linux Command Line Field Guide by rwxrob, <https://github.com/rwxrob/linux-command-cheat-sheet>, CC BY-SA 4.0."
+- **Give credit.** Name the work and its author, link to the license, and say if you made changes. For example: "Linux Command Line Field Guide by rwxrob, <https://github.com/rwxrob/linux-command-line-field-guide>, CC BY-SA 4.0."
 - **Share alike.** If you remix or build on it, share your version under the same license.
 
 The commands and examples in it are meant to be typed, copied and used, and the same terms apply to them.
