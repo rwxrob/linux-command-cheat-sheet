@@ -3,7 +3,7 @@
 
 # Concept Index
 
-[Back to the cheat sheet](README.md)
+[Back to the field guide](README.md)
 
 Looking for an idea but not sure which command it belongs to? Find it here. Each concept points to the entry where it is **first introduced**, and to the section inside that entry. Ideas that several commands share live inside the first entry that needs them, so this is where to look first when a name like "redirection" or "quoting" does not match any command.
 

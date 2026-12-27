@@ -3,9 +3,9 @@
 
 # Frequently Asked Questions
 
-[Back to the cheat sheet](README.md)
+[Back to the field guide](README.md)
 
-Questions that come up while using the cheat sheet. Each question is a heading, so you can link straight to it. Answers here are often opinion, not reference. The reference material is in the entries.
+Questions that come up while using the field guide. Each question is a heading, so you can link straight to it. Answers here are often opinion, not reference. The reference material is in the entries.
 
 ## Do `man`, `help` and `info` Still Matter?
 

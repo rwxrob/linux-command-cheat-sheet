@@ -1,8 +1,10 @@
-# Linux Command Cheat Sheet
+# Linux Command Line Field Guide
 
 A friendly, step-by-step guide to the Linux command line, for anyone. The command line is a way to control a computer by typing short written commands instead of clicking. You type into a program called the terminal, which is a window for typing commands and reading the answers. You might be brand new to the terminal, coming from Windows or macOS, or a longtime user with gaps to fill. You do not need a project, a job or any special equipment. Work through it in order and you will end up a confident command line power user.
 
-> **Join In:** This cheat sheet is free to read, use and share under a [Creative Commons Attribution-ShareAlike license](#license). It is built live, a few commands at a time, during streams on [rwxrob's YouTube channel](https://youtube.com/rwxrob). Come watch, ask questions and follow along as it grows.
+This is a **field guide**, like one for birds or trees. It does not list every command that exists. It covers the commands and ideas you will meet most often, so you can read it from the first page to the last, or open it to look something up.
+
+> **Join In:** This field guide is free to read, use and share under a [Creative Commons Attribution-ShareAlike license](#license). It is built live, a few commands at a time, during streams on [rwxrob's YouTube channel](https://youtube.com/rwxrob). Come watch, ask questions and follow along as it grows.
 
 ## Why Learn the Command Line
 
@@ -22,7 +24,7 @@ Once you can see what a computer is doing and tell it what to do, you can:
 
 It is also much less scary than it looks. Each command is small, and the pieces fit together.
 
-## Two Ways to Use This Cheat Sheet
+## Two Ways to Use This Field Guide
 
 1. **Learn it.** Start at the top and read to the end. Each entry builds on the ones before it, so it only uses commands and ideas that were explained earlier. When it points ahead, it says so with a link. Type the examples yourself instead of pasting them, then change them and see what happens. Breaking things safely is how the skill sticks.
 2. **Look it up.** Forgot a command? Use the [Contents](#contents) to jump straight to it. Each command entry begins with the examples most people need, then explains them. You can stop reading as soon as you have your answer.
@@ -38,7 +40,7 @@ It is also much less scary than it looks. Each command is small, and the pieces 
 - A line starting with 🐚 under a command's heading means the command is a **built-in**. That means it is part of Bash itself. Bash is the shell, the program that reads what you type and runs it. Get help for built-ins with `help NAME`. A command with no such line is a **program**, a separate file stored on the computer's disk. Get help for programs with `man NAME`. Aliases, keywords and functions are other kinds you may meet, and the `type` entry explains them.
 - This is not a replacement for the manual (the long official help pages that come with the system). It has only the main things, the ones people use all the time. Half of every manual page covers things most people never touch. For opinions and answers to common questions, see the [FAQ](faq.md).
 
-> **Note:** This cheat sheet says Linux, but the commands are almost the same on Unix and macOS, with very few exceptions. Unix is the older system that Linux was modeled on. Where the commands differ, the entry says so.
+> **Note:** This field guide says Linux, but the commands are almost the same on Unix and macOS, with very few exceptions. Unix is the older system that Linux was modeled on. Where the commands differ, the entry says so.
 
 ## Contents
 
@@ -110,7 +112,7 @@ type -t cd      # command: type, two arguments: -t and cd
 cat --help      # command: cat, one argument: --help
 ```
 
-People use these words loosely, so here is how this cheat sheet uses them:
+People use these words loosely, so here is how this field guide uses them:
 
 | Word | What it means | Example |
 |---|---|---|
@@ -380,7 +382,7 @@ fi
 
 > **Warning:** Indent with **tabs**, not spaces, in your shell scripts. A script is a file of commands that the shell runs for you. `<<-` only strips tabs, so a here document indented with spaces breaks. ShellCheck (a tool that finds mistakes in scripts) reports `SC1040: When using <<-, you can only indent with tabs`. `shfmt` (a tool that tidies scripts) fails with `unclosed here-document`. `shfmt` also indents with tabs by default, so tabs keep your scripts consistent with the usual tools.
 >
-> Writing whole scripts is outside this cheat sheet. But it is worth knowing now, because this is the first place the difference causes trouble. Set your editor to insert a real tab character for shell files.
+> Writing whole scripts is outside this field guide. But it is worth knowing now, because this is the first place the difference causes trouble. Set your editor to insert a real tab character for shell files.
 
 ##### Quoting the Delimiter Turns off Expansion
 
@@ -408,7 +410,7 @@ set +o noclobber      # turn it back off
 
 > **Note:** `noclobber` is **off by default**, so `>` overwrites unless you turn it on. It only protects against `>`. It does not stop other commands that copy, move or delete files from overwriting them. It also does not stop you from appending the wrong thing with `>>`.
 
-To make it permanent, you would put `set -o noclobber` in your `~/.bashrc`. That is the file Bash reads each time you start an interactive shell (one where you type commands yourself). The shell is the program that reads your commands and runs them. We are not ready to do this in the cheat sheet, because `~/.bashrc` has not been covered yet. It is mentioned here only because you might land on this section out of order. Turning it on by default can also break scripts that rely on overwriting. So it is a choice and not a rule.
+To make it permanent, you would put `set -o noclobber` in your `~/.bashrc`. That is the file Bash reads each time you start an interactive shell (one where you type commands yourself). The shell is the program that reads your commands and runs them. We are not ready to do this in the field guide, because `~/.bashrc` has not been covered yet. It is mentioned here only because you might land on this section out of order. Turning it on by default can also break scripts that rely on overwriting. So it is a choice and not a rule.
 
 #### Process Substitution
 
@@ -1088,7 +1090,7 @@ bash hello.sh
 bash hello.sh a "b c"
 ```
 
-The `bash` command is the shell itself. It is the program that reads the commands you type, runs them, and gives you a prompt. Everything in this cheat sheet so far has been typed into a `bash` that was already running. Running `bash` yourself lets you do three things. You can start a new shell. You can run one command line from a string of text. You can run a file full of commands.
+The `bash` command is the shell itself. It is the program that reads the commands you type, runs them, and gives you a prompt. Everything in this field guide so far has been typed into a `bash` that was already running. Running `bash` yourself lets you do three things. You can start a new shell. You can run one command line from a string of text. You can run a file full of commands.
 
 This is the last entry on purpose. It is where **one-line scripting** comes together. (A script is a list of commands saved to run later.) It grows each time a new entry introduces something it uses. Right now it covers what the earlier entries make possible. More will be added at the end of the list.
 
@@ -1188,11 +1190,11 @@ Use parentheses when you want the changes kept inside the group. Use braces when
 
 ## License
 
-This cheat sheet is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). The full text is in [LICENSE](LICENSE).
+This field guide is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). The full text is in [LICENSE](LICENSE).
 
 You are free to copy, share, remix and build on it, for any purpose, including commercial use, as long as you:
 
-- **Give credit.** Name the work and its author, link to the license, and say if you made changes. For example: "Linux Command Cheat Sheet by rwxrob, <https://github.com/rwxrob/linux-command-cheat-sheet>, CC BY-SA 4.0."
+- **Give credit.** Name the work and its author, link to the license, and say if you made changes. For example: "Linux Command Line Field Guide by rwxrob, <https://github.com/rwxrob/linux-command-cheat-sheet>, CC BY-SA 4.0."
 - **Share alike.** If you remix or build on it, share your version under the same license.
 
 The commands and examples in it are meant to be typed, copied and used, and the same terms apply to them.
