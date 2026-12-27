@@ -1,6 +1,6 @@
 # Linux Command Line Field Guide
 
-A friendly, step-by-step guide to the Linux command line, for anyone. The command line is a way to control a computer by typing short written commands instead of clicking. You type into a program called the terminal, which is a window for typing commands and reading the answers. You might be brand new to the terminal, coming from Windows or macOS, or a longtime user with gaps to fill. You do not need a project, a job or any special equipment. Work through it in order and you will end up a confident command line power user.
+A friendly, step-by-step field guide to the Linux command line, for anyone. You may know this kind of thing as a Linux command line cheat sheet. It is that, and it also teaches you how each command works. The command line is a way to control a computer by typing short written commands instead of clicking. You type into a program called the terminal, which is a window for typing commands and reading the answers. You might be brand new to the terminal, coming from Windows or macOS, or a longtime user with gaps to fill. You do not need a project, a job or any special equipment. Work through it in order and you will end up a confident command line power user.
 
 This is a **field guide**, like one for birds or trees. It does not list every command that exists. It covers the commands and ideas you will meet most often, so you can read it from the first page to the last, or open it to look something up.
 
