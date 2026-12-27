@@ -7,3 +7,5 @@ relative_links:
   collections: false
 title: Linux Command Line Field Guide
 description: A friendly, step-by-step field guide and cheat sheet to the Linux command line, for anyone. Learn each command, then look it up later.
+exclude:
+- command-ideas.md
