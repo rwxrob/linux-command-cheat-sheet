@@ -44,6 +44,8 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Quoting | [`echo`](README.md#echo), under [Quoting](README.md#quoting) |
 | Redirection, `>`, `>>` and `<` | [`cat`](README.md#cat), under [Redirection and Pipelines](README.md#redirection-and-pipelines) |
 | Running a script file | [`bash`](README.md#bash), under [Running a File](README.md#running-a-file) |
+| Saving a copy of output, `tee` | [`tee`](README.md#tee) |
+| Searching the manuals, `man -k` and `man -f` | [`man`](README.md#man), under [Searching the Manuals](README.md#searching-the-manuals) |
 | Standard input, output and error | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
 | Strings and numbers | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Subshells | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
@@ -52,6 +54,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Tabs, ShellCheck and `shfmt` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |
 | Variables and assigning them | [`echo`](README.md#echo), under [Variables](README.md#variables) |
 | Word splitting | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`printf`](README.md#printf), under [Arguments](README.md#arguments) |
+| Writing a file as the administrator, `sudo tee` | [`tee`](README.md#tee), in its note about `sudo` |
 | Null-separated input, `xargs -0` | [`xargs`](README.md#xargs) |
 | Turning piped input into arguments | [`xargs`](README.md#xargs) |
 
