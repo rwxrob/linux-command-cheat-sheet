@@ -21,7 +21,7 @@ Note that `xargs` comes before `pwd` and `cd` in the guide. That is fine for the
 
 **Planned addition:** `tee` goes in the guide right after `more` and `less`, so the order becomes `more`, `less`, `tee`, `cat` and so on. It was missed in the first stream, so it is taught out of order at the start of the next stream, as a callback to the pagers. Its entry points ahead to the redirection and pipelines section under `cat`.
 
-**Also missed, now added to the entries:** `man -k` and `man -f` (with `apropos` and `whatis`) in the `man` entry, and `tree` in the `ls` entry. They are taught in a short catch-up at the start of the next stream, with `tee`, before the new commands.
+**Also missed, now added to the entries:** `tree` in the `ls` entry. It is taught in a short catch-up at the start of the next stream, with `tee`, before the new commands. `man -k`, `man -f`, `apropos` and `whatis` were considered and left out, because an agent finds commands better and the index they read is often empty.
 
 ## Part 1: Files and Folders
 

@@ -163,8 +163,6 @@ man man
 man ls
 man pwd
 man info
-man -k partition
-man -f ls
 ```
 
 The `man` command is the main help system on Linux and Unix. The name is short for "manual". Each command has a help page called a man page. Long ago, these pages were printed on paper and kept on a bookshelf.
@@ -172,21 +170,6 @@ The `man` command is the main help system on Linux and Unix. The name is short f
 > **Note:** RTFM ("Read The Fine Manual") is a saying in the Linux and Unix world. People say it to someone who asks a question before they have looked up the answer. It is a lot like saying "let me Google that for you."
 >
 > Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Many modern Linux systems leave `man` out because all the man pages take up too much space. Ubuntu Minimal, for example, does not include it. Many virtual machine images leave it out too. (A virtual machine is a pretend computer that runs inside a real one.) It is still good to know in case you can't reach your agent, even though most people use it less and less. See the [FAQ](faq.md#do-man-help-and-info-still-matter) at the end.
-
-### Searching the Manuals
-
-What if you do not know the name of the command you need? You can search the manuals.
-
-```text
-man -k partition
-man -f ls
-```
-
-- **`man -k WORD`** lists every man page whose one-line summary has that word. The `k` is for "keyword". Try `man -k partition` to find the tools for splitting up a disk.
-- **`man -f NAME`** shows the one-line summary for a command. Use it when you only want to know what a command is for.
-- **`apropos` and `whatis`** are the older names for the same two searches. You may see them in other books.
-
-> **Note:** `man -k` and `man -f` read an index that the system builds from the man pages. On a fresh system or in a small container, the index may be empty, and you will see `nothing appropriate`.
 
 ## `help`
 
