@@ -12,3 +12,20 @@ Assume the reader comprehends at about the level of a 13-year-old. Anyone should
 - Do not assume knowledge from outside this field guide. If an idea matters, explain it here or link to the entry that does.
 - Keep paragraphs short. Break up long explanations into lists, tables and subsections.
 - Be friendly and direct, never talk down to the reader, and never use jargon to sound smart.
+
+## What Goes in an Entry
+
+This is a field guide, not a manual. For each command, show the most useful and different ways people really use it, and leave out the rest.
+
+- Give each distinct, effective use its own line in the examples, such as `ls -l` and `ls -a` on separate lines, before showing them combined.
+- Leave out options and details that are uncommon. If a reader would rarely need it, it belongs in `man`, not here.
+- When two uses are alike, keep the more useful one.
+
+## Concept Index
+
+Every idea that an entry introduces or first explains must also be listed in the [concept index](concepts.md), so a reader can look it up by the idea and not only by the command.
+
+- Add a row to the table in `concepts.md` in the same change that adds the entry. The row names the concept and links to the entry and the section where it is first introduced.
+- When a later entry teaches more about a concept that is already listed, update that row to point to both places.
+- Keep the table in alphabetical order, and check that each link still lands on a real heading.
+- Name a concept the way a reader would look for it, and include the symbol when it has one, such as `{1..10}` or `?`.

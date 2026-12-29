@@ -44,7 +44,7 @@ It is also much less scary than it looks. Each command is small, and the pieces 
 
 ## Contents
 
-[`type`](#type) [`man`](#man) [`help`](#help) [`info`](#info) [`more`](#more) [`less`](#less) [`cat`](#cat) [`echo`](#echo) [`printf`](#printf) [`xargs`](#xargs) [`pwd`](#pwd) [`cd`](#cd) [`ls`](#ls) [`bash`](#bash)
+[`type`](#type) [`man`](#man) [`help`](#help) [`info`](#info) [`more`](#more) [`less`](#less) [`tee`](#tee) [`cat`](#cat) [`echo`](#echo) [`printf`](#printf) [`xargs`](#xargs) [`pwd`](#pwd) [`cd`](#cd) [`ls`](#ls) [`bash`](#bash)
 
 Some ideas are shared by several commands. Each one is explained inside the first entry that needs it: [redirection and pipelines](#redirection-and-pipelines) under `cat`, [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution) under `echo`, and [arguments](#arguments) under `printf`. Looking for an idea and not sure which command it goes with? Try the [concept index](concepts.md). Answers to common questions and a few opinions are in the [FAQ](faq.md). It starts with whether `man`, `help` and `info` still matter.
 
@@ -163,6 +163,8 @@ man man
 man ls
 man pwd
 man info
+man -k partition
+man -f ls
 ```
 
 The `man` command is the main help system on Linux and Unix. The name is short for "manual". Each command has a help page called a man page. Long ago, these pages were printed on paper and kept on a bookshelf.
@@ -170,6 +172,23 @@ The `man` command is the main help system on Linux and Unix. The name is short f
 > **Note:** RTFM ("Read The Fine Manual") is a saying in the Linux and Unix world. People say it to someone who asks a question before they have looked up the answer. It is a lot like saying "let me Google that for you."
 >
 > Most of the time you won't need this command, because you can just ask your AI agent. Sometimes you won't have one, though. Many modern Linux systems leave `man` out because all the man pages take up too much space. Ubuntu Minimal, for example, does not include it. Many virtual machine images leave it out too. (A virtual machine is a pretend computer that runs inside a real one.) It is still good to know in case you can't reach your agent, even though most people use it less and less. See the [FAQ](faq.md#do-man-help-and-info-still-matter) at the end.
+
+### Searching the Manuals
+
+What if you do not know the name of the command you need? You can search the manuals.
+
+```text
+man -k partition
+man -f ls
+tldr tar
+```
+
+- **`man -k WORD`** lists every man page whose one-line summary has that word. The `k` is for "keyword". Try `man -k partition` to find the tools for splitting up a disk.
+- **`man -f NAME`** shows the one-line summary for a command. Use it when you only want to know what a command is for.
+- **`apropos` and `whatis`** are the older names for the same two searches. You may see them in other books.
+- **`tldr`** is a separate program that is not on most systems, so you may need to install it. It shows a few of the most common examples for a command, such as `tldr tar`, so you can copy one without reading the whole page. The name is short for "too long; didn't read."
+
+> **Note:** `man -k` and `man -f` read an index that the system builds from the man pages. On a fresh system or in a small container, the index may be empty, and you will see `nothing appropriate`.
 
 ## `help`
 
@@ -242,6 +261,34 @@ Keys you will use most while `less` is open:
 | Availability | Nearly everywhere | Almost everywhere, sometimes missing on small systems |
 
 Try `less` first. If it says `command not found`, use `more`. Both quit with `q`, and both go forward one page with `Space`.
+
+## `tee`
+
+```text
+echo hello | tee greeting.txt
+echo more | tee -a greeting.txt
+command | tee out.txt | less
+command 2>&1 | tee log.txt
+echo text | sudo tee /etc/file
+```
+
+The `tee` command copies what it reads to the screen and to a file at the same time. It is named for the T-shaped pipe fitting that sends water two ways. A **pipe**, `|`, sends the output of one command into the next command. (The `cat` entry, next, explains pipes in full under [Redirection and Pipelines](#redirection-and-pipelines).) In a pipeline, `tee` sits in the middle. Everything that goes in comes out the other end unchanged, and a copy goes into a file on the side.
+
+```text
+$ echo hello | tee greeting.txt
+hello
+$ cat greeting.txt
+hello
+```
+
+`tee` is a program (see `man tee`). It has two uses you will meet again and again.
+
+- **Keep a copy of output you are reading.** `command | tee out.txt | less` pages through the output and also saves it. `command 2>&1 | tee log.txt` saves the error messages too, because `2>&1` sends them down the pipe along with the normal output.
+- **Write a file you need permission for.** `echo text | sudo tee /etc/file` puts the text into a file that only the administrator may change. `sudo` runs a command as the administrator, the account that may change any file. (It gets its own entry later.)
+
+> **Warning:** A plain `tee file` replaces the file without asking, the same as `>`. Add `-a` to add to the end of the file instead.
+>
+> **Note:** `sudo echo text > /etc/file` fails, because your own shell does the `>`, not `sudo`. `echo text | sudo tee /etc/file` works, because `tee` does the writing, and `sudo` runs it. To hide the copy that `tee` also prints on the screen, add `> /dev/null` at the end: `echo text | sudo tee /etc/file > /dev/null`.
 
 ## `cat`
 
@@ -1063,6 +1110,7 @@ An option is a letter after a dash that changes what a command does.
 You can join options into one word, so `ls -lAh` means `-l -A -h`. A common pair is `ls -lt`, which puts the most recently changed file first. Another is `ls -ltr`, which reverses that, so the newest file is at the bottom, just above your prompt. (The prompt is the text that waits for you to type a command.)
 
 - **`ls -ld dir`** shows the details of a directory itself. `ls -l dir` would list what is inside it, and `-d` stops that.
+- **`tree`** is a separate program that draws a directory and everything inside it as a branching tree, which is much easier to read than `ls -R`. Try `tree -L 2` to stop two levels down. It is not installed by default on many systems, so you may need to install it.
 - **`ls -i`** shows each file's **inode number**. An inode is the filesystem's record for a file. (The filesystem is how the computer stores and finds files.) The record holds the file's type, owner, permissions and size, and where its data lives. It does not hold the name. A directory is a list that matches names to inode numbers, so one file can have several names. Two names with the same inode number are hard links to the same file.
 
 ### The Shell and `ls`
