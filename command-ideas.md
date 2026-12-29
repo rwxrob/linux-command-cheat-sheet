@@ -51,6 +51,12 @@ Today an agent can summarize how to use almost any command in seconds, so every 
 | `grep` | Right after pipelines. | Find lines that match. Show `-i`, `-r`, `-n` and `-v`. | Core | Saves the most time of any text command. |
 | `fzf` | After `grep`, as the "pick from a list" partner. | Type to filter any list: `ls \| fzf`, `history \| fzf`, `find . -type f \| fzf`. Where `grep` shows every match, `fzf` lets readers pick one. Show Ctrl-R in the shell, which `fzf` can upgrade into a searchable history. | Core | Needs installing. Changes how people work at the prompt. |
 | `column` | After the line parsers `cut`, `paste` and `tr`, at the end of their pipelines. | `column -t` lines up messy output into neat columns. Show `column -t -s: /etc/passwd`, where `-s:` says the columns are split by colons. | Useful | Use it to make the end of a pipeline readable. Needs the `util-linux` package, which most systems have. |
+| ASCII | The start of the bytes and encodings part, before `xxd` and `base64`. | Not a command. A concept entry: letters, digits and symbols are stored as numbers. Read the table with `man ascii`. Try `printf '%x\n' 65` (prints `41`) and `printf '\x41\n'` (prints `A`). Show that a newline is number 10, which is the `\n` in `printf`, and that a space is 32. | Core | Add to the [concept index](concepts.md). Callback to the `printf` entry. The command `ascii` is not installed, so use `man ascii`. |
+| Unicode and UTF-8 | After `xxd`, before `iconv` and `base64`. | Not a command. A concept entry: ASCII has only 128 characters, so Unicode gives every letter, symbol and emoji its own number, and UTF-8 is how those numbers are stored as bytes. Show `printf 'é € \U0001F600\n'`, then `printf 'é' \| xxd` (two bytes, `c3a9`), then `wc -c` against `wc -m` to count bytes against characters. Run `locale charmap` to see the encoding your shell uses, and read `man utf-8` and `man unicode`. | Core | Add to the [concept index](concepts.md). Ties back to `wc` from the next stream, which counts bytes and characters differently. |
+| `base64` | After ASCII, `xxd` and Unicode, because it only makes sense once bytes and text are known to be the same thing. | Encode with `echo hello \| base64` and decode with `base64 -d`. Open with a callback to `printf '%x\n' 255` (same number, written differently) to show why encodings exist. Show that it is not secret: anyone can decode it. | Core | Used with APIs, tokens and keys, and often found in logs. Do not teach `base32` or `basenc`. |
+| `xxd` | Right after ASCII, so readers can match the bytes to the table. | See the raw bytes of a file with `xxd file`, and turn a dump back into a file with `xxd -r`. | Useful | Leave out `od` and `hexdump`. `xxd` does the same job and is easier to read. |
+| `strings` | After `xxd`. | Pull readable text out of a binary file: `strings /bin/ls \| head`. Pairs with `file` and `grep`. | Useful | A first step in file forensics. |
+| `iconv` | After Unicode and UTF-8, since it is the fix for text that shows up as strange symbols. | Convert a file between character sets, such as `iconv -f latin1 -t utf-8 old.txt`. | Niche | Needed when text shows up as strange symbols. |
 | `clear` | Early. | One line. Mention the shortcut Ctrl-L. | Niche | |
 | `history` | After `alias`. | Show the list, `!!` and Ctrl-R search. | Useful | Ctrl-R is the real prize. |
 | `id` | With permissions. | Show who you are and what groups you are in. | Niche | |
@@ -82,7 +88,7 @@ Today an agent can summarize how to use almost any command in seconds, so every 
 | `fdisk`, `mkfs`, `fsck` | Late, as an advanced topic. | Warn that these can erase a disk. | Niche | Dangerous. Probably a short "be careful" entry. |
 | `dd` | With disks. | Copy a disk image to a USB stick, with a strong warning. | Niche | Famous for destroying data when you mistype. |
 | `genisoimage`, `cdrecord` | Skip. | Mention they are for CDs and DVDs. | Skip? | Almost nobody burns discs now. |
-| `md5sum`, `sha256sum` | With downloads. | Check that a file is not damaged or changed. | Useful | Use the SHA-256 one. |
+| `md5sum`, `sha256sum` | In the bytes and encodings part, after `strings`. | A fingerprint of a file or of text in a pipe: `sha256sum file`, and `echo hi \| sha256sum`. Check that a download is not damaged or changed. | Useful | Use the SHA-256 one, and mention `md5sum` as the older one. Moved from the disks part, since both are filters. |
 | `ping` | Start of networking. | Check whether a computer answers. `-c 4` to stop after four. | Core | |
 | `traceroute` | After `ping`. | See the path to another computer. | Niche | |
 | `ip` | After `ping`. | `ip addr` and `ip route`. | Useful | Replaced `ifconfig`. |
@@ -95,7 +101,19 @@ Today an agent can summarize how to use almost any command in seconds, so every 
 | `locate` | With `find`. | Fast search by name, using an index. | Niche | The index may be stale or missing. |
 | `find` | Early in searching. | Find by name, type and age. Show `-exec` and `xargs`. | Core | Builds on [`xargs`](README.md#xargs). |
 | `fd` | After `find`, as `rg` comes after `grep`. | `fd NAME` finds files by name with no flags, ignores `.git` and hidden files, and uses colors. Show `fd -e md` for a file type, and the same job in `find` side by side. | Useful | Needs installing. On Debian and Ubuntu the command is named `fdfind` (like `bat` is `batcat`). |
-| `stat` | With `ls -l`. | Show all the details of a file. | Niche | |
+| `stat` | The start of file forensics. | Every detail of a file: size, owner, times and inode. After `ls -l` and `ln`. | Useful | Moved from the disks part. |
+| `exiftool` | In file forensics, after `stat`. | Read the hidden details in a photo, PDF or document: the camera, the dates, sometimes the place it was taken. | Useful | Needs installing. |
+| `ldd` | In file forensics. | Show which shared libraries a program needs: `ldd /bin/ls`. | Useful | Compare with `file`, which tells you the program's type. |
+| `readelf`, `nm` | After `ldd`. | The structure of a program file, and the names of the functions inside it. | Niche | One line each, or a single "taking a program apart" note with `objdump`. |
+| `objdump` | After `nm`. | `objdump -d` shows a program's machine code as assembly. | Niche | The step before a debugger. |
+| `binwalk` | In file forensics. | Find files hidden inside other files, such as a firmware image. | Niche | Needs installing. |
+| `lsof` | Starts "Watch a Program Run". | See what files and network connections a program has open: `lsof -p PID`, `lsof -i :80` for who is using a port. | Core | Builds on `ps`. |
+| `fuser` | After `lsof`. | Which program is using a file: `fuser file`. | Niche | |
+| `strace` | After `lsof`. | Watch every request a program makes: `strace -f -e trace=file command` shows the files it opens. | Useful | Linux only. Ask who is reading what, and why a program fails silently. |
+| `ltrace` | After `strace`. | The same for library calls. | Niche | Needs installing. |
+| `gdb` | After `strace`. | The standard debugger. Show `gdb ./program`, `break main`, `run`, `next` and `print`, and `gdb -p PID` to attach to a running program. | Useful | Needs installing. Pair with `objdump`. |
+| `lldb` | Next to `gdb`. | The equivalent debugger from the LLVM tools. Same ideas, different command names. Show a short table of `gdb` against `lldb`. | Niche | Needs installing. |
+| `radare2` | After `gdb` and `lldb`. | A tool for taking apart programs, as a debugger and `objdump` in one. | Niche | Needs installing. Command is `r2`. |
 | `gzip`, `bzip2` | Before `tar`. | Squash one file. Mention newer `xz` and `zstd`. | Useful | One entry for the family. |
 | `tar` | After `gzip`. | `tar -czf` and `tar -xzf`, with the letters explained. | Core | |
 | `zip`, `unzip` | Next to `tar`. | For sharing with Windows users. | Useful | |
@@ -145,3 +163,9 @@ Commands that readers may need to install because a basic system might not have 
 | `fd` | A friendlier `find`. | Useful | The command is `fdfind` on Debian and Ubuntu. |
 | `htop` | A friendlier `top`. | Useful | |
 | `ncdu` | Browse what is using the disk. | Useful | |
+| `exiftool` | Reads the hidden details in photos and documents. | Useful | File forensics. |
+| `binwalk` | Finds files hidden inside other files. | Niche | File forensics. |
+| `ltrace` | Watches the library calls a program makes. | Niche | Pairs with `strace`. |
+| `gdb` | The standard debugger. | Useful | Pairs with `objdump`. |
+| `lldb` | The LLVM debugger, the equivalent of `gdb`. | Niche | |
+| `radare2` | Takes programs apart. The command is `r2`. | Niche | |
