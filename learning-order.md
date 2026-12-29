@@ -67,115 +67,157 @@ Builds on `cat` and the entry on redirection and pipelines. The most useful part
 | 29 | `jq` | `grep` and `sed` for JSON. Used with `curl` later. Needs installing. | Useful |
 | 30 | `yq` | `jq` for YAML. A mention next to `jq`. Needs installing. | Niche |
 
-## Part 3: Shell Habits
+## Part 3: Bytes and Encodings
+
+Builds on pipes, `tr` and `printf` (`%x` and `\x41` from the first stream). It starts with what text really is, a list of numbers, and then moves to the tools that show and change those numbers. These are filters too, so they chain like the text tools.
+
+| Step | Command | Why here | Worth |
+| --- | --- | --- | --- |
+| 31 | ASCII | A concept, not a command. The first table of letters and numbers. Read it with `man ascii`, and try `printf '%x\n' 65` and `printf '\x41\n'`. Show that `A` is 65, and that a newline is 10 (the `\n` in `printf`). Starts the part, since everything after it uses these numbers. | Core |
+| 32 | `xxd` | See the raw bytes of any file, and turn them back with `xxd -r`. `xxd -b` shows them as binary. After ASCII, so readers can match the numbers to the table. | Useful |
+| 33 | Unicode and UTF-8 | A concept. Why ASCII was not enough, and how Unicode gives every letter, symbol and emoji a number. UTF-8 is the way those numbers are stored as bytes. Show `printf 'é € \U0001F600\n'`, then `printf 'é' \| xxd` (two bytes, `c3a9`), then `wc -c` against `wc -m` to count bytes against characters. Read `man utf-8` and `man unicode`, and run `locale charmap`. | Core |
+| 34 | `iconv` | Convert text from one character set to another, such as `iconv -f latin1 -t utf-8`. After Unicode, since it is the fix for text that shows up as strange symbols. | Niche |
+| 35 | `base64` | Turn any bytes into plain ASCII text, and back with `base64 -d`. After ASCII and `xxd`, because it only makes sense once readers know bytes and text are the same thing. Show that it is not secret. | Core |
+| 36 | `strings` | Pull readable text out of a binary file. After `xxd`, as the easier way to look. | Useful |
+| 37 | `sha256sum` | A fingerprint of a file or of text in a pipe. Moved here from the disks part, since it is a filter. Mention `md5sum` as the older one. | Useful |
+
+## Part 4: Shell Habits
 
 Builds on `type`, `echo` and variables. These make the shell faster and easier to live in.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 31 | `alias` | Directly follows `type`, which names aliases. | Useful |
-| 32 | `command` and `\NAME` | The way to skip an alias. Needs `alias`. | Useful |
-| 33 | `which` | A "see also" to `type`. After `alias` and `command`. | Useful |
-| 34 | `history` | Ctrl-R is the real prize. After the keyboard habits from the first entries. | Useful |
-| 35 | `clear` | Tiny. Pairs with `history` as everyday habits. | Niche |
-| 36 | `date`, `cal` | Easy commands. `date` also helps in scripts, and `cal` is a fun first one. | Useful |
-| 37 | `printenv`, `env`, `set` | Look at the variables the shell already knows, then run a command with changed ones. Needs variables. | Useful |
-| 38 | `export` | Passes a variable to programs you start. Needs `printenv`, `env` and `set`. | Core |
-| 39 | `source` | Runs a file in the current shell. Needs `export` and an editor. | Useful |
+| 38 | `alias` | Directly follows `type`, which names aliases. | Useful |
+| 39 | `command` and `\NAME` | The way to skip an alias. Needs `alias`. | Useful |
+| 40 | `which` | A "see also" to `type`. After `alias` and `command`. | Useful |
+| 41 | `history` | Ctrl-R is the real prize. After the keyboard habits from the first entries. | Useful |
+| 42 | `clear` | Tiny. Pairs with `history` as everyday habits. | Niche |
+| 43 | `date`, `cal` | Easy commands. `date` also helps in scripts, and `cal` is a fun first one. | Useful |
+| 44 | `printenv`, `env`, `set` | Look at the variables the shell already knows, then run a command with changed ones. Needs variables. | Useful |
+| 45 | `export` | Passes a variable to programs you start. Needs `printenv`, `env` and `set`. | Core |
+| 46 | `source` | Runs a file in the current shell. Needs `export` and an editor. | Useful |
 
-## Part 4: Who Can Do What
+## Part 5: Who Can Do What
 
 Builds on `ls`, because `ls -l` shows permissions. Introduce permissions as a concept first, then the commands.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 40 | `id` | Who you are. Needs nothing else. | Niche |
-| 41 | `chmod` | Needs `ls -l` and an idea of owners. | Core |
-| 42 | `sudo` | Needs permissions to make sense of why. | Core |
-| 43 | `su` | Right after `sudo`. Teach `sudo su -`. | Useful |
-| 44 | `chown`, `chgrp` | Needs `sudo`. | Niche |
-| 45 | `umask` | Explains the default permissions seen with `ls -l`. | Niche |
-| 46 | `passwd` | Needs `sudo` for other users. | Niche |
+| 47 | `id` | Who you are. Needs nothing else. | Niche |
+| 48 | `chmod` | Needs `ls -l` and an idea of owners. | Core |
+| 49 | `sudo` | Needs permissions to make sense of why. | Core |
+| 50 | `su` | Right after `sudo`. Teach `sudo su -`. | Useful |
+| 51 | `chown`, `chgrp` | Needs `sudo`. | Niche |
+| 52 | `umask` | Explains the default permissions seen with `ls -l`. | Niche |
+| 53 | `passwd` | Needs `sudo` for other users. | Niche |
 
-## Part 5: Running Programs
+## Part 6: Running Programs
 
 Builds on pipes (to filter `ps`) and permissions (to stop things).
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 47 | `ps` | See what is running. Filter with `grep`. | Core |
-| 48 | `jobs`, `bg`, `fg` | Run and move programs in the background. Needs `ps`. | Useful |
-| 49 | `kill`, `killall` | Stop a program. Needs `ps` to find it. | Core |
-| 50 | `top` | A live version of `ps`. | Useful |
-| 51 | `htop` | A friendlier `top`. After `top`. Needs installing. | Useful |
-| 52 | `shutdown` | Needs `sudo`. | Niche |
+| 54 | `ps` | See what is running. Filter with `grep`. | Core |
+| 55 | `jobs`, `bg`, `fg` | Run and move programs in the background. Needs `ps`. | Useful |
+| 56 | `kill`, `killall` | Stop a program. Needs `ps` to find it. | Core |
+| 57 | `top` | A live version of `ps`. | Useful |
+| 58 | `htop` | A friendlier `top`. After `top`. Needs installing. | Useful |
+| 59 | `shutdown` | Needs `sudo`. | Niche |
 
-## Part 6: Disks, Sizes and Links
+## Part 7: Disks, Sizes and Links
 
 Builds on files, `sort` and `sudo`.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 53 | `df`, `du` | Size of disks and folders. Pair with `sort`. | Useful |
-| 54 | `ncdu` | Browse what is using the disk. After `du`. Needs installing. | Useful |
-| 55 | `free` | Memory, the same idea as `df`. | Niche |
-| 56 | `ln` | Needs paths and folders understood well. Hard links come last. | Useful |
-| 57 | `stat` | Every detail of a file, after `ls -l` and `ln`. | Niche |
-| 58 | `lsblk` | See drives. Needs `df`. | Useful |
-| 59 | `mount`, `umount` | Needs `lsblk` and `sudo`. | Niche |
-| 60 | `md5sum`, `sha256sum` | Check a file is not changed. Needs only files. | Useful |
-| 61 | `fdisk`, `mkfs`, `fsck`, `dd` | Dangerous. Last, with warnings. Needs everything before it. | Niche |
+| 60 | `df`, `du` | Size of disks and folders. Pair with `sort`. | Useful |
+| 61 | `ncdu` | Browse what is using the disk. After `du`. Needs installing. | Useful |
+| 62 | `free` | Memory, the same idea as `df`. | Niche |
+| 63 | `ln` | Needs paths and folders understood well. Hard links come last. | Useful |
+| 64 | `lsblk` | See drives. Needs `df`. | Useful |
+| 65 | `mount`, `umount` | Needs `lsblk` and `sudo`. | Niche |
+| 66 | `fdisk`, `mkfs`, `fsck`, `dd` | Dangerous. Last, with warnings. Needs everything before it. | Niche |
 
-## Part 7: Archives and Packages
+## Part 8: File Forensics
+
+Builds on `file`, `ls -l`, `ln`, `ps`, permissions and the bytes and encodings part. File forensics means working out what a file is, where it came from and what a program does, without trusting its name. Two halves: first look at a file, then watch a program run.
+
+### Inspect a File
+
+| Step | Command | Why here | Worth |
+| --- | --- | --- | --- |
+| 67 | `file` | A revisit. Try `file -i` and files with the wrong extension, to show that the name lies and the contents do not. | Core |
+| 68 | `stat` | Every detail of a file: size, owner, times and inode. Moved here from the disks part. After `ls -l` and `ln`. | Useful |
+| 69 | `strings`, `xxd` | A short callback to the bytes part, now on unknown files. | Useful |
+| 70 | `exiftool` | Reads the hidden details in photos, PDFs and documents. Needs installing. | Useful |
+| 71 | `ldd` | Which shared libraries a program needs. | Useful |
+| 72 | `readelf` | The structure of a program file. | Niche |
+| 73 | `nm` | The names of the functions inside a program. After `readelf`. | Niche |
+| 74 | `objdump` | Take a program apart. `objdump -d` shows its machine code as assembly. | Niche |
+| 75 | `binwalk` | Finds files hidden inside other files. Needs installing. | Niche |
+
+### Watch a Program Run
+
+| Step | Command | Why here | Worth |
+| --- | --- | --- | --- |
+| 76 | `lsof` | Which files and network connections a program has open. Builds on `ps`. | Core |
+| 77 | `fuser` | Which program is using a file. After `lsof`. | Niche |
+| 78 | `strace` | Every request a program makes to the system, such as which files it opens. | Useful |
+| 79 | `ltrace` | The same for library calls. After `strace`. Needs installing. | Niche |
+| 80 | `gdb` | The standard debugger: run a program a step at a time and look inside it. Needs installing. | Useful |
+| 81 | `lldb` | The equivalent of `gdb` from the LLVM tools. Same ideas, different commands. Needs installing. | Niche |
+| 82 | `radare2` | A tool for taking apart programs, as `gdb` and `objdump` together. Needs installing. | Niche |
+
+## Part 9: Archives and Packages
 
 Builds on files, pipes and `sudo`.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 62 | `gzip`, `bzip2` | Squash one file. | Useful |
-| 63 | `tar` | Bundles folders. Uses `gzip`. | Core |
-| 64 | `zip`, `unzip` | The version for sharing with Windows. | Useful |
-| 65 | `apt` | Install tools. Needs `sudo`. | Core |
-| 66 | `apt-get` | The older, steadier twin of `apt`, common in scripts. After `apt`. | Useful |
-| 67 | `dpkg` | The lower layer under both. After `apt` and `apt-get`. | Useful |
-| 68 | `dnf`, `yum`, `rpm` | The same ideas as `apt` on other systems. | Niche |
+| 83 | `gzip`, `bzip2` | Squash one file. | Useful |
+| 84 | `tar` | Bundles folders. Uses `gzip`. | Core |
+| 85 | `zip`, `unzip` | The version for sharing with Windows. | Useful |
+| 86 | `apt` | Install tools. Needs `sudo`. | Core |
+| 87 | `apt-get` | The older, steadier twin of `apt`, common in scripts. After `apt`. | Useful |
+| 88 | `dpkg` | The lower layer under both. After `apt` and `apt-get`. | Useful |
+| 89 | `dnf`, `yum`, `rpm` | The same ideas as `apt` on other systems. | Niche |
 
-## Part 8: Networks and Remote Work
+## Part 10: Networks and Remote Work
 
 Builds on everything above, especially text tools and `sudo`.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 69 | `ping` | The simplest network test. | Core |
-| 70 | `ip` | Your own addresses and routes. After `ping`. | Useful |
-| 71 | `curl` | Web pages and APIs. Pipes into `jq` and `grep`. Needs installing on a few systems. | Core |
-| 72 | `wget` | Saves a file. After `curl`. | Useful |
-| 73 | `ss`, `netstat` | Open ports. Needs `ip` and `sudo`. | Niche |
-| 74 | `traceroute` | Path to a computer. After `ping`. | Niche |
-| 75 | `ssh` | Log in to another computer. Needs permissions and network ideas. | Core |
-| 76 | `scp`, `sftp`, `rsync` | Copy files over `ssh`. | Useful |
-| 77 | `tmux` | Keeps sessions alive over `ssh`. Needs `ssh` and background jobs. Needs installing. | Core |
-| 78 | `lynx`, `w3m` | Browse in the terminal. After `curl`. Needs installing. | Niche |
-| 79 | `screen` | The older `tmux`. Last. | Niche |
+| 90 | `ping` | The simplest network test. | Core |
+| 91 | `ip` | Your own addresses and routes. After `ping`. | Useful |
+| 92 | `curl` | Web pages and APIs. Pipes into `jq` and `grep`. Needs installing on a few systems. | Core |
+| 93 | `wget` | Saves a file. After `curl`. | Useful |
+| 94 | `ss`, `netstat` | Open ports. Needs `ip` and `sudo`. | Niche |
+| 95 | `traceroute` | Path to a computer. After `ping`. | Niche |
+| 96 | `ssh` | Log in to another computer. Needs permissions and network ideas. | Core |
+| 97 | `scp`, `sftp`, `rsync` | Copy files over `ssh`. | Useful |
+| 98 | `tmux` | Keeps sessions alive over `ssh`. Needs `ssh` and background jobs. Needs installing. | Core |
+| 99 | `lynx`, `w3m` | Browse in the terminal. After `curl`. Needs installing. | Niche |
+| 100 | `screen` | The older `tmux`. Last. | Niche |
 
-## Part 9: Shell Scripts
+## Part 11: Shell Scripts
 
 Builds on all of it. A script is just commands saved in a file, so this part comes last.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 80 | Shebang and `chmod +x` | Needs `chmod`, an editor and `source`. | Core |
-| 81 | `if`, `test`, `[[` | Needs exit codes and variables. | Core |
-| 82 | `read` | Input from the keyboard. | Useful |
-| 83 | `while`, `until` | Needs `if`. | Core |
-| 84 | `for` | Needs lists and wildcards. | Core |
-| 85 | `case` | Needs `if`. | Useful |
-| 86 | Functions | Needs everything above. | Core |
-| 87 | `shift`, `getopts` | Handle arguments. Needs arguments from `printf`. | Useful |
-| 88 | `declare`, `let`, arrays | Types and lists. Needs variables. | Useful |
-| 89 | `trap`, `wait` | Clean up and wait. Needs functions. | Niche |
-| 90 | `make` | Running tasks from a file. Needs scripts and wildcards. | Useful |
-| 91 | `bc` | Math with decimals. | Niche |
+| 101 | Shebang and `chmod +x` | Needs `chmod`, an editor and `source`. | Core |
+| 102 | `if`, `test`, `[[` | Needs exit codes and variables. | Core |
+| 103 | `read` | Input from the keyboard. | Useful |
+| 104 | `while`, `until` | Needs `if`. | Core |
+| 105 | `for` | Needs lists and wildcards. | Core |
+| 106 | `case` | Needs `if`. | Useful |
+| 107 | Functions | Needs everything above. | Core |
+| 108 | `shift`, `getopts` | Handle arguments. Needs arguments from `printf`. | Useful |
+| 109 | `declare`, `let`, arrays | Types and lists. Needs variables. | Useful |
+| 110 | `trap`, `wait` | Clean up and wait. Needs functions. | Niche |
+| 111 | `make` | Running tasks from a file. Needs scripts and wildcards. | Useful |
+| 112 | `bc` | Math with decimals. | Niche |
 
 ## Probably Skip
 
