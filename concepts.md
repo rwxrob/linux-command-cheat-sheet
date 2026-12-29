@@ -45,7 +45,6 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Redirection, `>`, `>>` and `<` | [`cat`](README.md#cat), under [Redirection and Pipelines](README.md#redirection-and-pipelines) |
 | Running a script file | [`bash`](README.md#bash), under [Running a File](README.md#running-a-file) |
 | Saving a copy of output, `tee` | [`tee`](README.md#tee) |
-| Searching the manuals, `man -k` and `man -f` | [`man`](README.md#man), under [Searching the Manuals](README.md#searching-the-manuals) |
 | Standard input, output and error | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
 | Strings and numbers | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Subshells | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
