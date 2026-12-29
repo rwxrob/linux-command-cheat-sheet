@@ -180,13 +180,11 @@ What if you do not know the name of the command you need? You can search the man
 ```text
 man -k partition
 man -f ls
-tldr tar
 ```
 
 - **`man -k WORD`** lists every man page whose one-line summary has that word. The `k` is for "keyword". Try `man -k partition` to find the tools for splitting up a disk.
 - **`man -f NAME`** shows the one-line summary for a command. Use it when you only want to know what a command is for.
 - **`apropos` and `whatis`** are the older names for the same two searches. You may see them in other books.
-- **`tldr`** is a separate program that is not on most systems, so you may need to install it. It shows a few of the most common examples for a command, such as `tldr tar`, so you can copy one without reading the whole page. The name is short for "too long; didn't read."
 
 > **Note:** `man -k` and `man -f` read an index that the system builds from the man pages. On a fresh system or in a small container, the index may be empty, and you will see `nothing appropriate`.
 
