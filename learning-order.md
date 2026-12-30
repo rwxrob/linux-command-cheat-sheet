@@ -8,6 +8,7 @@ A proposed order for the commands in [command-ideas.md](command-ideas.md), from 
 2. **Related commands sit together.** Redirection and text tools, files, permissions and so on are grouped into parts, so readers learn one idea and then use it several times.
 3. **The most important come first inside each part.** The worth ratings come from the ideas list (Core, Useful, Niche).
 4. **Skip? commands are at the end.** They are named only to say why they matter less.
+5. **Big tools get a deep dive.** Tools too big for one entry, such as `find`, `sed`, `awk`, `bash`, containers, `vim`, `tmux`, OpenCode, Claude Code, Python, Go, `git` and `systemd`, get a document and a mini-series of their own. The ones that are commands keep a short entry here. See [deep-dives.md](deep-dives.md).
 
 The step numbers are only for this planning list. They are not file names.
 

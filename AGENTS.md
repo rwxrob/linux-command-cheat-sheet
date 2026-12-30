@@ -29,3 +29,11 @@ Every idea that an entry introduces or first explains must also be listed in the
 - When a later entry teaches more about a concept that is already listed, update that row to point to both places.
 - Keep the table in alphabetical order, and check that each link still lands on a real heading.
 - Name a concept the way a reader would look for it, and include the symbol when it has one, such as `{1..10}` or `?`.
+
+## Deep Dives
+
+A few tools are too big for one entry. The full list is in `deep-dives.md`, and it includes `find`, `sed`, `awk`, `bash`, containers, `vim`, `tmux`, OpenCode, Claude Code, Python, Go, `git` and `systemd`. Each gets a separate document and a mini-series of its own, listed in `deep-dives.md`. The ones that are commands in the field guide also keep a short entry in `README.md`.
+
+- Write the short entry under the same rules as any other entry, and end it with a link to the deep dive.
+- Do not put the deep dive's content into the short entry. If a use is uncommon, it belongs in the deep dive.
+- Put each deep dive in its own file, named for the tool (such as `find.md`), and add it to `deep-dives.md`.
