@@ -10,6 +10,8 @@ A proposed order for the commands in [command-ideas.md](command-ideas.md), from 
 4. **Skip? commands are at the end.** They are named only to say why they matter less.
 5. **Big tools get a deep dive.** Tools too big for one entry, such as `find`, `sed`, `awk`, `bash`, containers, `vim`, `tmux`, OpenCode, Claude Code, Python, Go, `git` and `systemd`, get a document and a mini-series of their own. The ones that are commands keep a short entry here. See [deep-dives.md](deep-dives.md).
 
+The big picture, in five stages: **navigation** (done), **files and redirection of text streams**, **editing files**, **text stream manipulation**, then **everything else**. Each stage builds on the one before it.
+
 The step numbers are only for this planning list. They are not file names.
 
 ## Already Covered
@@ -18,15 +20,17 @@ The guide's current order is `type`, `man`, `help`, `info`, `more`, `less`, `cat
 
 Note that `xargs` comes before `pwd` and `cd` in the guide. That is fine for the reader but worth a look if the order is ever reshuffled.
 
+**Taught on stream so far, by the 2026-12-29 command list:** `tee`, `tree`, `mkdir`, `touch`, `seq`, `mv`, `cp`, `rm`, `file`, `head`, `tail`, `wc`, `sort`, `uniq` and `grep`. That is steps 1 to 12 and 15. Their entries are now written.
+
 **Also covered in passing:** `tac` and `bat` (the "Related" section of `cat`), and `which` (a note in `type`). They have no step of their own.
 
 **Planned addition:** `tee` goes in the guide right after `more` and `less`, so the order becomes `more`, `less`, `tee`, `cat` and so on. It was missed in the first stream, so it is taught out of order at the start of the next stream, as a callback to the pagers. Its entry points ahead to the redirection and pipelines section under `cat`.
 
 **Also missed, now added to the entries:** `tree` in the `ls` entry. It is taught in a short catch-up at the start of the next stream, with `tee`, before the new commands. `man -k`, `man -f`, `apropos` and `whatis` were considered and left out, because an agent finds commands better and the index they read is often empty.
 
-## Part 1: Files and Folders
+## Part 1: Files and Text Streams
 
-Builds on `ls`, `cd` and `pwd`. This is the first thing a new reader needs to do with a computer.
+Builds on `ls`, `cd`, `pwd` and the entry on redirection and pipelines. First make, copy and remove files, then look at a stream of text as it passes: the first lines, the last lines, a count, sorted and with repeats removed. Nothing here changes the text itself.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
@@ -34,32 +38,39 @@ Builds on `ls`, `cd` and `pwd`. This is the first thing a new reader needs to do
 | 2 | `tree` | Draw the folders just made. Right after `mkdir`, so readers can see the playground grow. Needs installing. | Useful |
 | 3 | `touch` | Makes files to practice on. Introduces brace ranges: `touch file{1..10}.txt`, shown with `echo` and `printf '%s\n'` first. Brings back `printf`. | Core |
 | 4 | `seq` | The partner to brace ranges: `seq 10`, `seq 1 2 10` and `seq -w 8 11`. After `touch`. | Useful |
-| 5 | `mv` | Teaches the wildcards `*`, `?` and `[ ]` on the ten files from `touch`, then the comma form `some.{old,new}`. Each is shown with `echo` first. | Core |
+| 5 | `mv` | Teaches the wildcards `*`, `?` and `[ ]` on the ten files from `touch`, then the comma form `some.{old,new}`. Each is shown with `echo` first. Say clearly that wildcards are not regular expressions. | Core |
 | 6 | `cp` | Reuses the wildcards from `mv`, and adds `file.txt{,.bak}`. | Core |
 | 7 | `rm` | After `mv` and `cp`, so wildcards are known and the warning about no trash can makes sense. | Core |
 | 8 | `file` | Looks at what a file is. Builds on `ls`. | Useful |
-| 9 | `nano` | The first editor. Readers can now make and change files. | Useful |
-| 10 | `vi`, `vim`, `nvim` | The editor found on every server. Open, edit, save and quit. `nvim` uses the same keys, so it is one extra paragraph. | Core |
+| 9 | `head`, `tail` | The simplest pipe filters. After `cat` and `less`. `tail -f` follows a growing file, like `less +F`. | Core |
+| 10 | `wc` | Counts the output of anything before it. | Useful |
+| 11 | `sort` | A filter that changes the order. | Useful |
+| 12 | `uniq` | Needs `sort` first. | Useful |
 
-## Part 2: Pipes and Text
+## Part 2: Editing Files
 
-Builds on `cat` and the entry on redirection and pipelines. The most useful part of the whole guide. Each command takes text in and gives text out, so they combine.
+Builds on files and folders. Readers can now make files and look at text, so next they learn to change a file by hand.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 11 | `head`, `tail` | The simplest pipe filters. After `cat` and `less`. | Core |
-| 12 | `nl` | Numbers any lines, so a line can be named by number. After `head` and `tail`, before `wc`. | Useful |
-| 13 | `wc` | Counts the output of anything before it. | Useful |
-| 14 | `sort` | A filter that changes the order. | Useful |
-| 15 | `uniq` | Needs `sort` first. | Useful |
-| 16 | `grep` | Search lines. Builds on pipes and wildcards. | Core |
-| 17 | `fzf` | Pick from a list by typing, the partner to `grep`. Needs installing. | Core |
-| 18 | `cut` | Take a column out of lines. After `grep`. | Useful |
-| 19 | `paste` | Does the opposite of `cut`: glues lines together. Needs pipes and `cut`. | Useful |
-| 20 | `tr` | Swap or delete characters. After `cut`. | Niche |
-| 21 | `column` | `column -t` tidies the output of the line parsers before it. After `cut`, `paste` and `tr`. | Useful |
-| 22 | `diff` | Compare two files. Needs the idea of lines from earlier steps. | Useful |
-| 23 | `sed` | Find and replace. Needs `grep` patterns. | Core |
+| 13 | `nano` | The first editor. Readers can now make and change files. | Useful |
+| 14 | `vi`, `vim`, `nvim` | The editor found on every server. Open, edit, save and quit. `nvim` uses the same keys, so it is one extra paragraph. | Core |
+
+## Part 3: Text Stream Manipulation
+
+Builds on `cat`, the entry on redirection and pipelines and the tools in Part 1. The most useful part of the whole guide. Each command takes text in and gives changed text out, so they combine. Select lines first, then cut them apart, then rewrite them.
+
+| Step | Command | Why here | Worth |
+| --- | --- | --- | --- |
+| 15 | `grep` | Search lines. Builds on pipes and wildcards. Keep the entry short: literal text, `.`, `*`, `^`, `$` and `-E`, then a link to the regular expressions deep dive. | Core |
+| 16 | `fzf` | Pick from a list by typing, the partner to `grep`. Needs installing. | Core |
+| 17 | `cut` | Take a column out of lines. After `grep`. | Useful |
+| 18 | `paste` | Does the opposite of `cut`: glues lines together. Needs pipes and `cut`. | Useful |
+| 19 | `tr` | Swap or delete characters. After `cut`. | Niche |
+| 20 | `column` | `column -t` tidies the output of the line parsers before it. After `cut`, `paste` and `tr`. | Useful |
+| 21 | `diff` | Compare two files. Needs the idea of lines from earlier steps. | Useful |
+| 22 | Regular expressions | A deep dive, not a command. Right before `sed`, since `sed` and `awk` use them all the time. Open with a short recap of what `grep` already showed. | Core |
+| 23 | `sed` | Find and replace. Needs regular expressions. | Core |
 | 24 | `awk` | Columns and simple calculations. After `sed` and `cut`. | Useful |
 | 25 | Chop and print | A capstone, not a command. Take lines apart with `cut`, `tr` and `awk`, then print them in neat columns with `xargs` and `printf`, or with `awk` and its own `printf`. Needs `xargs` and `printf` from the first stream. | Core |
 | 26 | `find` | Search for files by name, type and age. Needs wildcards, `grep` and `xargs`. | Core |
@@ -68,7 +79,7 @@ Builds on `cat` and the entry on redirection and pipelines. The most useful part
 | 29 | `jq` | `grep` and `sed` for JSON. Used with `curl` later. Needs installing. | Useful |
 | 30 | `yq` | `jq` for YAML. A mention next to `jq`. Needs installing. | Niche |
 
-## Part 3: Bytes and Encodings
+## Part 4: Bytes and Encodings
 
 Builds on pipes, `tr` and `printf` (`%x` and `\x41` from the first stream). It starts with what text really is, a list of numbers, and then moves to the tools that show and change those numbers. These are filters too, so they chain like the text tools.
 
@@ -82,7 +93,7 @@ Builds on pipes, `tr` and `printf` (`%x` and `\x41` from the first stream). It s
 | 36 | `strings` | Pull readable text out of a binary file. After `xxd`, as the easier way to look. | Useful |
 | 37 | `sha256sum` | A fingerprint of a file or of text in a pipe. Moved here from the disks part, since it is a filter. Mention `md5sum` as the older one. | Useful |
 
-## Part 4: Shell Habits
+## Part 5: Shell Habits
 
 Builds on `type`, `echo` and variables. These make the shell faster and easier to live in.
 
@@ -98,7 +109,7 @@ Builds on `type`, `echo` and variables. These make the shell faster and easier t
 | 45 | `export` | Passes a variable to programs you start. Needs `printenv`, `env` and `set`. | Core |
 | 46 | `source` | Runs a file in the current shell. Needs `export` and an editor. | Useful |
 
-## Part 5: Who Can Do What
+## Part 6: Who Can Do What
 
 Builds on `ls`, because `ls -l` shows permissions. Introduce permissions as a concept first, then the commands.
 
@@ -112,7 +123,7 @@ Builds on `ls`, because `ls -l` shows permissions. Introduce permissions as a co
 | 52 | `umask` | Explains the default permissions seen with `ls -l`. | Niche |
 | 53 | `passwd` | Needs `sudo` for other users. | Niche |
 
-## Part 6: Running Programs
+## Part 7: Running Programs
 
 Builds on pipes (to filter `ps`) and permissions (to stop things).
 
@@ -125,7 +136,7 @@ Builds on pipes (to filter `ps`) and permissions (to stop things).
 | 58 | `htop` | A friendlier `top`. After `top`. Needs installing. | Useful |
 | 59 | `shutdown` | Needs `sudo`. | Niche |
 
-## Part 7: Disks, Sizes and Links
+## Part 8: Disks, Sizes and Links
 
 Builds on files, `sort` and `sudo`.
 
@@ -139,7 +150,7 @@ Builds on files, `sort` and `sudo`.
 | 65 | `mount`, `umount` | Needs `lsblk` and `sudo`. | Niche |
 | 66 | `fdisk`, `mkfs`, `fsck`, `dd` | Dangerous. Last, with warnings. Needs everything before it. | Niche |
 
-## Part 8: File Forensics
+## Part 9: File Forensics
 
 Builds on `file`, `ls -l`, `ln`, `ps`, permissions and the bytes and encodings part. File forensics means working out what a file is, where it came from and what a program does, without trusting its name. Two halves: first look at a file, then watch a program run.
 
@@ -169,7 +180,7 @@ Builds on `file`, `ls -l`, `ln`, `ps`, permissions and the bytes and encodings p
 | 81 | `lldb` | The equivalent of `gdb` from the LLVM tools. Same ideas, different commands. Needs installing. | Niche |
 | 82 | `radare2` | A tool for taking apart programs, as `gdb` and `objdump` together. Needs installing. | Niche |
 
-## Part 9: Archives and Packages
+## Part 10: Archives and Packages
 
 Builds on files, pipes and `sudo`.
 
@@ -183,7 +194,7 @@ Builds on files, pipes and `sudo`.
 | 88 | `dpkg` | The lower layer under both. After `apt` and `apt-get`. | Useful |
 | 89 | `dnf`, `yum`, `rpm` | The same ideas as `apt` on other systems. | Niche |
 
-## Part 10: Networks and Remote Work
+## Part 11: Networks and Remote Work
 
 Builds on everything above, especially text tools and `sudo`.
 
@@ -201,7 +212,7 @@ Builds on everything above, especially text tools and `sudo`.
 | 99 | `lynx`, `w3m` | Browse in the terminal. After `curl`. Needs installing. | Niche |
 | 100 | `screen` | The older `tmux`. Last. | Niche |
 
-## Part 11: Shell Scripts
+## Part 12: Shell Scripts
 
 Builds on all of it. A script is just commands saved in a file, so this part comes last.
 
@@ -228,7 +239,7 @@ These are named in the ideas list as **Skip?** and have no step. Mention them on
 - `cdrecord`, `genisoimage`
 - `ftp`, `lftp`
 - `aspell`, `expand`, `unexpand`
-- `fold`, `fmt`, `pr`, `groff`
+- `nl`, `fold`, `fmt`, `pr`, `groff`
 - `lpr`, `lpstat`, `lpq`, `cancel`, `a2ps`
 - `pstree`, `vmstat`, `xload`, `tload`
 - `mkfifo`

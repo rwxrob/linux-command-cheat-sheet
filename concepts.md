@@ -16,6 +16,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Arguments | [`type`](README.md#type), under [Arguments, Options and Flags](README.md#arguments-options-and-flags), and in depth under [`printf`](README.md#printf), in [Arguments](README.md#arguments) |
 | Arithmetic, `$(( ))` | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Backticks, the older form of command substitution | [`echo`](README.md#echo), under [Backticks, the Older Form](README.md#backticks-the-older-form) |
+| Brace expansion, `{1..10}` and `{a,b}` | [`touch`](README.md#touch), under [Brace Expansion](README.md#brace-expansion) |
 | Built-ins versus programs | [`type`](README.md#type), under [Why This Explains `help` Versus `man`](README.md#why-this-explains-help-versus-man) |
 | Chaining commands, with `;`, `&&` and the "or" operator | [`bash`](README.md#bash), under [Chaining on One Line](README.md#chaining-on-one-line) |
 | Clobbering and `noclobber` | [`cat`](README.md#cat), under [Clobbering and Noclobber](README.md#clobbering-and-noclobber) |
@@ -23,9 +24,10 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Current directory `.` and parent directory `..` | [`cd`](README.md#cd), under [Special Directory Names](README.md#special-directory-names) |
 | Dotfiles and hidden files | [`ls`](README.md#ls), under [Hidden Files](README.md#hidden-files) |
 | Escaping with a backslash | [`echo`](README.md#echo), under [Quoting](README.md#quoting) |
-| Exit status, `$?` | [`echo`](README.md#echo), under [Variables the Shell Sets for You](README.md#variables-the-shell-sets-for-you) |
+| Exit status, `$?` | [`echo`](README.md#echo), under [Variables the Shell Sets for You](README.md#variables-the-shell-sets-for-you), and [`grep`](README.md#grep), under [Exit Status](README.md#exit-status) |
 | File descriptors | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
-| Globbing and wildcards, `*` | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`ls`](README.md#ls), under [The Shell and `ls`](README.md#the-shell-and-ls) |
+| Following a growing file, `tail -f` | [`less`](README.md#less), with `F`, and [`tail`](README.md#tail) |
+| Globbing and wildcards, `*` | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`ls`](README.md#ls), under [The Shell and `ls`](README.md#the-shell-and-ls), and [`mv`](README.md#mv), under [Wildcards](README.md#wildcards) |
 | Grouping commands, `( )` and `{ }` | [`bash`](README.md#bash), under [Grouping Commands](README.md#grouping-commands) |
 | Help for a command | [`type`](README.md#type), then [`man`](README.md#man), [`help`](README.md#help) and [`info`](README.md#info) |
 | Here documents, `<<` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |
@@ -36,6 +38,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Options, flags and `--` | [`type`](README.md#type), under [Arguments, Options and Flags](README.md#arguments-options-and-flags) |
 | Pagers and paging | [`more`](README.md#more) and [`less`](README.md#less) |
 | Parameters | [`printf`](README.md#printf), under [Parameters and Arguments](README.md#parameters-and-arguments) |
+| Patterns, a first look at regular expressions | [`grep`](README.md#grep), under [Patterns](README.md#patterns) |
 | Permissions | [`ls`](README.md#ls), under [The Long Listing](README.md#the-long-listing) |
 | Pipes | [`cat`](README.md#cat), under [Pipes](README.md#pipes) |
 | Positional parameters, `$1` and `$#` | [`printf`](README.md#printf), under [More About Arguments](README.md#more-about-arguments) |
@@ -52,6 +55,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Tab completion | [`type`](README.md#type), under [Tab Completion](README.md#tab-completion) |
 | Tabs, ShellCheck and `shfmt` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |
 | Variables and assigning them | [`echo`](README.md#echo), under [Variables](README.md#variables) |
+| Wildcards, `?` and `[ ]` | [`mv`](README.md#mv), under [Wildcards](README.md#wildcards) |
 | Word splitting | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`printf`](README.md#printf), under [Arguments](README.md#arguments) |
 | Writing a file as the administrator, `sudo tee` | [`tee`](README.md#tee), in its note about `sudo` |
 | Null-separated input, `xargs -0` | [`xargs`](README.md#xargs) |
