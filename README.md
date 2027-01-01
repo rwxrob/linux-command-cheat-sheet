@@ -44,7 +44,7 @@ It is also much less scary than it looks. Each command is small, and the pieces 
 
 ## Contents
 
-[`type`](#type) [`man`](#man) [`help`](#help) [`info`](#info) [`more`](#more) [`less`](#less) [`tee`](#tee) [`cat`](#cat) [`echo`](#echo) [`printf`](#printf) [`xargs`](#xargs) [`pwd`](#pwd) [`cd`](#cd) [`ls`](#ls) [`bash`](#bash)
+[`type`](#type) [`man`](#man) [`help`](#help) [`info`](#info) [`more`](#more) [`less`](#less) [`tee`](#tee) [`cat`](#cat) [`echo`](#echo) [`printf`](#printf) [`xargs`](#xargs) [`pwd`](#pwd) [`cd`](#cd) [`ls`](#ls) [`bash`](#bash) [`mkdir`](#mkdir) [`touch`](#touch) [`seq`](#seq) [`mv`](#mv) [`cp`](#cp) [`rm`](#rm) [`file`](#file) [`head`](#head) [`tail`](#tail) [`wc`](#wc) [`sort`](#sort) [`uniq`](#uniq) [`grep`](#grep)
 
 Some ideas are shared by several commands. Each one is explained inside the first entry that needs it: [redirection and pipelines](#redirection-and-pipelines) under `cat`, [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution) under `echo`, and [arguments](#arguments) under `printf`. Looking for an idea and not sure which command it goes with? Try the [concept index](concepts.md). Answers to common questions and a few opinions are in the [FAQ](faq.md). It starts with whether `man`, `help` and `info` still matter.
 
@@ -1216,6 +1216,462 @@ There are two kinds of group. They differ in where the commands run:
 Use parentheses when you want the changes kept inside the group. Use braces when you want to keep what the group does. Either one works with pipes and redirection, as in [Redirection and Pipelines](#redirection-and-pipelines).
 
 > **Note:** This entry is unfinished by design. Entries that come later will add to it as they use more of what `bash` can do, such as loops and reading input one line at a time.
+
+## `mkdir`
+
+```text
+mkdir project
+mkdir one two three
+mkdir -p project/src/docs
+```
+
+The `mkdir` command **m**a**k**es a **dir**ectory. (A directory is a folder that holds files.) Give it one name to make one folder, or several names to make several at once. `mkdir` is a program (see `man mkdir`).
+
+It makes the folders in the directory you are in, the one `pwd` shows, unless you give a path.
+
+```text
+$ mkdir playground
+$ cd playground
+$ mkdir one two
+$ ls
+one  two
+```
+
+When `mkdir` works, it prints nothing. No news is good news.
+
+### Making a Whole Path
+
+If the folder above the new one does not exist, `mkdir` stops and complains. The `-p` option (the `p` is for "parents") makes every missing folder along the way. It also does not complain when a folder is already there, so it is safe to run twice.
+
+```text
+$ mkdir -p project/src/docs
+$ ls -R project
+project:
+src
+
+project/src:
+docs
+
+project/src/docs:
+```
+
+> **Tip:** If you have the `tree` program, `tree project` draws the same folders as a branching tree. See `ls`.
+>
+> **Tip:** Braces can make several folders at once, as in `mkdir -p project/{src,docs}`. They are explained under [Brace Expansion](#brace-expansion) in the `touch` entry.
+
+## `touch`
+
+```text
+touch notes.txt
+touch a.txt b.txt c.txt
+touch file{1..10}.txt
+```
+
+The `touch` command makes an empty file. If the file already exists, `touch` leaves what is inside alone and only updates its **modified time**, the time `ls -l` shows. That is why `touch` is the quickest way to make files to practice on. It is a program (see `man touch`).
+
+```text
+$ touch notes.txt
+$ ls -l notes.txt
+-rw-r--r-- 1 rob rob 0 Dec 29 10:00 notes.txt
+```
+
+The `0` is the size in bytes. An empty file has no bytes.
+
+### Brace Expansion
+
+The last example, `file{1..10}.txt`, makes ten files with one short command. The shell turns the braces into ten separate names before `touch` ever runs. This is called **brace expansion**. Use `echo` first to see what the shell will make, because `echo` only prints:
+
+```text
+$ echo file{1..3}.txt
+file1.txt file2.txt file3.txt
+$ printf '%s\n' file{1..3}.txt
+file1.txt
+file2.txt
+file3.txt
+```
+
+`printf` reuses its format for every argument, so it prints one name per line. (See [Arguments](#arguments) under `printf`.) There are a few ways to write the braces:
+
+| You write | The shell makes |
+|---|---|
+| `{1..5}` | `1 2 3 4 5` |
+| `{1..10..3}` | `1 4 7 10` (every third number) |
+| `{01..03}` | `01 02 03` (numbers padded with zeros) |
+| `{a..e}` | `a b c d e` |
+| `{src,docs}` | `src docs` (a list you write out) |
+
+- **Braces are not wildcards.** A wildcard such as `*` only matches names that already exist. Braces make names up, whether or not a file exists. Try `echo *.txt` next to `echo file{1..3}.txt` in an empty folder.
+- **No spaces inside the braces.** `{1..3 }` is left as it is.
+- **Quotes turn them off.** `echo "{1..3}"` prints `{1..3}`. See [Quoting](#quoting).
+- **They do not take variables.** `n=3; echo {1..$n}` prints `{1..3}`. Use `seq` when the end of the range is in a variable.
+
+## `seq`
+
+```text
+seq 5
+seq 2 6
+seq 1 2 9
+seq -w 8 11
+```
+
+The `seq` command prints a **seq**uence of numbers, one per line. It is a program (see `man seq`). With one number, it counts from 1 up to that number. With two, it counts from the first to the second. With three, the middle one is the step.
+
+```text
+$ seq 3
+1
+2
+3
+$ seq 1 2 7
+1
+3
+5
+7
+$ seq -w 8 11
+08
+09
+10
+11
+```
+
+The `-w` option pads the numbers with zeros so they are all the same width.
+
+`seq` does the same job as `{1..10}` from the `touch` entry. Use `seq` when the end of the range is in a variable, because braces cannot use one:
+
+```text
+$ n=3
+$ echo {1..$n}
+{1..3}
+$ seq $n
+1
+2
+3
+```
+
+## `mv`
+
+```text
+mv old.txt new.txt
+mv notes.txt dir/
+mv *.txt dir/
+mv file?.txt dir/
+mv note[12].txt dir/
+mv some.{old,new}
+```
+
+The `mv` command **m**o**v**es a file or a directory. Renaming is the same thing as moving. You move the file to a new name, so one command does both jobs. It is a program (see `man mv`).
+
+- `mv old.txt new.txt` gives a file a new name. If `new.txt` already exists, it is replaced without asking.
+- `mv notes.txt dir/` moves a file into a directory. The slash at the end makes it clear that `dir` is a folder.
+- `mv a.txt b.txt dir/` moves several files into a directory. The directory always goes last.
+
+> **Warning:** `mv` does not ask before it replaces a file, and there is no undo. Add `-i` (for "interactive") to make it ask first: `mv -i old.txt new.txt`.
+
+### Wildcards
+
+A **wildcard** is a character that stands for other characters in a name. You type the wildcard, and the shell replaces it with every name that matches. That is why `mv *.txt dir/` can move many files with one short command. The shell does this before `mv` runs, the same way it does for `ls`. See [The Shell and `ls`](#the-shell-and-ls).
+
+| Wildcard | What it matches |
+|---|---|
+| `*` | Any number of characters, even none |
+| `?` | Exactly one character |
+| `[abc]` | One character that is `a`, `b` or `c` |
+| `[1-3]` | One character from `1` to `3` |
+
+To practice, make ten files with `touch file{1..10}.txt`. Put `echo` in front of your command first. It only prints, so you see what the shell will make, and nothing is moved.
+
+```text
+$ echo file*.txt
+file1.txt file10.txt file2.txt file3.txt file4.txt file5.txt file6.txt file7.txt file8.txt file9.txt
+$ echo file?.txt
+file1.txt file2.txt file3.txt file4.txt file5.txt file6.txt file7.txt file8.txt file9.txt
+$ echo file??.txt
+file10.txt
+$ echo file[1-3].txt
+file1.txt file2.txt file3.txt
+```
+
+Notice that `file?.txt` does not match `file10.txt`. The `?` is exactly one character, and `10` is two. Once the list looks right, run the real command: `mv file?.txt dir/`.
+
+> **Note:** Wildcards are not regular expressions. In a wildcard, `*` means "anything". In a regular expression, `*` means "repeat the last thing". They are different languages that look alike. See [Patterns](#patterns) under `grep`.
+
+### Renaming with Braces
+
+The comma form of braces is a fast way to rename. `mv some.{old,new}` becomes `mv some.old some.new`. Try `echo mv some.{old,new}` to see it. The part outside the braces is written once, and the parts inside the braces are the two names. See [Brace Expansion](#brace-expansion) under `touch`.
+
+## `cp`
+
+```text
+cp a.txt b.txt
+cp a.txt dir/
+cp -r dir dir2
+cp -i a.txt b.txt
+cp file.txt{,.bak}
+```
+
+The `cp` command **c**o**p**ies a file. The original stays where it is. It is a program (see `man cp`).
+
+- `cp a.txt b.txt` makes a copy called `b.txt`.
+- `cp a.txt dir/` puts a copy inside a directory. Several files and wildcards work too, as they do with `mv`: `cp *.txt dir/`.
+- `cp -r dir dir2` copies a directory and everything inside it. The `r` is for "recursive", which means it goes into every folder below. Without `-r`, `cp` refuses to copy a directory.
+- `cp -i a.txt b.txt` asks before it replaces `b.txt`.
+
+> **Warning:** Like `mv`, `cp` replaces an existing file without asking, unless you add `-i`.
+
+### A Quick Backup
+
+`cp file.txt{,.bak}` is a quick way to save a copy before you change a file. The shell turns it into `cp file.txt file.txt.bak`. There is nothing before the comma, so the first name is `file.txt` and the second is `file.txt.bak`. See [Brace Expansion](#brace-expansion) under `touch`. Try `echo cp file.txt{,.bak}` to see it.
+
+## `rm`
+
+```text
+rm file.txt
+rm -i file.txt
+rm -r dir
+rmdir emptydir
+```
+
+The `rm` command **r**e**m**oves files. It is a program (see `man rm`).
+
+> **Warning:** There is no trash can. A file removed with `rm` is gone, and you cannot get it back. Think before you press Enter.
+
+- `rm file.txt` removes one file. It works on several files and wildcards too, as in `rm *.bak`.
+- `rm -i file.txt` asks before each removal. Use it when you are not sure.
+- `rm -r dir` removes a directory and everything inside it. The `r` is for "recursive".
+- `rmdir emptydir` removes a directory only if it is empty. It is the careful way to remove a folder, because it refuses when something is inside.
+
+### Stay Safe
+
+- **Look before you remove.** Run `ls` or `echo` with the same pattern first, such as `echo rm *.bak`. You see the names the shell will use, and nothing is removed.
+- **Be careful with `-f`.** The `f` is for "force". It never asks and ignores errors. `rm -rf` on a wrong name can remove a great deal in a moment. A typo or a stray space before a `*` can do it.
+- **Practice in a playground.** Make a folder with `mkdir`, fill it with `touch`, and try `rm` there.
+
+## `file`
+
+```text
+file notes.txt
+file photo.jpg
+file /etc/passwd
+file /bin/bash
+```
+
+The `file` command tells you what kind of thing a file is by looking at what is inside it, not at its name. It is a program (see `man file`).
+
+```text
+$ file /etc/passwd
+/etc/passwd: ASCII text
+$ file /bin/bash
+/bin/bash: ELF 64-bit LSB pie executable, x86-64, ...
+$ file /etc
+/etc: directory
+```
+
+`ASCII text` is plain text you can read. `ELF` is a program. The name does not matter, so a file can have the wrong one. Here a text file is named like a picture:
+
+```text
+$ echo hello > photo.jpg
+$ file photo.jpg
+photo.jpg: ASCII text
+```
+
+Use `file` when a file's name does not tell you enough, or before you `cat` something that might not be text.
+
+## `head`
+
+```text
+head file.txt
+head -n 3 file.txt
+head -3 file.txt
+ls /etc | head -5
+```
+
+The `head` command prints the first lines of a file. With no option, it prints the first 10. It is a program (see `man head`).
+
+- `head -n 3 file.txt` prints the first 3 lines. `head -3 file.txt` is a shortcut for the same thing.
+- `ls /etc | head -5` works on a pipe too. Here it shows only the first five names from the list. See [Redirection and Pipelines](#redirection-and-pipelines).
+
+`head` also stops reading early, so it is fast on a very big file. Its partner is `tail`, which shows the end.
+
+## `tail`
+
+```text
+tail file.txt
+tail -n 3 file.txt
+tail -n +5 file.txt
+tail -f log.txt
+```
+
+The `tail` command prints the last lines of a file. With no option, it prints the last 10. It is a program (see `man tail`).
+
+- `tail -n 3 file.txt` prints the last 3 lines.
+- `tail -n +5 file.txt` starts at line 5 and prints everything after it. The plus sign means "from this line on". It is a good way to skip a header.
+- `tail -f log.txt` **f**ollows the file. It prints the last lines and then waits, printing new lines as they are added. Press `Ctrl-C` to stop. This is the same idea as `F` in `less`. See `less`. It is the best way to watch a log grow.
+
+Put `head` and `tail` together to get one line out of the middle. The first command takes the first 5 lines, and the second takes the last one of those, which is line 5:
+
+```text
+$ head -n 5 file.txt | tail -n 1
+```
+
+## `wc`
+
+```text
+wc file.txt
+wc -l file.txt
+wc -w file.txt
+wc -c file.txt
+ls | wc -l
+```
+
+The `wc` command counts. The name is short for "word count", but it counts lines, words and bytes. It is a program (see `man wc`).
+
+```text
+$ wc file.txt
+ 6  6 39 file.txt
+```
+
+The three numbers are the lines, the words and the bytes. (A byte is the space for one letter in a plain text file.) The exact spacing can be different on your system.
+
+- `wc -l` counts only the lines. This is the most used option.
+- `wc -w` counts only the words.
+- `wc -c` counts only the bytes.
+
+To get only the number, with no file name, feed the file in with `<`: `wc -l < file.txt`. The `wc` command then does not know the file's name, so it prints just the count.
+
+`wc` is often the last command in a pipeline. `ls | wc -l` counts how many names `ls` printed. `grep apple file.txt | wc -l` counts the lines that match.
+
+## `sort`
+
+```text
+sort file.txt
+sort -r file.txt
+sort -n numbers.txt
+sort -h sizes.txt
+sort -u file.txt
+sort -k2 file.txt
+```
+
+The `sort` command puts lines in order. It is a program (see `man sort`). It sorts like a dictionary, letter by letter, and it prints the result. It does not change the file.
+
+```text
+$ sort fruit.txt
+apple
+apple
+apple
+banana
+banana
+cherry
+```
+
+- `sort -r` reverses the order.
+- `sort -n` sorts by number. Plain `sort` compares letters, so it puts `10` and `100` before `9`. With `-n`, they come out as `9`, `10`, `100`.
+- `sort -h` sorts sizes that people read, such as `500`, `1K`, `2M` and `3G`. It is the partner of `du -h`.
+- `sort -u` keeps only one copy of each repeated line. The `u` is for "unique".
+- `sort -k2` sorts by the second column. Columns are separated by spaces. Use `-k2 -n` for a number in the second column.
+
+`sort` works well in a pipeline: `ls -l | sort -k5 -n` orders a listing by file size.
+
+## `uniq`
+
+```text
+uniq file.txt
+sort file.txt | uniq
+sort file.txt | uniq -c
+sort file.txt | uniq -c | sort -rn
+```
+
+The `uniq` command removes repeated lines. It is a program (see `man uniq`). It only looks at lines that are **next to each other**. So it does not find a repeat unless the lines are together.
+
+That is why `uniq` almost always comes right after `sort`, which puts the same lines together:
+
+```text
+$ sort fruit.txt | uniq
+apple
+banana
+cherry
+```
+
+- `uniq -c` puts a count in front of each line. The `c` is for "count".
+- `sort | uniq -c | sort -rn` is a famous trio. It counts how many times each line appears, and then puts the most common first. The second `sort` uses `-r` for reverse and `-n` for numbers.
+
+```text
+$ sort fruit.txt | uniq -c | sort -rn
+      3 apple
+      2 banana
+      1 cherry
+```
+
+## `grep`
+
+```text
+grep apple file.txt
+grep -i hello file.txt
+grep -v apple file.txt
+grep -n apple file.txt
+grep -c apple file.txt
+grep -r hello .
+grep -l hello *.txt
+grep -E 'cat|dog' file.txt
+ls /etc | grep conf
+```
+
+The `grep` command prints the lines that match a **pattern**. (A pattern is a way to describe text you want to find.) It is a program (see `man grep`). The name comes from an old editor command that meant "search everywhere for a regular expression, and print". It reads a file, or standard input if you give it no file, which makes it a perfect pipe partner.
+
+```text
+$ grep apple fruit.txt
+apple
+apple
+apple
+```
+
+- **`-i`** ignores upper and lower case, so `hello` also finds `Hello`.
+- **`-v`** inverts the match. It prints the lines that do **not** match.
+- **`-n`** puts the line number in front of each match.
+- **`-c`** prints only how many lines matched.
+- **`-r`** searches every file in a directory, and every directory inside it. `grep -r hello .` searches from the current folder (`.`).
+- **`-l`** prints only the names of the files that have a match, not the lines.
+- **`-E`** turns on more pattern features, such as `|` for "or". `grep -E 'cat|dog'` finds lines with `cat` or `dog`.
+
+In a pipeline, `grep` is a filter. `ls /etc | grep conf` keeps only the names that contain `conf`. Put it after any command whose output is too long.
+
+### Patterns
+
+Ordinary letters match themselves. A few characters are special:
+
+| Pattern | What it matches |
+|---|---|
+| `.` | Any one character |
+| `*` | Zero or more of the character before it |
+| `^` | The start of a line |
+| `$` | The end of a line |
+| `[abc]` | One character that is `a`, `b` or `c` |
+
+```text
+$ grep '^H' greet.txt
+Hello world
+$ grep 'e$' fruit.txt
+apple
+apple
+apple
+```
+
+- **Put the pattern in quotes.** Characters like `*`, `$` and `|` mean something to the shell too. Single quotes keep the shell away, so `grep` gets them exactly as you typed. See [Quoting](#quoting).
+- **These are regular expressions.** Regular expressions are a small language for describing text. This is only a first look, and a later deep dive covers them.
+- **They are not wildcards.** A wildcard `*` in a file name means "anything". In `grep`, `*` means "repeat the last thing". See [Wildcards](#wildcards) under `mv`.
+
+### Exit Status
+
+`grep` tells the shell how it went, as every command does. It exits with `0` when it finds a match, `1` when it finds none, and `2` when something goes wrong, such as a file that is missing. See [Variables the Shell Sets for You](#variables-the-shell-sets-for-you) in the `echo` entry.
+
+```text
+$ grep apple fruit.txt > /dev/null
+$ echo $?
+0
+$ grep nothing fruit.txt
+$ echo $?
+1
+```
+
+A result of `1` is not an error. It only means there was nothing to print.
 
 ## License
 

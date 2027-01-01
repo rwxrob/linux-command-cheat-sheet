@@ -39,7 +39,7 @@ Everything else stays an entry.
 | Claude Code | The same ideas with a different tool. | None, or a short entry in the install list | Right after OpenCode, as a comparison. | OpenCode |
 | Python | A programming language on top of the command line. | None | After shell scripts, as the next step up. | Shell scripts, `venv` ideas |
 | Go | A compiled language that builds one small program you can copy anywhere. Many command line tools are written in it. | None | After Python, as the compiled counterpart. | Shell scripts, `make`, Python |
-| Regular expressions | A pattern language that `grep`, `sed` and `awk` all share. Learning it once pays off three times. | A short concept entry under `grep` | Right after `grep`, and before the `sed` and `awk` deep dives. | `grep`, wildcards |
+| Regular expressions | A pattern language that `grep`, `sed` and `awk` all share. Learning it once pays off three times. | A short concept entry under `grep` | After `grep` and `diff`, right before the `sed` deep dive, since `sed` and `awk` use it. Open with a short recap of what `grep` already showed. | `grep`, wildcards |
 | `git` | Version control: history, branches and undoing mistakes. Used all day by anyone who writes code. Large enough to be a series. | `git`, short entry | After `diff` and `ssh`, since remotes need keys. | Files, `diff`, `ssh` |
 | `gh` | GitHub from the terminal: pull requests, issues and repositories. A series of its own, because it adds ideas `git` does not have. | `gh`, short entry | Right after the `git` deep dive. | `git`, `ssh`, `curl` |
 | `ssh` beyond the basics | Keys, a config file and tunnels. The basics stay a short entry. | `ssh` in the networks part | Right after the short `ssh` entry. | `ssh`, permissions |
