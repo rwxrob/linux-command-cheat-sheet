@@ -37,3 +37,19 @@ A few tools are too big for one entry. The full list is in `deep-dives.md`, and 
 - Write the short entry under the same rules as any other entry, and end it with a link to the deep dive.
 - Do not put the deep dive's content into the short entry. If a use is uncommon, it belongs in the deep dive.
 - Put each deep dive in its own file, named for the tool (such as `find.md`), and add it to `deep-dives.md`.
+
+## Video Transcripts
+
+Each video in the series has a transcript, but it is not in this repository. The transcripts are in the separate `videos` repository, at `~/repos/github.com/rwxrob/videos` on this machine (`rwxrob/videos` on GitHub). The files are named for the YouTube video ID, not for the title, so a search by title finds nothing.
+
+- `data/YT<VIDEO-ID>.md` has the title, description and chapters, and then the transcript with a `[HH:MM:SS]` time at the start of every line.
+- `data/YT<VIDEO-ID>.srt` is the same transcript as a subtitle file.
+
+| Episode | Video ID | Transcript |
+|---|---|---|
+| 1 | `8ga8vx_qxwg` | `data/YT8ga8vx_qxwg.md` |
+| 2 | `Jhr_cF4ww08` | `data/YTJhr_cF4ww08.md` |
+
+- To find an episode that is not in the table, search the `data/` folder of the `videos` repository for words from the video, for example `grep -l 'day two' data/*.md`.
+- If that repository is not on the machine, read a file on GitHub at `https://github.com/rwxrob/videos/blob/main/data/YT<VIDEO-ID>.md`.
+- Add a row to the table in the same change that adds a new episode to the guide. Do not copy transcript text into this repository.
