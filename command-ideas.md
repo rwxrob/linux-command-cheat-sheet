@@ -69,7 +69,6 @@ Today an agent can summarize how to use almost any command in seconds, so every 
 | `ps` | After `kill` is explained, or just before. | `ps aux` and `ps -ef` to see what is running. | Core | |
 | `top` | With `ps`. | Watch live. Mention `htop` as a friendlier option. | Useful | |
 | `htop` | After `top`. | A friendlier `top`: colors, a mouse, and `F9` to kill a program from the list. Compare with `btop`, which is flashier. | Useful | Needs installing. Teach `top` first, because it is on every system. |
-| `jobs`, `bg`, `fg` | After `ps`. | Run something in the background with `&`, bring it back with `fg`. | Useful | 🐚 Bash built-ins. Ctrl-Z and Ctrl-C belong here. |
 | `kill`, `killall` | After `ps`. | Stop a stuck program. Explain the default signal and `-9`. | Core | `kill` is a 🐚 built-in. `killall` is a program. |
 | `pstree`, `vmstat`, `xload`, `tload` | With `ps`. | Maybe one line each, or leave out. | Skip? | `xload` and `tload` are very old. `vmstat` is niche. |
 | `shutdown` | Late. | `sudo shutdown now` and `reboot`. | Niche | |

@@ -44,7 +44,7 @@ It is also much less scary than it looks. Each command is small, and the pieces 
 
 ## Contents
 
-[`type`](#type) [`man`](#man) [`help`](#help) [`info`](#info) [`more`](#more) [`less`](#less) [`tee`](#tee) [`cat`](#cat) [`echo`](#echo) [`printf`](#printf) [`xargs`](#xargs) [`pwd`](#pwd) [`cd`](#cd) [`ls`](#ls) [`bash`](#bash) [`mkdir`](#mkdir) [`touch`](#touch) [`seq`](#seq) [`mv`](#mv) [`cp`](#cp) [`rm`](#rm) [`file`](#file) [`head`](#head) [`tail`](#tail) [`wc`](#wc) [`sort`](#sort) [`uniq`](#uniq) [`grep`](#grep)
+[`type`](#type) [`man`](#man) [`help`](#help) [`info`](#info) [`more`](#more) [`less`](#less) [`tee`](#tee) [`cat`](#cat) [`echo`](#echo) [`printf`](#printf) [`xargs`](#xargs) [`pwd`](#pwd) [`cd`](#cd) [`ls`](#ls) [`bash`](#bash) [`mkdir`](#mkdir) [`touch`](#touch) [`seq`](#seq) [`mv`](#mv) [`cp`](#cp) [`rm`](#rm) [`file`](#file) [`head`](#head) [`tail`](#tail) [`sort`](#sort) [`uniq`](#uniq) [`wc`](#wc) [`grep`](#grep)
 
 Some ideas are shared by several commands. Each one is explained inside the first entry that needs it: [redirection and pipelines](#redirection-and-pipelines) under `cat`, [variables](#variables), [quoting](#quoting) and [command substitution](#command-substitution) under `echo`, and [arguments](#arguments) under `printf`. Looking for an idea and not sure which command it goes with? Try the [concept index](concepts.md). Answers to common questions and a few opinions are in the [FAQ](faq.md). It starts with whether `man`, `help` and `info` still matter.
 
@@ -261,6 +261,17 @@ hello
 $ cat greeting.txt
 hello
 ```
+
+Here is why that matters. A command can run for a long time and print as it goes. With `>`, the output goes into the file and you see nothing until it ends. With `tee`, you watch it as it happens, and the file fills at the same time. (The parentheses group the commands so they run as one, and `sleep 1` waits one second. See [Grouping Commands](#grouping-commands) in the `bash` entry.)
+
+```text
+$ (echo one; sleep 1; echo two; sleep 1; echo three) | tee count.log
+one
+two
+three
+```
+
+The lines show up one second apart, and `count.log` has all three when it is done.
 
 `tee` is a program (see `man tee`). It has two uses you will meet again and again.
 
@@ -1277,6 +1288,13 @@ $ ls -l notes.txt
 
 The `0` is the size in bytes. An empty file has no bytes.
 
+### Why Use `touch`
+
+There are two real reasons to use `touch`, besides making practice files:
+
+- **Check that you can save, before you start.** An editor lets you open and change a file in a folder where you are not allowed to write. You only find out when you try to save, and then your work is stuck. Run `touch notes.txt` first. If it fails, you are in the wrong place, and you have lost nothing.
+- **Mark a moment in time.** `touch` sets the modified time to now. Later you can ask which files changed after that moment. (A later entry, `find`, does that.)
+
 ### Brace Expansion
 
 The last example, `file{1..10}.txt`, makes ten files with one short command. The shell turns the braces into ten separate names before `touch` ever runs. This is called **brace expansion**. Use `echo` first to see what the shell will make, because `echo` only prints:
@@ -1333,7 +1351,14 @@ $ seq -w 8 11
 11
 ```
 
-The `-w` option pads the numbers with zeros so they are all the same width.
+The `-w` option pads the numbers with zeros so they are all the same width. The `-s` option picks what goes between the numbers instead of a new line:
+
+```text
+$ seq -s, 3 5
+3,4,5
+```
+
+`seq` is also the portable choice. Braces such as `{1..10}` work in Bash, but not in every shell. `seq` is a program, so it works in any script. You will see `for n in $(seq 1 10)` in older scripts for that reason.
 
 `seq` does the same job as `{1..10}` from the `touch` entry. Use `seq` when the end of the range is in a variable, because braces cannot use one:
 
@@ -1362,7 +1387,7 @@ The `mv` command **m**o**v**es a file or a directory. Renaming is the same thing
 
 - `mv old.txt new.txt` gives a file a new name. If `new.txt` already exists, it is replaced without asking.
 - `mv notes.txt dir/` moves a file into a directory. The slash at the end makes it clear that `dir` is a folder.
-- `mv a.txt b.txt dir/` moves several files into a directory. The directory always goes last.
+- `mv a.txt b.txt dir/` moves several files into a directory. The directory always goes last. If the last name is a file and not a directory, `mv` stops with `Not a directory`. It cannot put two files into one file.
 
 > **Warning:** `mv` does not ask before it replaces a file, and there is no undo. Add `-i` (for "interactive") to make it ask first: `mv -i old.txt new.txt`.
 
@@ -1397,6 +1422,8 @@ Notice that `file?.txt` does not match `file10.txt`. The `?` is exactly one char
 ### Renaming with Braces
 
 The comma form of braces is a fast way to rename. `mv some.{old,new}` becomes `mv some.old some.new`. Try `echo mv some.{old,new}` to see it. The part outside the braces is written once, and the parts inside the braces are the two names. See [Brace Expansion](#brace-expansion) under `touch`.
+
+An empty slot is useful here too. `mv notes{.txt,}` becomes `mv notes.txt notes`, which takes the `.txt` off the name. `mv notes{,.txt}` puts it back. You type the long name only once.
 
 ## `cp`
 
@@ -1444,6 +1471,31 @@ The `rm` command **r**e**m**oves files. It is a program (see `man rm`).
 - **Look before you remove.** Run `ls` or `echo` with the same pattern first, such as `echo rm *.bak`. You see the names the shell will use, and nothing is removed.
 - **Be careful with `-f`.** The `f` is for "force". It never asks and ignores errors. `rm -rf` on a wrong name can remove a great deal in a moment. A typo or a stray space before a `*` can do it.
 - **Practice in a playground.** Make a folder with `mkdir`, fill it with `touch`, and try `rm` there.
+
+### Make Your Own Trash
+
+If you wish `rm` had an undo, you already know enough to build a small one. A text file of commands is a program. This `trash` moves a file into a folder instead of removing it:
+
+```text
+#!/bin/sh
+mkdir -p ~/.trash
+mv "$1" ~/.trash/
+```
+
+- **The first line** is the shebang. It tells the computer which program runs the rest of the file, here `sh`, a simple shell.
+- **`$1`** is the first argument, the name you type after the command. The quotes keep a name with a space in it as one piece. See [Arguments](#arguments) under `printf`.
+- **`~/.trash`** is a hidden folder in your home directory. `mkdir -p` makes it the first time and stays quiet after that.
+
+Save it as a file named `trash`, then make it runnable with `chmod +x trash`. (The `chmod` command gets its own entry later.) Now try it:
+
+```text
+$ touch some
+$ ./trash some
+$ ls ~/.trash
+some
+```
+
+The `./` means "run the file called `trash` in this folder". Later you can put the file in a folder on your `PATH`, and then plain `trash some` works from anywhere. This is the smallest form of the idea. Two files with the same name will replace each other in the trash, and it only takes one name at a time.
 
 ## `file`
 
@@ -1512,33 +1564,6 @@ Put `head` and `tail` together to get one line out of the middle. The first comm
 $ head -n 5 file.txt | tail -n 1
 ```
 
-## `wc`
-
-```text
-wc file.txt
-wc -l file.txt
-wc -w file.txt
-wc -c file.txt
-ls | wc -l
-```
-
-The `wc` command counts. The name is short for "word count", but it counts lines, words and bytes. It is a program (see `man wc`).
-
-```text
-$ wc file.txt
- 6  6 39 file.txt
-```
-
-The three numbers are the lines, the words and the bytes. (A byte is the space for one letter in a plain text file.) The exact spacing can be different on your system.
-
-- `wc -l` counts only the lines. This is the most used option.
-- `wc -w` counts only the words.
-- `wc -c` counts only the bytes.
-
-To get only the number, with no file name, feed the file in with `<`: `wc -l < file.txt`. The `wc` command then does not know the file's name, so it prints just the count.
-
-`wc` is often the last command in a pipeline. `ls | wc -l` counts how many names `ls` printed. `grep apple file.txt | wc -l` counts the lines that match.
-
 ## `sort`
 
 ```text
@@ -1591,6 +1616,7 @@ cherry
 ```
 
 - `uniq -c` puts a count in front of each line. The `c` is for "count".
+- `sort file.txt | uniq | wc -l` counts how many different lines there are. (`wc` is next.)
 - `sort | uniq -c | sort -rn` is a famous trio. It counts how many times each line appears, and then puts the most common first. The second `sort` uses `-r` for reverse and `-n` for numbers.
 
 ```text
@@ -1599,6 +1625,33 @@ $ sort fruit.txt | uniq -c | sort -rn
       2 banana
       1 cherry
 ```
+
+## `wc`
+
+```text
+wc file.txt
+wc -l file.txt
+wc -w file.txt
+wc -c file.txt
+ls | wc -l
+```
+
+The `wc` command counts. The name is short for "word count", but it counts lines, words and bytes. It is a program (see `man wc`).
+
+```text
+$ wc file.txt
+ 6  6 39 file.txt
+```
+
+The three numbers are the lines, the words and the bytes. (A byte is the space for one letter in a plain text file.) The exact spacing can be different on your system.
+
+- `wc -l` counts only the lines. This is the most used option.
+- `wc -w` counts only the words.
+- `wc -c` counts only the bytes.
+
+To get only the number, with no file name, feed the file in with `<`: `wc -l < file.txt`. The `wc` command then does not know the file's name, so it prints just the count.
+
+`wc` is often the last command in a pipeline. `ls | wc -l` counts how many names `ls` printed. `grep apple file.txt | wc -l` counts the lines that match.
 
 ## `grep`
 
@@ -1623,13 +1676,15 @@ apple
 apple
 ```
 
-- **`-i`** ignores upper and lower case, so `hello` also finds `Hello`.
+- **`-i`** ignores upper and lower case, so `hello` also finds `Hello`. Add it almost every time. Forgetting it is the most common reason a search comes up short.
 - **`-v`** inverts the match. It prints the lines that do **not** match.
 - **`-n`** puts the line number in front of each match.
 - **`-c`** prints only how many lines matched.
 - **`-r`** searches every file in a directory, and every directory inside it. `grep -r hello .` searches from the current folder (`.`).
 - **`-l`** prints only the names of the files that have a match, not the lines.
 - **`-E`** turns on more pattern features, such as `|` for "or". `grep -E 'cat|dog'` finds lines with `cat` or `dog`.
+
+Try it on a real file: `grep bash /etc/passwd` finds the people whose login shell is Bash, and `grep -c bash /etc/passwd` counts them.
 
 In a pipeline, `grep` is a filter. `ls /etc | grep conf` keeps only the names that contain `conf`. Put it after any command whose output is too long.
 
@@ -1657,6 +1712,25 @@ apple
 - **Put the pattern in quotes.** Characters like `*`, `$` and `|` mean something to the shell too. Single quotes keep the shell away, so `grep` gets them exactly as you typed. See [Quoting](#quoting).
 - **These are regular expressions.** Regular expressions are a small language for describing text. This is only a first look, and a later deep dive covers them.
 - **They are not wildcards.** A wildcard `*` in a file name means "anything". In `grep`, `*` means "repeat the last thing". See [Wildcards](#wildcards) under `mv`.
+
+### Basic and Extended
+
+`grep` reads two kinds of patterns. The kind you get with a plain `grep` is a **basic** regular expression. With `-E` you get an **extended** one. The real difference is the backslash:
+
+| To match | Basic (`grep`) | Extended (`grep -E`) |
+|---|---|---|
+| `cat` or `dog` | `grep 'cat\|dog'` | `grep -E 'cat\|dog'` |
+| `b` twice in a row | `grep 'ab\{2\}'` | `grep -E 'ab{2}'` |
+
+In a basic pattern, the special characters `|`, `{`, `}` and `(` need a backslash in front. In an extended pattern, it is the other way around. That is why most people reach for `-E` first. The program `egrep` is the same as `grep -E`.
+
+A few more pieces:
+
+- **Greedy.** `*` matches as much as it can. `grep -o 'a.*d'` on `abdcd` prints `abdcd`, not `abd`. The `-o` option prints only the part that matched.
+- **Character classes.** `[[:alpha:]]` is any letter, `[[:digit:]]` is any number and `[a-z0-9_]` is a range you write yourself.
+- **Perl-style.** Many languages, such as Python, Go and JavaScript, use a third kind, Perl-compatible expressions. `grep -P` understands them when it is built in. `grep -oP 'a.*?d'` prints `abd`, because the `?` makes `*` stop at the first `d`. Your AI agent usually writes basic or extended patterns, because those are what shell tools read, so learn to read them.
+
+Regular expressions take practice. A later deep dive goes further, and a game called Regex Golf is a fun way to train.
 
 ### Exit Status
 

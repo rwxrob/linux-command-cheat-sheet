@@ -16,6 +16,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Arguments | [`type`](README.md#type), under [Arguments, Options and Flags](README.md#arguments-options-and-flags), and in depth under [`printf`](README.md#printf), in [Arguments](README.md#arguments) |
 | Arithmetic, `$(( ))` | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Backticks, the older form of command substitution | [`echo`](README.md#echo), under [Backticks, the Older Form](README.md#backticks-the-older-form) |
+| Basic and extended regular expressions, `grep -E` | [`grep`](README.md#grep), under [Basic and Extended](README.md#basic-and-extended) |
 | Brace expansion, `{1..10}` and `{a,b}` | [`touch`](README.md#touch), under [Brace Expansion](README.md#brace-expansion) |
 | Built-ins versus programs | [`type`](README.md#type), under [Why This Explains `help` Versus `man`](README.md#why-this-explains-help-versus-man) |
 | Chaining commands, with `;`, `&&` and the "or" operator | [`bash`](README.md#bash), under [Chaining on One Line](README.md#chaining-on-one-line) |
@@ -48,6 +49,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Redirection, `>`, `>>` and `<` | [`cat`](README.md#cat), under [Redirection and Pipelines](README.md#redirection-and-pipelines) |
 | Running a script file | [`bash`](README.md#bash), under [Running a File](README.md#running-a-file) |
 | Saving a copy of output, `tee` | [`tee`](README.md#tee) |
+| Scripts, a file of commands and the shebang line | [`rm`](README.md#rm), under [Make Your Own Trash](README.md#make-your-own-trash) |
 | Standard input, output and error | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
 | Strings and numbers | [`echo`](README.md#echo), under [Strings and Numbers](README.md#strings-and-numbers) |
 | Subshells | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
