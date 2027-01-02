@@ -245,7 +245,7 @@ Builds on all of it. A script is just commands saved in a file, so this part com
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
 | 116 | Shebang and `chmod +x` | Needs `chmod`, an editor and `source`. | Core |
-| 117 | `if`, `test`, `[[` | Needs exit codes and variables. | Core |
+| 117 | `if`, `test`, `[`, `[[` | Teach `[` and `[[` side by side. `[` is a program (and a built-in), so the shell splits and expands its arguments first. `[[` is a Bash keyword that reads the whole test itself. Needs exit codes and variables. | Core |
 | 118 | `read` | Input from the keyboard. | Useful |
 | 119 | `while`, `until` | Needs `if`. | Core |
 | 120 | `for` | Needs lists and wildcards. | Core |
@@ -254,8 +254,11 @@ Builds on all of it. A script is just commands saved in a file, so this part com
 | 123 | `shift`, `getopts` | Handle arguments. Needs arguments from `printf`. | Useful |
 | 124 | `declare`, `let`, arrays | Types and lists. Needs variables. | Useful |
 | 125 | `trap`, `wait` | Clean up and wait. Needs functions. | Niche |
-| 126 | `make` | Running tasks from a file. Needs scripts and wildcards. | Useful |
-| 127 | `bc` | Math with decimals. | Niche |
+| 126 | `set` options | The safety switches of a script: `set -e` stops at the first failure, `set -u` stops on an unset variable, `set -x` prints each command as it runs and `set -o pipefail` makes a pipeline fail when any part fails. `set` was first met as a list of variables, so this is its second job. After `trap`, since all of them are about what a script does when something goes wrong. | Core |
+| 127 | `shellcheck` | Checks a script for mistakes before you run it, and explains each one. Run it on the `[ $x = y ]` example and it says `SC2086`, quote the variable. After `set` options, as the tool that catches the same problems earlier. Needs installing. | Core |
+| 128 | `shfmt` | Formats a script the same way every time. `shfmt -d script.sh` shows what it would change, and `shfmt -w script.sh` changes the file. After `shellcheck`. Needs installing. | Useful |
+| 129 | `make` | Running tasks from a file. Needs scripts and wildcards. | Useful |
+| 130 | `bc` | Math with decimals. | Niche |
 
 ## Probably Skip
 
