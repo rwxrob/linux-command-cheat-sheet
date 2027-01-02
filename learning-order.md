@@ -12,7 +12,7 @@ A proposed order for the commands in [command-ideas.md](command-ideas.md), from 
 
 The big picture, in six stages: **navigation** (done), **files and redirection of text streams** (done), **editing files**, **saving work on GitHub**, **text stream manipulation**, then **everything else**. Each stage builds on the one before it.
 
-Every command also belongs to one group, listed in [command-groups.md](command-groups.md). The groups match the Group column on the stream slides.
+Every command also belongs to one group, listed in [command-groups.md](command-groups.md). Each group is named for the action its commands share, as a verb and a noun.
 
 The step numbers are only for this planning list. They are not file names.
 
