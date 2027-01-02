@@ -66,12 +66,10 @@ Builds on files and folders. Readers can now make files and look at text, so nex
 | --- | --- | --- | --- |
 | 13 | `nano` | The first editor. Readers can now make and change files. | Useful |
 | 14 | `vi`, `vim`, `nvim` | The editor found on every server. Open, edit, save and quit. `nvim` uses the same keys, so it is one extra paragraph. | Core |
-| 15 | `ed` | The original line editor, and the source of many commands you already use. `g/re/p` in `ed` is where `grep` got its name. Show `ed` on a small file, then see how `vi` grew from it. Not for daily use. After `vi`. | Niche |
-| 16 | `ex` | The command mode of `vi` and `vim`, also usable by itself. The `:` commands you type in `vim` (`:w`, `:q`, `:s/old/new/`) are `ex` commands. Shows how `ed`, `ex` and `vi` are one family. After `ed`. | Niche |
-| 17 | Job control | A concept and a few keys. Put right after the editors, because `nano` and `vim` are where readers freeze their terminal: `Ctrl-S` in a terminal stops all output, and `Ctrl-Q` starts it again. Teach `Ctrl-C` (stop), `Ctrl-Z` (pause) and `Ctrl-Q` together. Suspending `vim` with `Ctrl-Z` and coming back with `fg` is the best first example. | Core |
-| 18 | `jobs`, `fg`, `bg`, `&` | Run a command in the background with `&`, list with `jobs`, bring one back with `fg` and restart a paused one with `bg`. Pair with `tail -f` and `tee` from Part 1: `command > log.txt &` then `tail -f log.txt`. Interactive shell only. | Core |
-| 19 | `kill %1` | Stop a job by its job number, with no `ps` or process numbers needed yet. The fuller `kill` stays in the running programs part. | Useful |
-| 20 | `sleep` | Waits a number of seconds. Used to make a slow command for practice, as in the `tee` entry. | Useful |
+| 15 | Job control | A concept and a few keys. Put right after the editors, because `nano` and `vim` are where readers freeze their terminal: `Ctrl-S` in a terminal stops all output, and `Ctrl-Q` starts it again. Teach `Ctrl-C` (stop), `Ctrl-Z` (pause) and `Ctrl-Q` together. Suspending `vim` with `Ctrl-Z` and coming back with `fg` is the best first example. | Core |
+| 16 | `jobs`, `fg`, `bg`, `&` | Run a command in the background with `&`, list with `jobs`, bring one back with `fg` and restart a paused one with `bg`. Pair with `tail -f` and `tee` from Part 1: `command > log.txt &` then `tail -f log.txt`. Interactive shell only. | Core |
+| 17 | `kill %1` | Stop a job by its job number, with no `ps` or process numbers needed yet. The fuller `kill` stays in the running programs part. | Useful |
+| 18 | `sleep` | Waits a number of seconds. Used to make a slow command for practice, as in the `tee` entry. | Useful |
 
 ## Part 3: Saving Work on GitHub
 
@@ -79,9 +77,9 @@ Builds on editing files, because you now have files worth saving. This is the sh
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 21 | `git` (setup) | Set your name and email, make a repository, then `status`, `add`, `commit` and `log`. Sign your commits. | Core |
-| 22 | `gh` (setup) | Sign in with `gh auth login`, create a repository and push to it, and open and merge a pull request. Setting up `ssh` keys waits for the networks part. | Core |
-| 23 | `rumdl`, `glow`, `pandoc`, `bat` | Read and lint Markdown. The first README is written here, so it is the time to check it (`rumdl check .`) and to read one in the terminal. `glow` and `pandoc` are Niche. `bat` is already in the `cat` entry. | Useful |
+| 19 | `git` (setup) | Set your name and email, make a repository, then `status`, `add`, `commit` and `log`. Sign your commits. | Core |
+| 20 | `gh` (setup) | Sign in with `gh auth login`, create a repository and push to it, and open and merge a pull request. Setting up `ssh` keys waits for the networks part. | Core |
+| 21 | `rumdl`, `glow`, `pandoc`, `bat` | Read and lint Markdown. The first README is written here, so it is the time to check it (`rumdl check .`) and to read one in the terminal. `glow` and `pandoc` are Niche. `bat` is already in the `cat` entry. | Useful |
 
 ## Part 4: Text Stream Manipulation
 
@@ -89,16 +87,18 @@ Builds on `cat`, the entry on redirection and pipelines and the tools in Part 1.
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 24 | `grep` | Search lines. Builds on pipes and wildcards. Keep the entry short: literal text, `.`, `*`, `^`, `$` and `-E`, then a link to the regular expressions deep dive. | Core |
-| 25 | `fzf` | Pick from a list by typing, the partner to `grep`. Needs installing. | Core |
-| 26 | `cut` | Take a column out of lines. After `grep`. | Useful |
-| 27 | `paste` | Does the opposite of `cut`: glues lines together. Needs pipes and `cut`. | Useful |
-| 28 | `tr` | Swap or delete characters. After `cut`. | Niche |
-| 29 | `column` | `column -t` tidies the output of the line parsers before it. After `cut`, `paste` and `tr`. | Useful |
-| 30 | `fold` | Wrap long lines at a width: `fold -s -w 30 file`. After `column`. | Niche |
-| 31 | `diff`, `patch` | Compare two files, and learn to read the output fluently: the plain form (`3c3`), the unified form (`diff -u`, with `---`, `+++`, `@@` and `+` and `-` lines), folders (`diff -r`), and the exit status. `git diff` and agents print the unified form. `patch` applies one. Needs the idea of lines from earlier steps. | Core |
-| 32 | Regular expressions | A deep dive, not a command. Right before `sed`, since `sed` and `awk` use them all the time. Open with a short recap of what `grep` already showed. | Core |
-| 33 | `sed` | Find and replace, `sed -n '5p'` to print only some lines, and `sed -i` to edit a file in place. Needs regular expressions. | Core |
+| 22 | `grep` | Search lines. Builds on pipes and wildcards. Keep the entry short: literal text, `.`, `*`, `^`, `$` and `-E`, then a link to the regular expressions deep dive. | Core |
+| 23 | `fzf` | Pick from a list by typing, the partner to `grep`. Needs installing. | Core |
+| 24 | `cut` | Take a column out of lines. After `grep`. | Useful |
+| 25 | `paste` | Does the opposite of `cut`: glues lines together. Needs pipes and `cut`. | Useful |
+| 26 | `tr` | Swap or delete characters. After `cut`. | Niche |
+| 27 | `column` | `column -t` tidies the output of the line parsers before it. After `cut`, `paste` and `tr`. | Useful |
+| 28 | `fold` | Wrap long lines at a width: `fold -s -w 30 file`. After `column`. | Niche |
+| 29 | `diff`, `patch` | Compare two files, and learn to read the output fluently: the plain form (`3c3`), the unified form (`diff -u`, with `---`, `+++`, `@@` and `+` and `-` lines), folders (`diff -r`), and the exit status. `git diff` and agents print the unified form. `patch` applies one. Needs the idea of lines from earlier steps. | Core |
+| 30 | Regular expressions | A deep dive, not a command. Right before `sed`, since `sed` and `awk` use them all the time. Open with a short recap of what `grep` already showed. | Core |
+| 31 | `sed` | Find and replace, `sed -n '5p'` to print only some lines, and `sed -i` to edit a file in place. Needs regular expressions. | Core |
+| 32 | `ed` | Taught with `sed`, as its ancestor: the original line editor, and where `grep` got its name (`g/re/p`) and `sed` got its `s/old/new/`. Show one short session on a small file, then the same job in `sed`. Not for daily use. After `sed`. | Niche |
+| 33 | `ex` | `ed` with more features, and the same family: `ed` grew into `ex`, and `ex` became the `:` commands of `vi` and `vim`. Show the same session in `ex` that was shown in `ed`, then `ex -s -c '%s/old/new/' -c 'wq' file` as a one-line edit. After `ed`. | Niche |
 | 34 | `awk` | Columns and simple calculations. After `sed` and `cut`. | Useful |
 | 35 | Chop and print | A capstone, not a command. Take lines apart with `cut`, `tr` and `awk`, then print them in neat columns with `xargs` and `printf`, or with `awk` and its own `printf`. Needs `xargs` and `printf` from the first stream. | Core |
 | 36 | Capture, then write | A capstone idea, not a command. Run a pipeline into a variable with `$(...)`, check that it worked, then print or save it with `printf '%s\n' "$var" > file`. The safe way to change a file, instead of `sed -i` or `awk -i inplace`. After "Chop and print". | Core |

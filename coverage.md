@@ -61,7 +61,7 @@ Use one row for each item. The first cell holds the names in backticks, or plain
 | `find` | promised | 2 | "When we get into the find." |
 | `sed`, `awk` | promised | 2 | "We will learn sed," and awk as the way agents talk. |
 | `ssh`, `scp` | promised | 2 | "When we cover this command with all the SSH stuff." |
-| `ed` | mentioned | 2 | Said "we're not going to learn ed." The plan lists `ed` and `ex` as Niche, so decide which is right. |
+| `ed` | mentioned | 2 | Said "we're not going to learn ed but we will learn sed." Decision since: teach `ed` together with `sed`, as its ancestor. |
 | `git`, `gh` | promised | 2 | Said at the end that the next video is editing files, and the one after is saving work on GitHub. |
 | `nano`, `vi`, `vim`, `nvim` | promised | 2 | Video 3 is editing files. |
 
