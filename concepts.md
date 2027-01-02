@@ -29,6 +29,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | File descriptors | [`cat`](README.md#cat), under [File Descriptors](README.md#file-descriptors) |
 | Following a growing file, `tail -f` | [`less`](README.md#less), with `F`, and [`tail`](README.md#tail) |
 | Globbing and wildcards, `*` | [`echo`](README.md#echo), under [Quoting](README.md#quoting), and [`ls`](README.md#ls), under [The Shell and `ls`](README.md#the-shell-and-ls), and [`mv`](README.md#mv), under [Wildcards](README.md#wildcards) |
+| Going somewhere to run one command, `cd dir && command` | [`cd`](README.md#cd), under [Go There, Then Run One Command](README.md#go-there-then-run-one-command) |
 | Grouping commands, `( )` and `{ }` | [`bash`](README.md#bash), under [Grouping Commands](README.md#grouping-commands) |
 | Help for a command | [`type`](README.md#type), then [`man`](README.md#man), [`help`](README.md#help) and [`info`](README.md#info) |
 | Here documents, `<<` | [`cat`](README.md#cat), under [Here Documents](README.md#here-documents-) |

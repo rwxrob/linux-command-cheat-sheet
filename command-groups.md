@@ -2,45 +2,50 @@
 
 Every planned command belongs to one main group. Each group is named for the action that all of its commands share, as a verb and a noun, such as "Navigate the file system". A few commands are also listed in a second group when they do a second job, such as `sed` reading specific lines. A planning notebook, not part of the guide, so the site does not publish it.
 
-- A ✔ after a command means it has been taught.
 - "(also)" marks a command listed here as a second home. Its main group is where it is counted once.
 - Commands are in teaching order inside each group. The step comes from [learning-order.md](learning-order.md).
 - The stream slides still use the older one-word group names (Shell, Files, Text and so on). `cmd-table` also has a fixed 11-character Group column, so these longer names need the script changed before they can go on a slide.
-- Some ideas have no command. They sit in the group they belong to: Job control in Manage running programs; Regular expressions and Chop and print in Transform text; ASCII and Unicode and UTF-8 in Encode and inspect data; Functions and the shebang line in Write shell scripts.
+- Some ideas have no command. They sit in the group they belong to: Job control in Manage running programs; Regular expressions, Chop and print and Capture, then write in Transform text and lines; ASCII and Unicode and UTF-8 in Encode and inspect data; the shebang line in Write shell scripts.
 
 | Group | What it is for | Commands | Count |
 | --- | --- | --- | --- |
-| Identify commands | Find out what a name stands for: a program, a built-in, an alias or a function. | `type` ✔, `command`, `which` | 3 |
-| Run commands | Start programs and scripts, and build commands from other output. | `xargs` ✔, `bash` ✔ | 2 |
-| Configure the shell | Shape how the shell behaves: aliases, variables, history and startup files. | `alias`, `history`, `env`, `printenv`, `set`, `export`, `source` | 7 |
-| Get help | Find out how a command works. | `man` ✔, `help` ✔, `info` ✔ | 3 |
-| Create output | Print text and values to the screen, a file or a pipe. | `echo` ✔, `printf` ✔ | 2 |
-| Navigate the file system | Know where you are and move around. | `pwd` ✔, `cd` ✔, `ls` ✔, `tree` ✔ | 4 |
-| Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more` ✔, `less` ✔, `tee` ✔, `cat` ✔, `head` ✔, `tail` ✔, `grep` ✔ (also), `sed` (also), `awk` (also) | 9 |
-| Manage files | Make, copy, move and remove files and folders, and set who may use them. | `mkdir` ✔, `touch` ✔, `mv` ✔, `cp` ✔, `rm` ✔, `chmod`, `chgrp`, `chown`, `umask`, `ln` | 10 |
-| Transform text | Count, order, cut apart, combine and rewrite lines of text in a pipeline. | `seq` ✔, `sort` ✔, `uniq` ✔, `wc` ✔, `cut`, `paste`, `tr`, `column`, `diff`, `sed`, `awk`, `jq`, `yq`, Regular expressions (idea), Chop and print (idea) | 13 |
-| Find and filter text and files | Find lines, files and things to pick from. | `grep` ✔, `fzf`, `find`, `fd`, `rg` | 5 |
-| Edit files | Change a file by hand. | `nano`, `nvim`, `vi`, `vim` | 4 |
+| Identify commands | Find out what a name stands for: a program, a built-in, an alias or a function. | `type`, `command`, `which` | 3 |
+| Run commands | Start programs and scripts, and build commands from other output. | `xargs`, `bash` | 2 |
+| Configure the shell | Shape how the shell behaves: aliases, variables, history and startup files. | `alias`, `history`, `env`, `printenv`, `set` | 5 |
+| Get help | Find out how a command works. | `man`, `help`, `info` | 3 |
+| Create output | Print text and values to the screen, a file or a pipe. | `echo`, `printf` | 2 |
+| Navigate the file system | Know where you are and move around. | `pwd`, `cd`, `ls`, `tree` | 4 |
+| Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more`, `less`, `tee`, `cat`, `head`, `tail`, `grep` (also), `sed` (also), `awk` (also) | 9 |
+| Manage files | Make, copy, move and remove files and folders, and set who may use them. | `mkdir`, `touch`, `mv`, `cp`, `rm`, `chmod`, `chgrp`, `chown`, `umask`, `ln` | 10 |
+| Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `diff`, `sed`, `awk`, Regular expressions (idea), Chop and print (idea), Capture, then write (idea) | 9 |
+| Query and generate structured data | Read, search, change and build JSON and YAML with a small programming language: filters, conditions, loops and functions. | `jq`, `yq` | 2 |
+| Find and filter text and files | Find lines, files and things to pick from. | `grep`, `fzf`, `awk` (also), `find`, `fd`, `rg` | 6 |
+| Edit files | Change a file by hand. | `nano`, `nvim`, `vi`, `vim`, `ed`, `ex` | 6 |
 | Manage running programs | Start, pause, list, watch and stop programs. | Job control (idea), `&`, `bg`, `fg`, `jobs`, `sleep`, `ps`, `kill`, `killall`, `top`, `htop`, `shutdown` | 11 |
 | Save and share work | Keep a history of your files and put them on GitHub. | `git`, `gh` | 2 |
 | Encode and inspect data | See the bytes, change the character set and turn data into safe text. | ASCII (idea), Unicode and UTF-8 (idea), `xxd`, `iconv`, `base64`, `strings`, `sha256sum` | 5 |
 | Manage users and privileges | Find out who you are, become another user and change passwords. | `id`, `sudo`, `su`, `passwd` | 4 |
-| Show the date | Ask the system for the date and the calendar. | `cal`, `date` | 2 |
+| Work with date and time | Read and format the date and time, work out other dates, show the calendar, set the time on a file, time a command and run commands on a schedule. | `touch` (also), `cal`, `date`, `time`, `watch`, `timedatectl`, `crontab` | 7 |
 | Manage disks and space | See drives and free space, and prepare and mount them. | `df`, `du`, `ncdu`, `free`, `lsblk`, `mount`, `umount`, `dd`, `fdisk`, `fsck`, `mkfs` | 11 |
-| Investigate files and programs | Find out what a file is and what a program does. | `file` ✔, `stat`, `exiftool`, `ldd`, `readelf`, `nm`, `objdump`, `binwalk`, `lsof`, `fuser`, `strace`, `ltrace`, `gdb`, `lldb`, `radare2` | 15 |
+| Investigate files and programs | Find out what a file is, how big it is and what a program does. | `file`, `wc`, `stat`, `exiftool`, `ldd`, `readelf`, `nm`, `objdump`, `binwalk`, `lsof`, `fuser`, `strace`, `ltrace`, `gdb`, `lldb`, `radare2` | 16 |
 | Compress and bundle files | Squash files and pack folders into one file. | `bzip2`, `gzip`, `tar`, `unzip`, `zip` | 5 |
 | Install and remove software | Add, update and remove programs. | `apt`, `apt-get`, `dpkg`, `dnf`, `rpm`, `yum` | 6 |
-| Reach other computers | Test the network, fetch from the web and log in elsewhere. | `ping`, `ip`, `curl`, `wget`, `netstat`, `ss`, `traceroute`, `ssh`, `rsync`, `scp`, `sftp`, `lynx`, `w3m` | 13 |
+| Test and inspect the network | Check that a computer answers, and see your addresses, routes, open ports and what a computer offers. | `ping`, `ip`, `netstat`, `ss`, `traceroute`, `nmap` | 6 |
+| Fetch and browse the web | Download pages and files, talk to web services and read websites in the terminal. | `curl`, `wget`, `lynx`, `w3m` | 4 |
+| Log in and copy files securely | Work on another computer over a secure connection, and copy files to and from it. | `ssh`, `rsync`, `scp`, `sftp` | 4 |
 | Manage terminal sessions | Keep the terminal usable, and keep its sessions alive and split into panes. | `clear`, `reset`, `stty`, `tmux`, `screen` | 5 |
-| Write shell scripts | Save commands in a file, and make decisions and loops. | Shebang line (idea), Functions (idea), `[[`, `if`, `test`, `read`, `until`, `while`, `for`, `case`, `getopts`, `shift`, `declare`, `let`, `trap`, `wait`, `make`, `bc` | 16 |
+| Write shell scripts | Save commands in a file, pass variables to them, run them in your shell, and make decisions and loops. | Shebang line (idea), `seq`, `export`, `source`, `function`, `[[`, `if`, `test`, `read`, `until`, `while`, `for`, `case`, `getopts`, `shift`, `declare`, `let`, `trap`, `wait`, `make`, `bc` | 20 |
 
 ## Notes
 
-- **Main group versus second home.** `sed` and `awk` belong mainly to Transform text, and `grep` to Find and filter text and files. All three also appear under Read files, because each can print specific lines of a file. Add more second homes to `also.tsv` in the generator when a command really does two jobs.
+- **Main group versus second home.** `sed` and `awk` belong mainly to Transform text and lines, and `grep` to Find and filter text and files. All three also appear under Read files, because each can print specific lines of a file. `awk` also appears under Find and filter text and files, because `awk '/pattern/'` keeps the lines that match, as `grep` does. `touch` also appears under Work with date and time, because `touch -d '2020-01-01' file` sets a file's modified time to any date you name. Add more second homes here when a command really does two jobs.
 - **`tee` reads.** It sits in Read files, next to the pagers, because it lets you watch a stream while it is saved.
 - **Permissions are split.** File permissions (`chmod`, `chown`, `chgrp`, `umask`) belong to Manage files. Who you are and what you may do (`id`, `sudo`, `su`, `passwd`) belong to Manage users and privileges.
 - **`file` investigates.** It tells you what a file really is, so it sits with `stat` and `strings` in Investigate files and programs.
-- **The shell is in three parts.** Identify commands holds `type`, `which` and `command`. Run commands holds `xargs` and `bash`. Configure the shell holds `alias`, `export`, `env`, `printenv`, `set`, `source` and `history`.
+- **The shell is in three parts.** Identify commands holds `type`, `which` and `command`. Run commands holds `xargs` and `bash`. Configure the shell holds `alias`, `env`, `printenv`, `set` and `history`. `export` and `source` sit in Write shell scripts, since they pass variables to scripts and run them in your shell. They are still taught early, in the shell habits part.
 - **Terminal sessions cover the window and the session.** `clear`, `reset` and `stty` clear, repair and tune the terminal window. `tmux` and `screen` keep a session alive and split it. They are taught far apart, in the shell habits part and the networks part.
+- **`jq` and `yq` have a group of their own.** They are full languages, not filters. They read structured text (JSON and YAML), and they also build it, with conditions, loops and functions. Regular expressions and `grep` cannot do that.
+- **`seq` is a scripting tool.** It is taught early, next to brace ranges like `{1..10}`, but it belongs to Write shell scripts. It is the way to count when braces are not available, such as in a plain `sh` script or when the end of the range is in a variable.
+- **The network is in three groups.** Testing the network (`ping`, `ip`, `ss`), the web (`curl`, `wget`, `lynx`) and secure shell (`ssh`, `scp`, `sftp`). `rsync` sits with secure shell because it usually copies over `ssh`, though it also works between two folders on one computer.
 - **Variants stay with their command.** `kill %1` is part of `kill`, `chmod +x` is part of `chmod`, and `\NAME` is part of `command`.
 - **Left out on purpose.** The commands in the Skip list of the learning order (such as `groff`, `apropos` and `nl`) are not in any group.
