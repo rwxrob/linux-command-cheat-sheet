@@ -449,6 +449,8 @@ cat <<"EOF"     # same as single quotes
 With `<<EOF`, `$USER` and `$PWD` in the text are replaced by their values, just as in double quotes. (They are variables, covered under [Variables](#variables) in the `echo` entry.) With `<<'EOF'`, they stay exactly as typed. That is what you want when you write a script or settings file that has its own `$` signs. A here string works differently, since its quoting is on the text itself.
 
 > **Note:** Use a here string for one value you already have, and a here document for a block of text you are typing. A here document is the usual way to write a file with many lines: `cat > notes.txt <<EOF`, then the lines, then `EOF`.
+>
+> **Agents use this:** An agent writes a whole file with `cat <<'EOF' > file.txt`, then the text, then `EOF` on its own line. The quotes around `'EOF'` keep the shell from changing anything inside.
 
 #### Clobbering and Noclobber
 
@@ -1528,6 +1530,8 @@ The `rm` command **r**e**m**oves files. It is a program (see `man rm`).
 - **Be careful with `-f`.** The `f` is for "force". It never asks and ignores errors. `rm -rf` on a wrong name can remove a great deal in a moment. A typo or a stray space before a `*` can do it.
 - **Practice in a playground.** Make a folder with `mkdir`, fill it with `touch`, and try `rm` there.
 
+> **Agents use this:** `rm -rf build` to clear out a folder. Read the path before you approve it, because `-f` never asks.
+
 ### Make Your Own Trash
 
 If you wish `rm` had an undo, you already know enough to build a small one. A text file of commands is a program. This `trash` moves a file into a folder instead of removing it:
@@ -1743,6 +1747,8 @@ apple
 - **`-E`** turns on more pattern features, such as `|` for "or". `grep -E 'cat|dog'` finds lines with `cat` or `dog`.
 
 Try it on a real file: `grep bash /etc/passwd` finds the people whose login shell is Bash, and `grep -c bash /etc/passwd` counts them.
+
+> **Agents use this:** `grep -rn 'text' .` searches every file below the current folder and prints each match with its file name and line number. The `-r` searches folders and `-n` numbers the lines. Agents often use `rg` for the same job, because it is faster.
 
 In a pipeline, `grep` is a filter. `ls /etc | grep conf` keeps only the names that contain `conf`. Put it after any command whose output is too long.
 

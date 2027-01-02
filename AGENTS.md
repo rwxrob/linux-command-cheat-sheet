@@ -22,6 +22,7 @@ This is a field guide, not a manual. For each command, show the most useful and 
 - When two uses are alike, keep the more useful one.
 - Assume the reader ran `set -o vi` as their first command, so the prompt uses vi keys. Do not teach Emacs-style prompt or history keys (such as `Ctrl-A` and `Ctrl-E`), and write examples for vi mode.
 - Keep `bash -c '...'` in the `bash` entry. It is a mandatory idiom, because it is how an AI agent runs every command. When an example depends on what an agent ran, write it as `bash -c '...'`, with single quotes.
+- When a command or idiom is especially common in what AI agents write, add a one-sentence callout in its entry, in this form: `> **Agents use this:** what they run, and what it does.` Keep it short, and only use it for things readers will really see. The frequency is a judgment from experience, not a measurement, so do not claim numbers.
 - End the entry of any command that changes, runs or reads files with the "Still failing?" callout, which points to the FAQ question "Why Does a Command Fail When Everything Looks Right?". Do not explain the rare causes in the entry.
 
 ## Concept Index
