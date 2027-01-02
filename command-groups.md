@@ -2,10 +2,10 @@
 
 Every planned command belongs to one main group. Each group is named for the action that all of its commands share, as a verb and a noun, such as "Navigate the file system". A few commands are also listed in a second group when they do a second job, such as `sed` reading specific lines. A planning notebook, not part of the guide, so the site does not publish it.
 
-- "(also)" marks a command listed here as a second home. Its main group is where it is counted once.
 - Commands are in teaching order inside each group. The step comes from [learning-order.md](learning-order.md).
 - The stream slides still use the older one-word group names (Shell, Files, Text and so on). `cmd-table` also has a fixed 11-character Group column, so these longer names need the script changed before they can go on a slide.
-- Some ideas have no command. They sit in the group they belong to: Job control in Manage running programs; Regular expressions, Chop and print and Capture, then write in Transform text and lines; ASCII and Unicode and UTF-8 in Encode and inspect data; the shebang line in Write shell scripts.
+- The Commands column lists commands only. Some ideas have no command, so they are not in it. Each belongs to the group named here: Job control in Manage running programs; Regular expressions, Chop and print and Capture, then write in Transform text and lines; ASCII and Unicode and UTF-8 in Encode and inspect data; the shebang line in Write shell scripts.
+- A command that appears in two groups is listed, and counted, in both. The Notes at the bottom say which ones and why.
 
 | Group | What it is for | Commands | Count |
 | --- | --- | --- | --- |
@@ -15,17 +15,17 @@ Every planned command belongs to one main group. Each group is named for the act
 | Get help | Find out how a command works. | `man`, `help`, `info` | 3 |
 | Create output | Print text and values to the screen, a file or a pipe. | `echo`, `printf` | 2 |
 | Navigate the file system | Know where you are and move around. | `pwd`, `cd`, `ls`, `tree` | 4 |
-| Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more`, `less`, `tee`, `cat`, `head`, `tail`, `grep` (also), `sed` (also), `awk` (also) | 9 |
+| Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more`, `less`, `tee`, `cat`, `head`, `tail`, `grep`, `sed`, `awk` | 9 |
 | Manage files | Make, copy, move and remove files and folders, and set who may use them. | `mkdir`, `touch`, `mv`, `cp`, `rm`, `chmod`, `chgrp`, `chown`, `umask`, `ln` | 10 |
-| Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `diff`, `sed`, `awk`, Regular expressions (idea), Chop and print (idea), Capture, then write (idea) | 9 |
+| Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `diff`, `sed`, `awk` | 9 |
 | Query and generate structured data | Read, search, change and build JSON and YAML with a small programming language: filters, conditions, loops and functions. | `jq`, `yq` | 2 |
-| Find and filter text and files | Find lines, files and things to pick from. | `grep`, `fzf`, `awk` (also), `find`, `fd`, `rg` | 6 |
+| Find and filter text and files | Find lines, files and things to pick from. | `grep`, `fzf`, `awk`, `find`, `fd`, `rg` | 6 |
 | Edit files | Change a file by hand. | `nano`, `nvim`, `vi`, `vim`, `ed`, `ex` | 6 |
-| Manage running programs | Start, pause, list, watch and stop programs. | Job control (idea), `&`, `bg`, `fg`, `jobs`, `sleep`, `ps`, `kill`, `killall`, `top`, `htop`, `shutdown` | 11 |
+| Manage running programs | Start, pause, list, watch and stop programs. | `&`, `bg`, `fg`, `jobs`, `sleep`, `ps`, `kill`, `killall`, `top`, `htop`, `shutdown` | 11 |
 | Save and share work | Keep a history of your files and put them on GitHub. | `git`, `gh` | 2 |
-| Encode and inspect data | See the bytes, change the character set and turn data into safe text. | ASCII (idea), Unicode and UTF-8 (idea), `xxd`, `iconv`, `base64`, `strings`, `sha256sum` | 5 |
+| Encode and inspect data | See the bytes, change the character set and turn data into safe text. | `xxd`, `iconv`, `base64`, `strings`, `sha256sum` | 5 |
 | Manage users and privileges | Find out who you are, become another user and change passwords. | `id`, `sudo`, `su`, `passwd` | 4 |
-| Work with date and time | Read and format the date and time, work out other dates, show the calendar, set the time on a file, time a command and run commands on a schedule. | `touch` (also), `cal`, `date`, `time`, `watch`, `timedatectl`, `crontab` | 7 |
+| Work with date and time | Read and format the date and time, work out other dates, show the calendar, set the time on a file, time a command and run commands on a schedule. | `touch`, `cal`, `date`, `time`, `watch`, `timedatectl`, `crontab` | 7 |
 | Manage disks and space | See drives and free space, and prepare and mount them. | `df`, `du`, `ncdu`, `free`, `lsblk`, `mount`, `umount`, `dd`, `fdisk`, `fsck`, `mkfs` | 11 |
 | Investigate files and programs | Find out what a file is, how big it is and what a program does. | `file`, `wc`, `stat`, `exiftool`, `ldd`, `readelf`, `nm`, `objdump`, `binwalk`, `lsof`, `fuser`, `strace`, `ltrace`, `gdb`, `lldb`, `radare2` | 16 |
 | Compress and bundle files | Squash files and pack folders into one file. | `bzip2`, `gzip`, `tar`, `unzip`, `zip` | 5 |
@@ -34,7 +34,7 @@ Every planned command belongs to one main group. Each group is named for the act
 | Fetch and browse the web | Download pages and files, talk to web services and read websites in the terminal. | `curl`, `wget`, `lynx`, `w3m` | 4 |
 | Log in and copy files securely | Work on another computer over a secure connection, and copy files to and from it. | `ssh`, `rsync`, `scp`, `sftp` | 4 |
 | Manage terminal sessions | Keep the terminal usable, and keep its sessions alive and split into panes. | `clear`, `reset`, `stty`, `tmux`, `screen` | 5 |
-| Write shell scripts | Save commands in a file, pass variables to them, run them in your shell, and make decisions and loops. | Shebang line (idea), `seq`, `set` (also), `export`, `source`, `function`, `[`, `[[`, `if`, `test`, `read`, `until`, `while`, `for`, `case`, `getopts`, `shift`, `declare`, `let`, `trap`, `wait`, `shellcheck`, `shfmt`, `make`, `bc` | 24 |
+| Write shell scripts | Save commands in a file, pass variables to them, run them in your shell, and make decisions and loops. | `seq`, `set`, `export`, `source`, `function`, `[`, `[[`, `if`, `test`, `read`, `until`, `while`, `for`, `case`, `getopts`, `shift`, `declare`, `let`, `trap`, `wait`, `shellcheck`, `shfmt`, `make`, `bc` | 24 |
 
 ## Notes
 
