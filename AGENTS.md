@@ -20,6 +20,7 @@ This is a field guide, not a manual. For each command, show the most useful and 
 - Give each distinct, effective use its own line in the examples, such as `ls -l` and `ls -a` on separate lines, before showing them combined.
 - Leave out options and details that are uncommon. If a reader would rarely need it, it belongs in `man`, not here.
 - When two uses are alike, keep the more useful one.
+- Assume the reader ran `set -o vi` as their first command, so the prompt uses vi keys. Do not teach Emacs-style prompt or history keys (such as `Ctrl-A` and `Ctrl-E`), and write examples for vi mode.
 - End the entry of any command that changes, runs or reads files with the "Still failing?" callout, which points to the FAQ question "Why Does a Command Fail When Everything Looks Right?". Do not explain the rare causes in the entry.
 
 ## Concept Index
@@ -38,3 +39,11 @@ A few tools are too big for one entry. The full list is in `deep-dives.md`, and 
 - Write the short entry under the same rules as any other entry, and end it with a link to the deep dive.
 - Do not put the deep dive's content into the short entry. If a use is uncommon, it belongs in the deep dive.
 - Put each deep dive in its own file, named for the tool (such as `find.md`), and add it to `deep-dives.md`.
+
+## Everything Findable
+
+Anything that can appear in a shell command, especially one an AI agent writes, must be findable in the Commands column of `command-groups.md`. That includes programs, built-ins and keywords, and also punctuation and special values such as `|`, `&&`, `||`, `;`, `:`, `$?`, `>` and `2>&1`. Some are not programs. They still get a row, in the group for what they do.
+
+- Add a new one to `command-groups.md` in the same change that first uses it in an entry.
+- Write it in backticks, and escape a pipe character inside a table as `\|`.
+- Do not skip one because it looks too small. `:` is a real built-in, and agents use it.
