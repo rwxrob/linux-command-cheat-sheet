@@ -1783,7 +1783,7 @@ apple
 
 | To match | Basic (`grep`) | Extended (`grep -E`) |
 |---|---|---|
-| `cat` or `dog` | `grep 'cat\|dog'` | `grep -E 'cat\|dog'` |
+| `cat` or `dog` | <code>grep 'cat&#92;&#124;dog'</code> | <code>grep -E 'cat&#124;dog'</code> |
 | `b` twice in a row | `grep 'ab\{2\}'` | `grep -E 'ab{2}'` |
 
 In a basic pattern, the special characters `|`, `{`, `}` and `(` need a backslash in front. In an extended pattern, it is the other way around. That is why most people reach for `-E` first. The program `egrep` is the same as `grep -E`.

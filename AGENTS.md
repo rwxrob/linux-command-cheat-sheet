@@ -47,5 +47,5 @@ A few tools are too big for one entry. The full list is in `deep-dives.md`, and 
 Anything that can appear in a shell command, especially one an AI agent writes, must be findable in the Commands column of `command-groups.md`. That includes programs, built-ins and keywords, and also punctuation and special values such as `|`, `&&`, `||`, `;`, `:`, `$?`, `>` and `2>&1`. Some are not programs. They still get a row, in the group for what they do.
 
 - Add a new one to `command-groups.md` in the same change that first uses it in an entry.
-- Write it in backticks, and escape a pipe character inside a table as `\|`.
+- Write it in backticks. For a pipe character inside a table, write `<code>&#124;</code>`, because `\|` shows the backslash on the published site, and a plain `|` splits the cell on GitHub.
 - Do not skip one because it looks too small. `:` is a real built-in, and agents use it.

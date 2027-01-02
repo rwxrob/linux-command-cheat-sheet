@@ -9,3 +9,10 @@ style = "title-case"
 # Paragraphs are written as one line each, so long lines are expected.
 [MD013]
 enabled = false
+
+# A pipe character in a table cell is written as <code>&#124;</code>. The
+# usual backslash form shows the backslash on the published site, and a plain
+# pipe splits the cell on GitHub. The code element is the one way that works
+# on both, so it is the only HTML element allowed.
+[MD033]
+allowed_elements = ["code"]
