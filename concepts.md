@@ -20,6 +20,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Brace expansion, `{1..10}` and `{a,b}` | [`touch`](README.md#touch), under [Brace Expansion](README.md#brace-expansion) |
 | Built-ins versus programs | [`type`](README.md#type), under [Why This Explains `help` Versus `man`](README.md#why-this-explains-help-versus-man) |
 | Chaining commands, with `;`, `&&` and the "or" operator | [`bash`](README.md#bash), under [Chaining on One Line](README.md#chaining-on-one-line) |
+| Ending a pipeline with `cat`, `command \| cat` | [`cat`](README.md#cat), under [Ending a Pipeline with `cat`](README.md#ending-a-pipeline-with-cat) |
 | Clobbering and `noclobber` | [`cat`](README.md#cat), under [Clobbering and Noclobber](README.md#clobbering-and-noclobber) |
 | Command substitution, `$(command)` | [`echo`](README.md#echo), under [Command Substitution](README.md#command-substitution) |
 | Current directory `.` and parent directory `..` | [`cd`](README.md#cd), under [Special Directory Names](README.md#special-directory-names) |
