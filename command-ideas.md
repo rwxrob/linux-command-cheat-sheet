@@ -58,6 +58,8 @@ Today an agent can summarize how to use almost any command in seconds, so every 
 | `strings` | After `xxd`. | Pull readable text out of a binary file: `strings /bin/ls \| head`. Pairs with `file` and `grep`. | Useful | A first step in file forensics. |
 | `iconv` | After Unicode and UTF-8, since it is the fix for text that shows up as strange symbols. | Convert a file between character sets, such as `iconv -f latin1 -t utf-8 old.txt`. | Niche | Needed when text shows up as strange symbols. |
 | `clear` | Early. | One line. Mention the shortcut Ctrl-L. | Niche | |
+| `reset` | After `clear`, in the terminal settings. | Fixes a scrambled terminal, such as after `cat` on a binary file. One line. | Useful | |
+| `stty` | After `reset`. | Show and change terminal settings: `stty sane` repairs a broken terminal, and `stty -ixon` turns off the `Ctrl-S` freeze from the job control lesson. | Useful | Explains why `Ctrl-S` freezes a terminal. |
 | `history` | After `alias`. | Show the list, `!!` and Ctrl-R search. | Useful | Ctrl-R is the real prize. |
 | `id` | With permissions. | Show who you are and what groups you are in. | Niche | |
 | `chmod` | After `ls`, because `ls -l` shows permissions. | Teach `chmod +x` first, then numbers like `755`. | Core | Introduce permissions as their own concept entry first. |
