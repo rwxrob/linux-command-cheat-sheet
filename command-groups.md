@@ -21,7 +21,7 @@ Every planned command belongs to one main group. Each group is named for the act
 | Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more`, `less`, `tee`, `cat`, `head`, `tail`, `grep`, `sed`, `awk` | 9 |
 | Read and lint Markdown | Read Markdown in the terminal, check it for mistakes and format it, and convert it to other formats. | `less`, `bat`, `glow`, `pandoc`, `rumdl` | 5 |
 | Manage files | Make, copy, move and remove files and folders, and set who may use them. | `mkdir`, `touch`, `mv`, `cp`, `rm`, `chmod`, `chgrp`, `chown`, `umask`, `ln` | 10 |
-| Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `diff`, `sed`, `awk` | 9 |
+| Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `fold`, `diff`, `sed`, `awk` | 10 |
 | Query and generate structured data | Read, search, change and build JSON, YAML and TOML, with a small programming language (`jq`) or a few lines of Python when the job needs real logic. | `jq`, `yq`, `python3`, `python3 -c`, `python3 -m json.tool`, `python3 -` | 6 |
 | Find and filter text and files | Find lines, files and things to pick from. | `grep`, `fzf`, `awk`, `find`, `fd`, `rg` | 6 |
 | Edit files | Change a file by hand. | `nano`, `nvim`, `vi`, `vim`, `ed`, `ex` | 6 |
