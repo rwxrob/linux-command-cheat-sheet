@@ -147,12 +147,15 @@ Today an agent can summarize how to use almost any command in seconds, so every 
 | `lpr`, `lpstat`, `lpq`, `cancel`, `a2ps` | Skip. | Say printing is done in desktop apps now. | Skip? | Printing from the command line is very rare. |
 | `make` | When talking about building programs. | Run `make` in a folder with a `Makefile`. | Useful | Also used to run project tasks. |
 | `gcc` | Skip, or a short note. | | Niche | Only if the guide ever covers building C programs. |
-| `if`, `test`, `[[` | Scripting section. | Check a file or a number, then branch. | Core | Use `[[ ]]` in Bash scripts. |
+| `if`, `test`, `[`, `[[` | Scripting section. Teach `[` next to `[[`, so readers see why the second is safer. | Check a file or a number, then branch. Show `type -a [` (a built-in and `/usr/bin/[`) and that `test` is the same as `[`. Then the danger: with `x="a = a -o b"`, `[ $x = y ]` says true, because the unquoted value is split into words and the `-o` changes the test. `[[ $x = y ]]` correctly says false, and so does `[ "$x" = y ]` with quotes. Also show an empty variable (`[ $y = x ]` fails with `unary operator expected`) and a `*` that expands to file names. Only `[[` has `==` patterns and `=~` regular expressions. | Core | Use `[[ ]]` in Bash scripts, and quote every variable inside `[ ]`. `[` is the portable one, for scripts that must run in any `sh`. It is less safe, not broken. |
 | `read` | Scripting section. | Ask for input. | Useful | 🐚 Bash built-in. |
 | `while`, `until`, `for`, `case` | Scripting section. | Loops and choices. | Core | 🐚 Bash keywords, not commands. |
 | `shift`, `getopts` | Scripting section. | Handle arguments and flags. | Useful | 🐚 Bash built-ins. |
 | `declare`, `let`, arrays | Scripting section. | Variables with types, math and lists. | Useful | 🐚 Bash built-ins. |
 | `trap`, `wait` | Scripting section, late. | Clean up on exit. | Niche | 🐚 Bash built-ins. |
+| `set` options | Right after `trap` and `wait`, in the scripting section. | The safety switches at the top of a script. `set -e` stops at the first failure, `set -u` stops when a variable was never set (`unbound variable`), `set -x` prints each command before it runs, and `set -o pipefail` makes `false | true` fail instead of succeed. Show each next to the same script without it. | Core | 🐚 Bash built-in. Earlier, in the shell habits part, `set` only lists variables. This is its second job, so list it in both groups. Agents put `set -euo pipefail` at the top of scripts, so readers must be able to read it. |
+| `shellcheck` | After `set` options, in the scripting section. | Checks a script for mistakes before you run it, and explains each one. Run `shellcheck script.sh` on a script with `[ $x = y ]`, and it prints `SC2086` and suggests `[ "$x" = y ]`. That is the same danger shown in the `[` lesson, found without running anything. | Core | Needs installing (`/usr/bin/shellcheck` here, 0.11.0). Agents and editors run it all the time. |
+| `shfmt` | After `shellcheck`. | Formats a script the same way every time. `shfmt -d script.sh` shows the changes it would make, and `shfmt -w script.sh` makes them. By default it indents with tabs. | Useful | Needs installing (`/usr/bin/shfmt` here, 3.12.0). Pairs with `shellcheck`: one finds mistakes, the other tidies. |
 | `mkfifo` | Skip. | | Skip? | Named pipes. Very rare. |
 | `bc` | Scripting section. | Do math with decimals. | Niche | Awk or an agent can do this. |
 
@@ -183,3 +186,5 @@ Commands that readers may need to install because a basic system might not have 
 | `lldb` | The LLVM debugger, the equivalent of `gdb`. | Niche | |
 | `radare2` | Takes programs apart. The command is `r2`. | Niche | |
 | `nmap` | Scans a computer for open ports. | Useful | Network testing. Only scan computers you own or may scan. |
+| `shellcheck` | Finds mistakes in shell scripts. | Core | Scripting. Explains each warning, such as SC2086. |
+| `shfmt` | Formats shell scripts. | Useful | Scripting. Pairs with `shellcheck`. |
