@@ -1,9 +1,13 @@
+---
+---
+
 # Command Groups
 
-Every planned command belongs to one main group. Each group is named for the action that all of its commands share, as a verb and a noun, such as "Navigate the file system". A few commands are also listed in a second group when they do a second job, such as `sed` reading specific lines. A planning notebook, not part of the guide, so the site does not publish it.
+[Back to the field guide](README.md)
 
-- Commands are in teaching order inside each group. The step comes from [learning-order.md](learning-order.md).
-- The stream slides still use the older one-word group names (Shell, Files, Text and so on). `cmd-table` also has a fixed 11-character Group column, so these longer names need the script changed before they can go on a slide.
+Every planned command belongs to one main group. Each group is named for the action that all of its commands share, as a verb and a noun, such as "Navigate the file system". A few commands are also listed in a second group when they do a second job, such as `sed` reading specific lines.
+
+- Commands are in teaching order inside each group. The step comes from the learning order, `learning-order.md` in the repository.
 - The Commands column lists everything that can appear in a shell command: programs, built-ins, keywords and the punctuation that joins them, such as `|`, `&&`, `;`, `:` and `$?`. Some ideas have no command, so they are not in it. Each belongs to the group named here: Job control in Manage running programs; Regular expressions, Chop and print and Capture, then write in Transform text and lines; ASCII and Unicode and UTF-8 in Encode and inspect data; vi mode at the prompt in Configure the shell; line editing keys in Configure the shell; the shebang line in Write shell scripts.
 - A command that appears in two groups is listed, and counted, in both. The Notes at the bottom say which ones and why.
 
@@ -54,4 +58,4 @@ Every planned command belongs to one main group. Each group is named for the act
 - **Punctuation counts as a command.** The guide is read by people who scan for what they just saw in a command, or in an agent's output. So `|`, `&&`, `||`, `;`, `:`, `$?`, `>` and the rest have rows, even though only some are programs. `:`, `true` and `false` are built-ins. `!`, `{` and `[[` are shell keywords. `;` and the redirections are syntax. Quoting and expansion marks (`"`, `'`, `$VAR`, `{a,b}`, `*`, `~`) are in Expand and quote words, and the older backtick form of `$( )` is covered with `$( )`.
 - **Packet sniffers live with the network tools.** `tcpdump` is the classic one. `tshark` is the command-line version of Wireshark, `ngrep` is `grep` for network traffic and `termshark` is a Wireshark-style screen in the terminal. Wireshark itself is a graphical program, so it is not a command here, but it is where you open a capture file. Only capture on computers and networks you own or may monitor.
 - **Variants stay with their command.** `kill %1` is part of `kill`, `chmod +x` is part of `chmod`, and `\NAME` is part of `command`.
-- **Left out on purpose.** The commands in the Skip list of the learning order (such as `groff`, `apropos` and `nl`) are not in any group.
+- **Left out on purpose.** A few commands are rare or have better replacements, such as `groff`, `apropos` and `nl`. They are in no group.
