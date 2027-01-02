@@ -1792,7 +1792,7 @@ A few more pieces:
 
 - **Greedy.** `*` matches as much as it can. `grep -o 'a.*d'` on `abdcd` prints `abdcd`, not `abd`. The `-o` option prints only the part that matched.
 - **Character classes.** `[[:alpha:]]` is any letter, `[[:digit:]]` is any number and `[a-z0-9_]` is a range you write yourself.
-- **Perl-style.** Many languages, such as Python, Go and JavaScript, use a third kind, Perl-compatible expressions. `grep -P` understands them when it is built in. `grep -oP 'a.*?d'` prints `abd`, because the `?` makes `*` stop at the first `d`. Your AI agent usually writes basic or extended patterns, because those are what shell tools read, so learn to read them.
+- **The kind most languages use.** Python, Go and JavaScript use a third kind, with extras such as "stop at the first match." `grep -P` understands it when it is built in. `grep -oP 'a.*?d'` prints `abd`, because the `?` makes `*` stop at the first `d`. Your AI agent usually writes basic or extended patterns, because those are what shell tools read, so learn to read them.
 
 Regular expressions take practice. A later deep dive goes further, and a game called Regex Golf is a fun way to train.
 

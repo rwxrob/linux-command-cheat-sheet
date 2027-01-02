@@ -20,6 +20,7 @@ This is a field guide, not a manual. For each command, show the most useful and 
 - Give each distinct, effective use its own line in the examples, such as `ls -l` and `ls -a` on separate lines, before showing them combined.
 - Leave out options and details that are uncommon. If a reader would rarely need it, it belongs in `man`, not here.
 - When two uses are alike, keep the more useful one.
+- Never use or teach Perl, and assume the reader has never seen it. Agents do not write it, and `sed`, `awk` and Python cover the same jobs. Do not add `perl` rows, and do not call a regular expression kind "Perl-style" or "Perl-compatible"; describe what it does instead.
 - Assume the reader ran `set -o vi` as their first command, so the prompt uses vi keys. Do not teach Emacs-style prompt or history keys (such as `Ctrl-A` and `Ctrl-E`), and write examples for vi mode.
 - Keep `bash -c '...'` in the `bash` entry. It is a mandatory idiom, because it is how an AI agent runs every command. When an example depends on what an agent ran, write it as `bash -c '...'`, with single quotes.
 - When a command or idiom is especially common in what AI agents write, add a one-sentence callout in its entry, in this form: `> **Agents use this:** what they run, and what it does.` Keep it short, and only use it for things readers will really see. The frequency is a judgment from experience, not a measurement, so do not claim numbers.
