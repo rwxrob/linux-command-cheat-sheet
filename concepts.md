@@ -49,6 +49,7 @@ Looking for an idea but not sure which command it belongs to? Find it here. Each
 | Process substitution, `<(command)` | [`cat`](README.md#cat), under [Process Substitution](README.md#process-substitution) |
 | Quoting | [`echo`](README.md#echo), under [Quoting](README.md#quoting) |
 | Redirection, `>`, `>>` and `<` | [`cat`](README.md#cat), under [Redirection and Pipelines](README.md#redirection-and-pipelines) |
+| Running a command the way an agent does, `bash -c` | [`bash`](README.md#bash), under [Running a Command String](README.md#running-a-command-string) and [Why Your Agent Uses It](README.md#why-your-agent-uses-it) |
 | Running a script file | [`bash`](README.md#bash), under [Running a File](README.md#running-a-file) |
 | Saving a copy of output, `tee` | [`tee`](README.md#tee) |
 | Scripts, a file of commands and the shebang line | [`rm`](README.md#rm), under [Make Your Own Trash](README.md#make-your-own-trash) |

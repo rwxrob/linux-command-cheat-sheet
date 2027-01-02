@@ -1206,6 +1206,19 @@ bash -c 'echo "[$0] [$1] [$2]"' name one "two words"
 
 That prints `[name] [one] [two words]`. The quotes around `two words` keep it as one argument, just as in [Arguments](#arguments). The first word is taken as `$0`, so `bash -c 'echo "$#"' a b c` prints `2`, not `3`. Many people put a throwaway word such as `_` first, so that `$1` is really the first argument.
 
+### Why Your Agent Uses It
+
+Most AI agents do not type into your terminal. They run each command as `bash -c '...'`. That new Bash is not interactive, because no one is typing at it, and it is not a login shell. So it reads none of your startup files, and none of your aliases exist there.
+
+```text
+$ type ls
+ls is aliased to `ls -h --color=auto`
+$ bash -c 'type ls'
+ls is /usr/bin/ls
+```
+
+The first answer depends on your own aliases, so yours may differ. The second one is the same everywhere: the new Bash has no aliases. A command that works at your prompt because of an alias can fail for the agent, and the reverse is also true. To check what an agent really ran, run it the same way: `bash -c '<the command>'`. Use single quotes, so your own shell does not change it first.
+
 ### Running a File
 
 `bash` followed by a file name runs the commands in that file. Arguments after the file name arrive as `$1`, `$2` and so on, the same as above:
