@@ -21,6 +21,7 @@ This is a field guide, not a manual. For each command, show the most useful and 
 - Leave out options and details that are uncommon. If a reader would rarely need it, it belongs in `man`, not here.
 - When two uses are alike, keep the more useful one.
 - Assume the reader ran `set -o vi` as their first command, so the prompt uses vi keys. Do not teach Emacs-style prompt or history keys (such as `Ctrl-A` and `Ctrl-E`), and write examples for vi mode.
+- Keep `bash -c '...'` in the `bash` entry. It is a mandatory idiom, because it is how an AI agent runs every command. When an example depends on what an agent ran, write it as `bash -c '...'`, with single quotes.
 - End the entry of any command that changes, runs or reads files with the "Still failing?" callout, which points to the FAQ question "Why Does a Command Fail When Everything Looks Right?". Do not explain the rare causes in the entry.
 
 ## Concept Index
