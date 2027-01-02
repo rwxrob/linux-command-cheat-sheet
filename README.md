@@ -355,6 +355,21 @@ Each side of a pipe runs in its own subshell. A subshell is a separate copy of t
 
 Many commands read only their arguments (the words you type after the command name) and never read stdin. A pipe does nothing for them. `xargs`, covered after `printf`, bridges that gap. To pipe the output of several commands together, such as `(a; b) | c`, see [Grouping Commands](#grouping-commands) under `bash`.
 
+#### Ending a Pipeline with `cat`
+
+People joke that `cat file | grep x` is a "useless use of cat," because `grep x file` does the same. But `cat` is often useful at the **end** of a pipeline, as in `command | cat`. It does not change the text. It changes what the command in front of it sees: its output now goes into a pipe, not to your screen.
+
+- **Colors turn off.** Many programs add color only when they write to a screen. With a pipe, they stop. `grep --color=auto` shows color on the screen and none in `grep --color=auto h | cat`. That is what you want when you copy the text somewhere else.
+- **Pagers turn off.** A command such as `git log` or `systemctl status` may open `less` for you. Ending the line with `| cat` makes it print everything and return, which is the way to read it in a script or an agent's output.
+- **Invisible characters show up.** `cat -A` ends the pipeline and marks what you cannot see: a tab as `^I`, a Windows line ending as `^M` and the end of each line as `$`.
+
+```text
+$ printf 'a\tb \r\n' | cat -A
+a^Ib ^M$
+```
+
+> **Warning:** `cat` hides a failure. The status of a pipeline is the status of its last command, and `cat` nearly always succeeds. `false | cat` finishes with status `0`. If you need to know that an earlier command failed, see `set -o pipefail` in a later entry.
+
 #### Here Strings (`<<<`)
 
 A **here string** feeds a string (a piece of text) straight into a command's standard input, with no file and no pipe. Think of it as `<` for text you hold in your hand instead of text in a file.

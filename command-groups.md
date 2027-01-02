@@ -21,7 +21,7 @@ Every planned command belongs to one main group. Each group is named for the act
 | Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more`, `less`, `tee`, `cat`, `head`, `tail`, `grep`, `sed`, `awk` | 9 |
 | Manage files | Make, copy, move and remove files and folders, and set who may use them. | `mkdir`, `touch`, `mv`, `cp`, `rm`, `chmod`, `chgrp`, `chown`, `umask`, `ln` | 10 |
 | Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `diff`, `sed`, `awk` | 9 |
-| Query and generate structured data | Read, search, change and build JSON and YAML, with a small programming language (`jq`) or a few lines of Python when the job needs real logic. | `jq`, `yq`, `python3`, `python3 -c`, `python3 -m json.tool`, `python3 -` | 6 |
+| Query and generate structured data | Read, search, change and build JSON, YAML and TOML, with a small programming language (`jq`) or a few lines of Python when the job needs real logic. | `jq`, `yq`, `python3`, `python3 -c`, `python3 -m json.tool`, `python3 -` | 6 |
 | Find and filter text and files | Find lines, files and things to pick from. | `grep`, `fzf`, `awk`, `find`, `fd`, `rg` | 6 |
 | Edit files | Change a file by hand. | `nano`, `nvim`, `vi`, `vim`, `ed`, `ex` | 6 |
 | Manage running programs | Start, pause, list, watch and stop programs. | `&`, `bg`, `fg`, `jobs`, `sleep`, `ps`, `kill`, `killall`, `top`, `htop`, `shutdown` | 11 |
@@ -33,7 +33,7 @@ Every planned command belongs to one main group. Each group is named for the act
 | Investigate files and programs | Find out what a file is, how big it is and what a program does. | `file`, `wc`, `stat`, `exiftool`, `ldd`, `readelf`, `nm`, `objdump`, `binwalk`, `lsof`, `fuser`, `strace`, `ltrace`, `gdb`, `lldb`, `radare2` | 16 |
 | Compress and bundle files | Squash files and pack folders into one file. | `bzip2`, `gzip`, `tar`, `unzip`, `zip` | 5 |
 | Install and remove software | Add, update and remove programs. | `apt`, `apt-get`, `dpkg`, `dnf`, `rpm`, `yum` | 6 |
-| Test and inspect the network | Check that a computer answers, and see your addresses, routes, open ports and what a computer offers. | `ping`, `ip`, `netstat`, `ss`, `traceroute`, `nmap` | 6 |
+| Test and inspect the network | Check that a computer answers, and see your addresses, routes, open ports, what a computer offers and the packets on the wire. | `ping`, `ip`, `netstat`, `ss`, `traceroute`, `nmap`, `tcpdump`, `tshark`, `ngrep`, `termshark` | 10 |
 | Fetch and browse the web | Download pages and files, talk to web services and read websites in the terminal. | `curl`, `wget`, `lynx`, `w3m` | 4 |
 | Log in and copy files securely | Work on another computer over a secure connection, and copy files to and from it. | `ssh`, `rsync`, `scp`, `sftp` | 4 |
 | Manage terminal sessions | Keep the terminal usable, and keep its sessions alive and split into panes. | `clear`, `reset`, `stty`, `tmux`, `screen` | 5 |
@@ -51,5 +51,6 @@ Every planned command belongs to one main group. Each group is named for the act
 - **`seq` is a scripting tool.** It is taught early, next to brace ranges like `{1..10}`, but it belongs to Write shell scripts. It is the way to count when braces are not available, such as in a plain `sh` script or when the end of the range is in a variable.
 - **The network is in three groups.** Testing the network (`ping`, `ip`, `ss`), the web (`curl`, `wget`, `lynx`) and secure shell (`ssh`, `scp`, `sftp`). `rsync` sits with secure shell because it usually copies over `ssh`, though it also works between two folders on one computer.
 - **Punctuation counts as a command.** The guide is read by people who scan for what they just saw in a command, or in an agent's output. So `|`, `&&`, `||`, `;`, `:`, `$?`, `>` and the rest have rows, even though only some are programs. `:`, `true` and `false` are built-ins. `!`, `{` and `[[` are shell keywords. `;` and the redirections are syntax. Quoting and expansion marks (`"`, `'`, `$VAR`, `{a,b}`, `*`, `~`) are in Expand and quote words, and the older backtick form of `$( )` is covered with `$( )`.
+- **Packet sniffers live with the network tools.** `tcpdump` is the classic one. `tshark` is the command-line version of Wireshark, `ngrep` is `grep` for network traffic and `termshark` is a Wireshark-style screen in the terminal. Wireshark itself is a graphical program, so it is not a command here, but it is where you open a capture file. Only capture on computers and networks you own or may monitor.
 - **Variants stay with their command.** `kill %1` is part of `kill`, `chmod +x` is part of `chmod`, and `\NAME` is part of `command`.
 - **Left out on purpose.** The commands in the Skip list of the learning order (such as `groff`, `apropos` and `nl`) are not in any group.

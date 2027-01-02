@@ -237,11 +237,15 @@ Builds on everything above, especially text tools and `sudo`.
 | 110 | `ss`, `netstat` | Open ports. Needs `ip` and `sudo`. | Niche |
 | 111 | `traceroute` | Path to a computer. After `ping`. | Niche |
 | 112 | `nmap` | See which ports are open on a computer. After `ss` and `traceroute`. Start with your own machine, and only scan computers you have permission to scan. | Useful |
-| 113 | `ssh` | Log in to another computer. Needs permissions and network ideas. | Core |
-| 114 | `scp`, `sftp`, `rsync` | Copy files over `ssh`. | Useful |
-| 115 | `tmux` | Keeps sessions alive over `ssh`. Needs `ssh` and background jobs. Needs installing. | Core |
-| 116 | `lynx`, `w3m` | Browse in the terminal. After `curl`. Needs installing. | Niche |
-| 117 | `screen` | The older `tmux`. Last. | Niche |
+| 113 | `tcpdump` | Watch packets on a network interface. After `nmap`. Needs `sudo`. Capture only on your own machines and networks. Needs installing. | Useful |
+| 114 | `tshark` | Wireshark's command-line version. After `tcpdump`. Needs installing. | Niche |
+| 115 | `ngrep` | `grep` for network traffic. After `tshark`. Needs installing. | Niche |
+| 116 | `termshark` | A Wireshark-style screen in the terminal. After `ngrep`. Needs `tshark`. Needs installing. | Niche |
+| 117 | `ssh` | Log in to another computer. Needs permissions and network ideas. | Core |
+| 118 | `scp`, `sftp`, `rsync` | Copy files over `ssh`. | Useful |
+| 119 | `tmux` | Keeps sessions alive over `ssh`. Needs `ssh` and background jobs. Needs installing. | Core |
+| 120 | `lynx`, `w3m` | Browse in the terminal. After `curl`. Needs installing. | Niche |
+| 121 | `screen` | The older `tmux`. Last. | Niche |
 
 ## Part 13: Shell Scripts
 
@@ -249,21 +253,21 @@ Builds on all of it. A script is just commands saved in a file, so this part com
 
 | Step | Command | Why here | Worth |
 | --- | --- | --- | --- |
-| 118 | Shebang and `chmod +x` | Needs `chmod`, an editor and `source`. | Core |
-| 119 | `if`, `test`, `[`, `[[` | Teach `[` and `[[` side by side. Mention `:` here, the command that does nothing, for an empty `then` or `do`. `[` is a program (and a built-in), so the shell splits and expands its arguments first. `[[` is a Bash keyword that reads the whole test itself. Needs exit codes and variables. | Core |
-| 120 | `read` | Input from the keyboard. | Useful |
-| 121 | `while`, `until` | Needs `if`. | Core |
-| 122 | `for` | Needs lists and wildcards. | Core |
-| 123 | `case` | Needs `if`. | Useful |
-| 124 | `function` | A Bash keyword. Name a group of commands and run it by name. Show `name() { ... }` (works in any shell) and `function name { ... }` (Bash only). Needs everything above. | Core |
-| 125 | `shift`, `getopts` | Handle arguments. Needs arguments from `printf`. | Useful |
-| 126 | `declare`, `let`, `(( ))`, `$(( ))`, arrays | Types, math and lists. `$(( ))` was shown early as a calculator in the `echo` entry, so this is its second job: counters and loop limits. Needs variables. | Useful |
-| 127 | `trap`, `wait` | Clean up and wait. Needs functions. | Niche |
-| 128 | `set` options | The safety switches of a script: `set -e` stops at the first failure, `set -u` stops on an unset variable, `set -x` prints each command as it runs and `set -o pipefail` makes a pipeline fail when any part fails. `set` was first met as a list of variables, so this is its second job. After `trap`, since all of them are about what a script does when something goes wrong. | Core |
-| 129 | `shellcheck` | Checks a script for mistakes before you run it, and explains each one. Run it on the `[ $x = y ]` example and it says `SC2086`, quote the variable. After `set` options, as the tool that catches the same problems earlier. Needs installing. | Core |
-| 130 | `shfmt` | Formats a script the same way every time. `shfmt -d script.sh` shows what it would change, and `shfmt -w script.sh` changes the file. After `shellcheck`. Needs installing. | Useful |
-| 131 | `make` | Running tasks from a file. Needs scripts and wildcards. | Useful |
-| 132 | `bc` | Math with decimals. | Niche |
+| 122 | Shebang and `chmod +x` | Needs `chmod`, an editor and `source`. | Core |
+| 123 | `if`, `test`, `[`, `[[` | Teach `[` and `[[` side by side. Mention `:` here, the command that does nothing, for an empty `then` or `do`. `[` is a program (and a built-in), so the shell splits and expands its arguments first. `[[` is a Bash keyword that reads the whole test itself. Needs exit codes and variables. | Core |
+| 124 | `read` | Input from the keyboard. | Useful |
+| 125 | `while`, `until` | Needs `if`. | Core |
+| 126 | `for` | Needs lists and wildcards. | Core |
+| 127 | `case` | Needs `if`. | Useful |
+| 128 | `function` | A Bash keyword. Name a group of commands and run it by name. Show `name() { ... }` (works in any shell) and `function name { ... }` (Bash only). Needs everything above. | Core |
+| 129 | `shift`, `getopts` | Handle arguments. Needs arguments from `printf`. | Useful |
+| 130 | `declare`, `let`, `(( ))`, `$(( ))`, arrays | Types, math and lists. `$(( ))` was shown early as a calculator in the `echo` entry, so this is its second job: counters and loop limits. Needs variables. | Useful |
+| 131 | `trap`, `wait` | Clean up and wait. Needs functions. | Niche |
+| 132 | `set` options | The safety switches of a script: `set -e` stops at the first failure, `set -u` stops on an unset variable, `set -x` prints each command as it runs and `set -o pipefail` makes a pipeline fail when any part fails. `set` was first met as a list of variables, so this is its second job. After `trap`, since all of them are about what a script does when something goes wrong. | Core |
+| 133 | `shellcheck` | Checks a script for mistakes before you run it, and explains each one. Run it on the `[ $x = y ]` example and it says `SC2086`, quote the variable. After `set` options, as the tool that catches the same problems earlier. Needs installing. | Core |
+| 134 | `shfmt` | Formats a script the same way every time. `shfmt -d script.sh` shows what it would change, and `shfmt -w script.sh` changes the file. After `shellcheck`. Needs installing. | Useful |
+| 135 | `make` | Running tasks from a file. Needs scripts and wildcards. | Useful |
+| 136 | `bc` | Math with decimals. | Niche |
 
 ## Probably Skip
 
