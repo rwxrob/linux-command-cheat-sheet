@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# next-list: print the next steps of learning-order.md that are not yet taught,
+# using the ledger in coverage.md. Run it from the repository root.
+#
+# Usage: tools/next-list [-n COUNT]      (default: the next 15 steps)
+#
+# A step is skipped when every name in it is taught. A step with some names
+# taught is shown as partial. Names that were only mentioned or promised in
+# an earlier video are flagged, so the lesson can link back or keep its word.
+
+count=15
+if [[ ${1:-} == -n ]]; then
+	count=${2:?usage: next-list [-n COUNT]}
+elif [[ -n ${1:-} ]]; then
+	echo "usage: next-list [-n COUNT]" >&2
+	exit 2
+fi
+
+order=learning-order.md
+ledger=coverage.md
+[[ -r $order && -r $ledger ]] || {
+	echo "next-list: run it from the repository root (needs $order and $ledger)" >&2
+	exit 1
+}
+
+# Pass 1 reads the ledger: name, status, video. Pass 2 reads the steps.
+awk -F'|' -v count="$count" '
+  function trim(s) { gsub(/^ +| +$/, "", s); return s }
+  function names(cell, out,    n, rest, m) {
+    n = 0; rest = cell
+    while (match(rest, /`[^`]*`/)) {
+      n++; out[n] = substr(rest, RSTART + 1, RLENGTH - 2)
+      rest = substr(rest, RSTART + RLENGTH)
+    }
+    if (n == 0) { n = 1; out[1] = trim(cell) }
+    return n
+  }
+  FNR == 1 { file++ }
+  file == 1 && /^\| / && NF == 6 {
+    status = trim($3); video = trim($4)
+    if (status != "taught" && status != "mentioned" && status != "promised") next
+    n = names($2, nm)
+    for (i = 1; i <= n; i++) {
+      k = nm[i]
+      rank = (status == "taught") ? 3 : (status == "promised") ? 2 : 1
+      if (rank > best[k]) { best[k] = rank; stat[k] = status; vid[k] = video }
+    }
+    next
+  }
+  file == 2 && /^\| [0-9]+ \|/ && NF == 6 && shown < count {
+    step = trim($2); cell = $3; worth = trim($5)
+    n = names(cell, nm); done = 0; flags = ""
+    for (i = 1; i <= n; i++) {
+      k = nm[i]
+      if (stat[k] == "taught") done++
+      else if (stat[k] != "") flags = flags " [" k ": " stat[k] " in video " vid[k] "]"
+    }
+    if (done == n) next
+    label = (done > 0) ? "partial" : "open"
+    shown++
+    printf "%3s  %-8s %s%s\n", step, label, trim(cell), (worth != "" ? "  (" worth ")" : "")
+    if (flags != "") printf "               %s\n", substr(flags, 2)
+  }
+  END { if (shown == 0) print "Nothing left: every step in the order is taught." }
+' "$ledger" "$order"

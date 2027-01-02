@@ -50,3 +50,7 @@ Anything that can appear in a shell command, especially one an AI agent writes, 
 - Add a new one to `command-groups.md` in the same change that first uses it in an entry.
 - Write it in backticks. For a pipe character inside a table, write `<code>&#124;</code>`, because `\|` shows the backslash on the published site, and a plain `|` splits the cell on GitHub.
 - Do not skip one because it looks too small. `:` is a real built-in, and agents use it.
+
+## Video Coverage
+
+`coverage.md` records what each video taught, mentioned or promised. After every video, update it from the transcript in the `videos` repository: add the video, set what was taught, and add anything mentioned or promised (quote the words). Build the next video's list with `tools/next-list`, and do not plan an item that is already taught.
