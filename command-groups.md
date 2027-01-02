@@ -15,8 +15,8 @@ Every planned command belongs to one main group. Each group is named for the act
 | --- | --- | --- | --- |
 | Identify commands | Find out what a name stands for: a program, a built-in, an alias or a function. | `type`, `command`, `which` | 3 |
 | Run commands | Start programs and scripts, and build commands from other output. | `xargs`, `bash`, `bash -c` | 3 |
-| Combine and chain commands | Join commands into one line: pipe output along, run the next one only if the last worked (or failed), run them in order or in the background, and check how they ended. | `\|`, `\|&`, `&&`, `\|\|`, `;`, `&`, `!`, `$?`, `PIPESTATUS`, `:`, `true`, `false`, `( )`, `{ }`, `$( )`, `$(< file)` | 16 |
-| Redirect input and output | Send output to a file, read input from a file or from text, send errors somewhere else, and choose whether an existing file may be replaced. | `>`, `>>`, `>\|`, `<`, `<>`, `2>`, `2>>`, `2>&1`, `>&2`, `&>`, `&>>`, `<<`, `<<-`, `<<<`, `<( )`, `/dev/null` | 16 |
+| Combine and chain commands | Join commands into one line: pipe output along, run the next one only if the last worked (or failed), run them in order or in the background, and check how they ended. | <code>&#124;</code>, <code>&#124;&amp;</code>, `&&`, <code>&#124;&#124;</code>, `;`, `&`, `!`, `$?`, `PIPESTATUS`, `:`, `true`, `false`, `( )`, `{ }`, `$( )`, `$(< file)` | 16 |
+| Redirect input and output | Send output to a file, read input from a file or from text, send errors somewhere else, and choose whether an existing file may be replaced. | `>`, `>>`, <code>&gt;&#124;</code>, `<`, `<>`, `2>`, `2>>`, `2>&1`, `>&2`, `&>`, `&>>`, `<<`, `<<-`, `<<<`, `<( )`, `/dev/null` | 16 |
 | Expand and quote words | Tell the shell to leave words alone, or to replace them: variables, math, file name patterns, lists of names and the home folder. | `'`, `"`, `\`, `$'...'`, `$VAR`, `$(( ))`, `{a,b}`, `{1..10}`, `*`, `?`, `[ ]`, `~` | 12 |
 | Configure the shell | Shape how the shell behaves: aliases, variables, history and startup files. | `alias`, `history`, `!!`, `!$`, `env`, `printenv`, `set` | 7 |
 | Get help | Find out how a command works. | `man`, `help`, `info` | 3 |
