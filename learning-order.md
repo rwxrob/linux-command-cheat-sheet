@@ -94,9 +94,9 @@ Builds on `cat`, the entry on redirection and pipelines and the tools in Part 1.
 | 28 | `tr` | Swap or delete characters. After `cut`. | Niche |
 | 29 | `column` | `column -t` tidies the output of the line parsers before it. After `cut`, `paste` and `tr`. | Useful |
 | 30 | `fold` | Wrap long lines at a width: `fold -s -w 30 file`. After `column`. | Niche |
-| 31 | `diff` | Compare two files. Needs the idea of lines from earlier steps. | Useful |
+| 31 | `diff`, `patch` | Compare two files, and learn to read the output fluently: the plain form (`3c3`), the unified form (`diff -u`, with `---`, `+++`, `@@` and `+` and `-` lines), folders (`diff -r`), and the exit status. `git diff` and agents print the unified form. `patch` applies one. Needs the idea of lines from earlier steps. | Core |
 | 32 | Regular expressions | A deep dive, not a command. Right before `sed`, since `sed` and `awk` use them all the time. Open with a short recap of what `grep` already showed. | Core |
-| 33 | `sed` | Find and replace, and `sed -i` to edit a file in place. Needs regular expressions. | Core |
+| 33 | `sed` | Find and replace, `sed -n '5p'` to print only some lines, and `sed -i` to edit a file in place. Needs regular expressions. | Core |
 | 34 | `awk` | Columns and simple calculations. After `sed` and `cut`. | Useful |
 | 35 | Chop and print | A capstone, not a command. Take lines apart with `cut`, `tr` and `awk`, then print them in neat columns with `xargs` and `printf`, or with `awk` and its own `printf`. Needs `xargs` and `printf` from the first stream. | Core |
 | 36 | Capture, then write | A capstone idea, not a command. Run a pipeline into a variable with `$(...)`, check that it worked, then print or save it with `printf '%s\n' "$var" > file`. The safe way to change a file, instead of `sed -i` or `awk -i inplace`. After "Chop and print". | Core |

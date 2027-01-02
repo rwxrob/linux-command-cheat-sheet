@@ -22,10 +22,10 @@ Every planned command belongs to one main group. Each group is named for the act
 | Get help | Find out how a command works. | `man`, `help`, `info` | 3 |
 | Create output | Print text and values to the screen, a file or a pipe. | `echo`, `printf` | 2 |
 | Navigate the file system | Know where you are and move around. | `pwd`, `cd`, `ls`, `tree`, `realpath`, `readlink`, `basename`, `dirname` | 8 |
-| Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more`, `less`, `tee`, `cat`, `head`, `tail`, `grep`, `sed`, `awk` | 9 |
+| Read files | Look at a file without changing it: all of it, a piece, specific lines, or a screen at a time. | `more`, `less`, `tee`, `cat`, `head`, `tail`, `grep`, `sed`, `sed -n`, `awk` | 10 |
 | Read and lint Markdown | Read Markdown in the terminal, check it for mistakes and format it, and convert it to other formats. | `less`, `bat`, `glow`, `pandoc`, `rumdl` | 5 |
 | Manage files | Make, copy, move and remove files and folders, and set who may use them. | `mkdir`, `touch`, `mv`, `cp`, `rm`, `chmod`, `chgrp`, `chown`, `umask`, `ln`, `mktemp`, `install`, `truncate` | 13 |
-| Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `fold`, `diff`, `sed`, `sed -i`, `sed -i.bak`, `awk` | 12 |
+| Transform text and lines | Order, cut apart, combine and rewrite lines of text in a pipeline. | `sort`, `uniq`, `cut`, `paste`, `tr`, `column`, `fold`, `diff`, `diff -u`, `diff -r`, `diff -q`, `diff -y`, `patch`, `sed`, `sed -i`, `sed -i.bak`, `sed -n`, `awk` | 18 |
 | Query and generate structured data | Read, search, change and build JSON, YAML and TOML, with a small programming language (`jq`) or a few lines of Python when the job needs real logic. | `jq`, `yq`, `python3`, `python3 -c`, `python3 -m json.tool`, `python3 -` | 6 |
 | Find and filter text and files | Find lines, files and things to pick from. | `grep`, `fzf`, `awk`, `find`, `fd`, `rg` | 6 |
 | Edit files | Change a file, by hand in an editor or with a command. | `nano`, `nvim`, `vi`, `vim`, `ed`, `ex`, `sed -i` | 7 |
