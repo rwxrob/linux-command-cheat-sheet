@@ -10,7 +10,8 @@ Every planned command belongs to one main group. Each group is named for the act
 
 | Group | What it is for | Commands | Count |
 | --- | --- | --- | --- |
-| Identify and run commands | Find out what a name is, and run programs and scripts. | `type` ✔, `xargs` ✔, `bash` ✔, `command`, `which` | 5 |
+| Identify commands | Find out what a name stands for: a program, a built-in, an alias or a function. | `type` ✔, `command`, `which` | 3 |
+| Run commands | Start programs and scripts, and build commands from other output. | `xargs` ✔, `bash` ✔ | 2 |
 | Configure the shell | Shape how the shell behaves: aliases, variables, history and startup files. | `alias`, `history`, `clear`, `env`, `printenv`, `set`, `export`, `source` | 8 |
 | Get help | Find out how a command works. | `man` ✔, `help` ✔, `info` ✔ | 3 |
 | Create output | Print text and values to the screen, a file or a pipe. | `echo` ✔, `printf` ✔ | 2 |
@@ -39,6 +40,6 @@ Every planned command belongs to one main group. Each group is named for the act
 - **`tee` reads.** It sits in Read files, next to the pagers, because it lets you watch a stream while it is saved.
 - **Permissions are split.** File permissions (`chmod`, `chown`, `chgrp`, `umask`) belong to Manage files. Who you are and what you may do (`id`, `sudo`, `su`, `passwd`) belong to Manage users and privileges.
 - **`file` investigates.** It tells you what a file really is, so it sits with `stat` and `strings` in Investigate files and programs.
-- **The shell is in two halves.** Identify and run commands holds `type`, `which`, `command`, `xargs` and `bash`. Configure the shell holds `alias`, `export`, `env`, `printenv`, `set`, `source`, `history` and `clear`. `history` and `clear` are the weakest fits.
+- **The shell is in three parts.** Identify commands holds `type`, `which` and `command`. Run commands holds `xargs` and `bash`. Configure the shell holds `alias`, `export`, `env`, `printenv`, `set`, `source`, `history` and `clear`. `history` and `clear` are the weakest fits.
 - **Variants stay with their command.** `kill %1` is part of `kill`, `chmod +x` is part of `chmod`, and `\NAME` is part of `command`.
 - **Left out on purpose.** The commands in the Skip list of the learning order (such as `groff`, `apropos` and `nl`) are not in any group.
