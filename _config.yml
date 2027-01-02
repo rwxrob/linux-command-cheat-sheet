@@ -14,3 +14,5 @@ exclude:
 - learning-order.md
 - deep-dives.md
 - tracks.md
+- coverage.md
+- tools
