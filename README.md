@@ -1010,6 +1010,26 @@ The shell replaces a `~` at the start of a word with your home directory. This i
 
 > **Note:** `cd` with **no arguments** is the same as `cd ~`: it takes you home. That is the quickest way to get back to a known place when you are lost. If `HOME` is not set, `cd` fails with `cd: HOME not set`.
 
+### Go There, Then Run One Command
+
+```text
+cd project && ls
+cd project && make
+( cd project && make )
+```
+
+The `&&` means "run the next command only if the last one worked." So `cd project && make` goes into `project` and then runs `make`. If `cd` fails, because the folder is not there, `make` does not run at all, so nothing happens in the wrong place. This is the safe habit. With a semicolon, as in `cd project; make`, the second command runs even when `cd` failed, in whatever folder you happen to be in.
+
+```text
+$ cd nowhere && echo ran
+bash: cd: nowhere: No such file or directory
+$ cd nowhere; echo ran
+bash: cd: nowhere: No such file or directory
+ran
+```
+
+Put parentheses around the whole thing, as in `( cd project && make )`, and the move stays inside them. The parentheses run the commands in a **subshell**, a separate copy of the shell, so when it ends you are back in the folder you started in. Your AI agent writes both forms all the time, so it is worth being able to read them. See [Chaining on One Line](#chaining-on-one-line) and [Grouping Commands](#grouping-commands) under `bash`.
+
 ### Built-In, and Why It Must Be
 
 > **Note:** `cd` is a built-in (see `help cd`), and `man cd` finds nothing, as we saw under `type`. It has to be a built-in. A separate program runs as its own process, and a process can only change **its own** directory. A separate `cd` program would change its own location and then exit. Your shell would stay where it was. For the same reason, `$(cd /usr; pwd)` changes nothing in your shell. The `cd` happens inside a subshell (a separate copy of the shell, explained under [Command Substitution](#command-substitution)), and your `PWD` stays the same.
@@ -1269,6 +1289,8 @@ project/src/docs:
 > **Tip:** If you have the `tree` program, `tree project` draws the same folders as a branching tree. See `ls`.
 >
 > **Tip:** Braces can make several folders at once, as in `mkdir -p project/{src,docs}`. They are explained under [Brace Expansion](#brace-expansion) in the `touch` entry.
+>
+> **Still failing?** If everything looks right and the command still fails, see [Why Does a Command Fail When Everything Looks Right?](faq.md#why-does-a-command-fail-when-everything-looks-right)
 
 ## `touch`
 
@@ -1322,6 +1344,8 @@ file3.txt
 - **No spaces inside the braces.** `{1..3 }` is left as it is.
 - **Quotes turn them off.** `echo "{1..3}"` prints `{1..3}`. See [Quoting](#quoting).
 - **They do not take variables.** `n=3; echo {1..$n}` prints `{1..3}`. Use `seq` when the end of the range is in a variable.
+
+> **Still failing?** If everything looks right and the command still fails, see [Why Does a Command Fail When Everything Looks Right?](faq.md#why-does-a-command-fail-when-everything-looks-right)
 
 ## `seq`
 
@@ -1425,6 +1449,8 @@ The comma form of braces is a fast way to rename. `mv some.{old,new}` becomes `m
 
 An empty slot is useful here too. `mv notes{.txt,}` becomes `mv notes.txt notes`, which takes the `.txt` off the name. `mv notes{,.txt}` puts it back. You type the long name only once.
 
+> **Still failing?** If everything looks right and the command still fails, see [Why Does a Command Fail When Everything Looks Right?](faq.md#why-does-a-command-fail-when-everything-looks-right)
+
 ## `cp`
 
 ```text
@@ -1447,6 +1473,8 @@ The `cp` command **c**o**p**ies a file. The original stays where it is. It is a 
 ### A Quick Backup
 
 `cp file.txt{,.bak}` is a quick way to save a copy before you change a file. The shell turns it into `cp file.txt file.txt.bak`. There is nothing before the comma, so the first name is `file.txt` and the second is `file.txt.bak`. See [Brace Expansion](#brace-expansion) under `touch`. Try `echo cp file.txt{,.bak}` to see it.
+
+> **Still failing?** If everything looks right and the command still fails, see [Why Does a Command Fail When Everything Looks Right?](faq.md#why-does-a-command-fail-when-everything-looks-right)
 
 ## `rm`
 
@@ -1496,6 +1524,8 @@ some
 ```
 
 The `./` means "run the file called `trash` in this folder". Later you can put the file in a folder on your `PATH`, and then plain `trash some` works from anywhere. This is the smallest form of the idea. Two files with the same name will replace each other in the trash, and it only takes one name at a time.
+
+> **Still failing?** If everything looks right and the command still fails, see [Why Does a Command Fail When Everything Looks Right?](faq.md#why-does-a-command-fail-when-everything-looks-right)
 
 ## `file`
 

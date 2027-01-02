@@ -21,3 +21,26 @@ I still think these commands matter, but for different reasons:
 - **They teach you what to ask.** Skimming a man page shows you what a tool can do. That makes your questions to an agent much better.
 
 What has changed is how you use them. Do not read a man page from start to finish. Ask the agent first, then double-check the answer with `man`, `help` or `info`. Of the three, `info` is the least useful. Few people write for it, and most of what it says is also in `man` or on the web. `man` and `help` are worth knowing, mainly as a backup and as a way to check facts.
+
+## Why Does a Command Fail When Everything Looks Right?
+
+> **Note:** This is a checklist, not a full answer. Each item has one command that shows if it is the cause.
+
+Sometimes the permissions look fine, the name is spelled right, and the command still fails. The cause is usually one of these less common things. Check them one at a time, and stop when one fits.
+
+| The clue | What it may be | Look with |
+|---|---|---|
+| `Permission denied`, but the permissions look fine | You are not who you think you are | `id` |
+| A `+` after the permissions in a listing | Extra hidden access rules (an ACL) | `ls -l` |
+| A `.` after the permissions, on Red Hat systems | A security label (SELinux) is blocking it | `ls -Z` |
+| `Operation not permitted`, even as the administrator | The file is locked with the immutable flag | `lsattr file` |
+| `Read-only file system`, or a program will not run | The drive was mounted read-only, or with `noexec` | `mount` |
+| `No space left on device`, though space is free | The drive is out of file slots (inodes), not space | `df -i` |
+| `command not found`, but you just installed it | The shell remembers old lookups, or the folder is not on `PATH` | `type NAME`, then `hash -r` |
+| `bad interpreter: No such file or directory` on a script | The file has Windows line endings | `file script` |
+| `Permission denied` on a script you just wrote | It is not marked as runnable | `ls -l` for the `x` |
+| The file is there, but the name is not matching | A space, a capital letter or a hidden character in the name | `ls -b` |
+
+- **Windows line endings** are the quiet one. `file script` says `with CRLF line terminators`, and `cat -A script` shows `^M` at the end of each line.
+- **Labels and rules stack up.** A file can pass the ordinary permission check and still be stopped by a label, an ACL or a flag. Each of those checks happens on its own.
+- **Ask your agent for the exact error.** Paste the full message. These causes have distinctive wording, and an agent knows them well.

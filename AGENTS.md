@@ -20,6 +20,7 @@ This is a field guide, not a manual. For each command, show the most useful and 
 - Give each distinct, effective use its own line in the examples, such as `ls -l` and `ls -a` on separate lines, before showing them combined.
 - Leave out options and details that are uncommon. If a reader would rarely need it, it belongs in `man`, not here.
 - When two uses are alike, keep the more useful one.
+- End the entry of any command that changes, runs or reads files with the "Still failing?" callout, which points to the FAQ question "Why Does a Command Fail When Everything Looks Right?". Do not explain the rare causes in the entry.
 
 ## Concept Index
 
